@@ -9,12 +9,13 @@ export type ShelfBook = {
   desc: string;
   price: number;
   slug: string;
+  live?: boolean;
 };
 
 export const SHELF: ShelfBook[] = [
   { sku: "TX-01", room: "TEXAS", title: "UNREPRESENTED: Texas Flagship", desc: "Complete Texas pro se litigation manual — TRCP, TCCP and the filing playbook.", price: 29, slug: "tx-01-texas" },
   { sku: "TX-02", room: "TEXAS", title: "UNREPRESENTED: Texas Criminal & Traffic", desc: "Arrests, traffic jury demands, Art. 17.151 and motions to suppress.", price: 29, slug: "tx-02-criminal" },
-  { sku: "TX-03", room: "TEXAS", title: "UNREPRESENTED: Texas Family", desc: "Custody, divorce, SAPCR filings and temporary orders.", price: 34, slug: "tx-03-family" },
+  { sku: "TX-03", room: "TEXAS", title: "UNREPRESENTED: Texas Family", desc: "Custody, divorce, SAPCR filings and temporary orders.", price: 34, slug: "tx-03-family", live: true },
   { sku: "TX-04", room: "TEXAS", title: "UNREPRESENTED: Texas Civil & Debt", desc: "Debt buyers, TRCP 99(b), TRE 803(6) and summary judgment.", price: 29, slug: "tx-04-civil" },
   { sku: "TX-05", room: "TEXAS", title: "UNREPRESENTED: Foreclosure Defense", desc: "Tex. Prop. Code § 51.002, TRO filings and mortgage audits.", price: 34, slug: "tx-05-foreclosure" },
   { sku: "TX-06", room: "TEXAS", title: "UNREPRESENTED: Civil Rights (§ 1983)", desc: "42 U.S.C. § 1983 claims, qualified immunity and federal pleading.", price: 34, slug: "tx-06-civil-rights" },
@@ -27,6 +28,10 @@ export const SHELF: ShelfBook[] = [
   { sku: "VLT-03", room: "VAULT", title: "Motion Vault: Civil & Discovery", desc: "Editable answers, verified denials and TRCP 145 waivers.", price: 39, slug: "vlt-03-civil" },
   { sku: "BND-TX", room: "BUNDLE", title: "Full Texas Docket Arsenal Bundle", desc: "All 7 Texas editions plus all 3 motion vaults.", price: 149, slug: "bundle-texas-all" },
   { sku: "BND-FAM", room: "BUNDLE", title: "Texas Family Court War Pack", desc: "TX-03 manual, VLT-02 motion vault, and hearing scripts.", price: 69, slug: "bundle-tx-family" },
+  { sku: "TX-08", room: "TEXAS", title: "UNREPRESENTED: TX-08 Debt", desc: "Live on Gumroad.", price: 29, slug: "tx-08-debt", live: true },
+  { sku: "TX-09", room: "TEXAS", title: "UNREPRESENTED: TX-09 Probate", desc: "Live on Gumroad.", price: 29, slug: "tx-09-probate", live: true },
+  { sku: "LAW-TX", room: "TEXAS", title: "Law Outlaw: Texas", desc: "Live on Gumroad.", price: 29, slug: "law-outlaw-texas", live: true },
+  { sku: "OSD-01", room: "VAULT", title: "Open Source Dopamine", desc: "Live on Gumroad.", price: 39.99, slug: "open-source-dopamine", live: true },
 ];
 
 export const ROOMS: { id: ShelfRoom | "ALL"; label: string }[] = [
