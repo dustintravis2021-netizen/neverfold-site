@@ -1,0 +1,221 @@
+import { createFileRoute } from "@tanstack/react-router";
+import { useMemo, useState } from "react";
+import { BLOTTER, BLOTTER_PAGE, blotterIsSex, type BlotterDay } from "@/lib/nfm/blotter";
+import { ROLL, isQuarantined, type RollKind } from "@/lib/nfm/wire";
+
+export const Route = createFileRoute("/records")({ component: NamesPage });
+
+type View = "ROLL" | "SEX" | "BLOTTER";
+
+const REGISTRY = "https://publicsite.dps.texas.gov/SexOffenderRegistry";
+
+function NamesPage() {
+  const [view, setView] = useState<View>("ROLL");
+  const sexCount = ROLL.filter((r) => isQuarantined(r.detail)).length;
+
+  return (
+    <div className="stack">
+      <div>
+        <div className="eyebrow">Ector County · public paper · city blotter</div>
+        <h1 className="display" style={{ fontSize: "clamp(40px, 10vw, 64px)", margin: 0 }}>
+          {view === "BLOTTER" ? "Daily blotter" : view === "SEX" ? "Sex offenses" : "Full names"}
+        </h1>
+        {view === "ROLL" ? (
+          <p>
+            First- and second-degree felony indictments and dispositions, printed with the name the
+            Odessa American used. An indictment is an accusation. Every person on that list is presumed
+            innocent until a court says otherwise.
+          </p>
+        ) : null}
+        {view === "SEX" ? (
+          <p>
+            These names were in the same public felony lists. They are not blacked out here. An
+            indictment is still an accusation. A disposition is what the court did. This page does not
+            write a defense for any of them.
+          </p>
+        ) : null}
+        {view === "BLOTTER" ? (
+          <p>
+            Odessa posts the daily police blotter as PDFs on a city page most people never open. The
+            new files do not print suspect names or victim names. Every offense line from the files we
+            opened is below, sex offenses included. If the PDF has no name, this page does not invent
+            one.
+          </p>
+        ) : null}
+      </div>
+
+      <div className="row">
+        <button type="button" className={view === "ROLL" ? "btn btn-amber btn-sm" : "btn btn-sm"} onClick={() => setView("ROLL")}>
+          Felony roll {ROLL.length}
+        </button>
+        <button type="button" className={view === "SEX" ? "btn btn-crimson btn-sm" : "btn btn-sm"} onClick={() => setView("SEX")}>
+          Sex offenses {sexCount}
+        </button>
+        <button type="button" className={view === "BLOTTER" ? "btn btn-amber btn-sm" : "btn btn-sm"} onClick={() => setView("BLOTTER")}>
+          Blotter
+        </button>
+      </div>
+
+      {view === "ROLL" ? <RollView /> : null}
+      {view === "SEX" ? <SexView /> : null}
+      {view === "BLOTTER" ? <BlotterView /> : null}
+    </div>
+  );
+}
+
+function RollView() {
+  const [q, setQ] = useState("");
+  const [kind, setKind] = useState<"ALL" | RollKind>("ALL");
+  const rows = useMemo(() => {
+    const needle = q.trim().toLowerCase();
+    return ROLL.filter((r) => {
+      if (kind !== "ALL" && r.kind !== kind) return false;
+      if (!needle) return true;
+      return `${r.name} ${r.detail}`.toLowerCase().includes(needle);
+    });
+  }, [q, kind]);
+
+  return (
+    <>
+      <div className="row">
+        <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search a name" aria-label="Search a name" />
+        {(["ALL", "INDICTMENT", "DISPOSITION"] as const).map((k) => (
+          <button key={k} type="button" className={kind === k ? "btn btn-amber btn-sm" : "btn btn-sm"} onClick={() => setKind(k)}>
+            {k === "ALL" ? "All" : k === "INDICTMENT" ? "Indictments" : "Dispositions"}
+          </button>
+        ))}
+      </div>
+      <div className="stack">
+        {rows.map((r) => {
+          const sex = isQuarantined(r.detail);
+          return (
+            <article key={`${r.edition}-${r.kind}-${r.name}`} className={sex ? "panel edge-crimson" : "panel"}>
+              <div className="between">
+                <span className={r.kind === "DISPOSITION" ? "badge badge-olive" : "badge badge-amber"}>{r.kind}</span>
+                <span className="mono muted" style={{ fontSize: 11 }}>{r.edition}</span>
+              </div>
+              <h2 className="display" style={{ fontSize: 32, margin: "6px 0 4px" }}>{r.name}</h2>
+              <p style={{ margin: 0 }}>{r.detail}</p>
+              <div className="row" style={{ marginTop: 8 }}>
+                {sex ? <span className="badge badge-crimson">Sex offense · name printed</span> : null}
+                <a className="btn btn-sm" href={r.source} target="_blank" rel="noreferrer">
+                  Odessa American
+                </a>
+              </div>
+            </article>
+          );
+        })}
+        {rows.length === 0 ? <p className="muted">No name matches.</p> : null}
+      </div>
+    </>
+  );
+}
+
+function SexView() {
+  const rows = ROLL.filter((r) => isQuarantined(r.detail));
+  return (
+    <div className="stack">
+      <section className="panel edge-crimson">
+        <div className="eyebrow">State list · not our list</div>
+        <p style={{ marginTop: 0 }}>
+          Texas already publishes who has to register. Search the DPS public sex offender registry.
+          Home addresses live there, on the state's site, not copied onto this one.
+        </p>
+        <a className="btn btn-crimson btn-sm" href={REGISTRY} target="_blank" rel="noreferrer">
+          Open the Texas registry
+        </a>
+      </section>
+      {rows.map((r) => (
+        <article key={`${r.edition}-${r.kind}-${r.name}`} className="panel edge-crimson">
+          <div className="between">
+            <span className={r.kind === "DISPOSITION" ? "badge badge-olive" : "badge badge-amber"}>{r.kind}</span>
+            <span className="mono muted" style={{ fontSize: 11 }}>{r.edition}</span>
+          </div>
+          <h2 className="display" style={{ fontSize: 34, margin: "6px 0 4px" }}>{r.name}</h2>
+          <p style={{ margin: 0 }}>{r.detail}</p>
+          <div className="row" style={{ marginTop: 8 }}>
+            <a className="btn btn-sm" href={r.source} target="_blank" rel="noreferrer">
+              Odessa American
+            </a>
+          </div>
+        </article>
+      ))}
+    </div>
+  );
+}
+
+function BlotterView() {
+  const [day, setDay] = useState(BLOTTER[0]?.label ?? "");
+  const [q, setQ] = useState("");
+  const [sexOnly, setSexOnly] = useState(false);
+  const current = BLOTTER.find((d) => d.label === day) ?? BLOTTER[0];
+  const hits = useMemo(() => {
+    if (!current) return [];
+    const needle = q.trim().toLowerCase();
+    return current.hits.filter((h) => {
+      if (sexOnly && !blotterIsSex(h)) return false;
+      if (!needle) return true;
+      return `${h.num} ${h.where} ${h.offenses.join(" ")}`.toLowerCase().includes(needle);
+    });
+  }, [current, q, sexOnly]);
+
+  if (!current) return null;
+
+  return (
+    <div className="stack">
+      <div className="row">
+        {BLOTTER.map((d) => (
+          <button
+            key={d.label}
+            type="button"
+            className={d.label === current.label ? "btn btn-amber btn-sm" : "btn btn-sm"}
+            onClick={() => setDay(d.label)}
+          >
+            {shortDay(d)}
+          </button>
+        ))}
+      </div>
+      <div className="row">
+        <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Street, offense, or number" aria-label="Search the blotter" />
+        <button type="button" className={sexOnly ? "btn btn-crimson btn-sm" : "btn btn-sm"} onClick={() => setSexOnly((v) => !v)}>
+          {sexOnly ? "Sex offenses only" : "All offenses"}
+        </button>
+      </div>
+      <p className="muted" style={{ margin: 0 }}>
+        {current.label} · {hits.length} incident{hits.length === 1 ? "" : "s"} · city file has no names
+      </p>
+      <div className="row">
+        <a className="btn btn-sm" href={current.source} target="_blank" rel="noreferrer">
+          This day's PDF
+        </a>
+        <a className="btn btn-sm" href={BLOTTER_PAGE} target="_blank" rel="noreferrer">
+          City blotter page
+        </a>
+      </div>
+      {hits.map((h) => {
+        const sex = blotterIsSex(h);
+        return (
+          <article key={h.num} className={sex ? "panel edge-crimson" : "panel"}>
+            <div className="between">
+              <span className="mono" style={{ fontSize: 12 }}>{h.num}</span>
+              <span className="mono muted" style={{ fontSize: 11 }}>{h.when}</span>
+            </div>
+            <h2 className="display" style={{ fontSize: 26, margin: "6px 0 4px" }}>{h.where || "Location not on the line"}</h2>
+            <p style={{ margin: 0 }}>{h.offenses.join(" · ") || "Offense line blank on the PDF"}</p>
+            <div className="row" style={{ marginTop: 8 }}>
+              {sex ? <span className="badge badge-crimson">Sex offense · no name on this file</span> : null}
+              {h.ages.length > 0 ? (
+                <span className="badge">Age on blotter {h.ages.join(", ")}</span>
+              ) : null}
+            </div>
+          </article>
+        );
+      })}
+      {hits.length === 0 ? <p className="muted">Nothing in this file matches.</p> : null}
+    </div>
+  );
+}
+
+function shortDay(d: BlotterDay) {
+  return d.label.replace(", 2026", "").replace("December ", "Dec ");
+}
