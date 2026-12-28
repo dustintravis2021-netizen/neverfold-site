@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useState } from "react";
-import { SKUS, type Sku } from "@/lib/nfm/catalog";
+import { MEMBERSHIPS, SKUS, type Sku } from "@/lib/nfm/catalog";
 import { ROOMS, type ShelfRoom } from "@/lib/nfm/shelf";
 import { useNfm } from "@/lib/nfm/state";
 
@@ -26,7 +26,22 @@ function StorePage() {
           10% off, three take 15%, five take 25%.
         </p>
       </div>
-      <div className="chips">
+      <div>
+<p className="eyebrow">Memberships</p>
+<h2 className="display" style={{ fontSize: 32 }}>Docket Watch &amp; War Room</h2>
+<div className="sku-grid">
+{MEMBERSHIPS.map((m) => (
+<article key={m.id} className="panel" style={{ display: "flex", flexDirection: "column", gap: 10 }}>
+<div className="between"><span className="badge badge-amber">{m.id}</span><span className="display" style={{ fontSize: 28, color: "var(--color-amber)" }}>{"$"}{m.price}/{m.period}</span></div>
+<strong>{m.title}</strong>
+<div className="muted">{m.desc}</div>
+<div className="row" style={{ marginTop: "auto" }}><a className="btn btn-amber btn-sm" href={m.url} target="_blank" rel="noreferrer">Join — {"$"}{m.price}/mo</a></div>
+</article>
+))}
+</div>
+<p className="muted">Live titles below check out on Gumroad. Titles marked Coming soon are not on sale yet — no dead buy buttons.</p>
+</div>
+<div className="chips">
         {FILTERS.map((f) => (
           <button
             key={f.id}
@@ -61,12 +76,11 @@ function SkuCard({ sku, inPack, onAdd }: { sku: Sku; inPack: boolean; onAdd: () 
       <strong>{sku.title}</strong>
       <div className="muted">{sku.desc}</div>
       <div className="row" style={{ marginTop: "auto" }}>
-        <button type="button" className="btn btn-amber btn-sm" onClick={onAdd}>
+        {sku.live && sku.url ? (<><button type="button" className="btn btn-amber btn-sm" onClick={onAdd}>
           {inPack ? "In pack" : "+ Pack"}
         </button>
         <a className="btn btn-sm" href={sku.url} target="_blank" rel="noreferrer">
-          Buy
-        </a>
+          Buy</a></>) : (<span className="btn btn-sm" aria-disabled="true">Coming soon</span>)}
       </div>
     </article>
   );
