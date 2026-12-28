@@ -135,12 +135,11 @@ function Lane() {
             The clock below is free so you don't miss tonight. The book is the rest of the fight.
           </p>
           <div className="row">
-            <button type="button" className="btn btn-amber" onClick={() => nfm.addSku(sku.id)}>
+            {sku.live && sku.url ? (<><button type="button" className="btn btn-amber" onClick={() => nfm.addSku(sku.id)}>
               Add to pack
             </button>
             <a className="btn" href={sku.url} target="_blank" rel="noreferrer">
-              Buy now
-            </a>
+              Buy now</a></>) : (<span className="btn" aria-disabled="true">Coming soon</span>)}
           </div>
         </div>
       )}
