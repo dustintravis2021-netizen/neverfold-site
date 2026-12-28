@@ -16,6 +16,7 @@ export type Sku = {
   price: number;
   tag: string;
   url: string;
+  live?: boolean;
   desc?: string;
   room?: string;
 };
@@ -30,6 +31,11 @@ export type ToolDef = {
 
 export const GUMROAD = "https://neverfoldmedia.gumroad.com/";
 
+export const MEMBERSHIPS = [
+  { id: "DOCKET-PRO", title: "UNREPRESENTED Docket Watch Pro", price: 14, period: "mo", url: "https://neverfoldmedia.gumroad.com/l/dqvkl", desc: "Weekly Texas docket watch: settings, resets, capias and warrant movement, deadline traps." },
+  { id: "WAR-ROOM", title: "UNREPRESENTED War Room Elite", price: 39, period: "mo", url: "https://neverfoldmedia.gumroad.com/l/luuxjb", desc: "Docket Watch Pro plus motion drops, hearing scripts, and priority War Room sessions." },
+];
+
 export const SKUS: Sku[] = [
   ...SHELF.map((b) => ({
     id: b.sku,
@@ -37,7 +43,8 @@ export const SKUS: Sku[] = [
     title: b.title,
     price: b.price,
     tag: b.room,
-    url: `${GUMROAD}l/${b.slug}`,
+    url: b.live ? GUMROAD + "l/" + b.slug : "",
+    live: !!b.live,
     desc: b.desc,
     room: b.room,
   })),
@@ -47,7 +54,7 @@ export const SKUS: Sku[] = [
     title: "Case Portal — one matter, full workup",
     price: 49,
     tag: "PORTAL",
-    url: GUMROAD,
+    url: "",
     desc: "Dates, missing paper, and pro se against appointed against a lawyer you pay. One matter.",
     room: "PORTAL",
   },
