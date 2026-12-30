@@ -1,3 +1,4 @@
+import { FACEBOOK_URL } from "@/lib/nfm/seo";
 import { Link, useRouterState } from "@tanstack/react-router";
 import { useEffect, useRef, useState } from "react";
 import { UserButton } from "@/lib/auth/gates";
@@ -194,6 +195,11 @@ export function Shell({ children }: { children: React.ReactNode }) {
         {children}
       </main>
       <footer className="site-footer">
+        <div className="row">
+          <a className="btn btn-amber" href={FACEBOOK_URL} target="_blank" rel="noopener noreferrer">
+            Follow Never Fold Media on Facebook ↗
+          </a>
+        </div>
         <div className="display" style={{ fontSize: 22, color: "var(--color-ink)" }}>
           NEVER FOLD
         </div>

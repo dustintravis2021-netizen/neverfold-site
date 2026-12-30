@@ -1,10 +1,14 @@
+import { pageSeo } from "@/lib/nfm/seo";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { skuById } from "@/lib/nfm/catalog";
 import { DIRECTORY } from "@/lib/nfm/shelf";
 import { useNfm } from "@/lib/nfm/state";
 
-export const Route = createFileRoute("/family")({ component: FamilyDesk });
+export const Route = createFileRoute("/family")({
+  head: () => pageSeo("/family"),
+  component: FamilyDesk,
+});
 
 type Situation = "cps" | "booked" | "both";
 

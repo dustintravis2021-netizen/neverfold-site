@@ -1,17 +1,10 @@
+import { pageSeo } from "@/lib/nfm/seo";
 import { createFileRoute } from "@tanstack/react-router";
 import { useMemo, useState } from "react";
 import { CopyButton, Guardrail, money } from "@/components/nfm/dropin-ui";
 
 export const Route = createFileRoute("/cost")({
-  head: () => ({
-    meta: [
-      { title: "What Will This Cost Me? — UNREPRESENTED" },
-      {
-        name: "description",
-        content: "Bond, fines, court costs, lawyer flat-fee ranges, and license impact by Texas charge class. Estimates.",
-      },
-    ],
-  }),
+  head: () => pageSeo("/cost"),
   component: CostPage,
 });
 

@@ -1,10 +1,14 @@
+import { pageSeo } from "@/lib/nfm/seo";
 import { createFileRoute } from "@tanstack/react-router";
 import { useState } from "react";
 import { MEMBERSHIPS, SKUS, type Sku } from "@/lib/nfm/catalog";
 import { ROOMS, type ShelfRoom } from "@/lib/nfm/shelf";
 import { useNfm } from "@/lib/nfm/state";
 
-export const Route = createFileRoute("/store")({ component: StorePage });
+export const Route = createFileRoute("/store")({
+  head: () => pageSeo("/store"),
+  component: StorePage,
+});
 
 const FILTERS = ROOMS;
 

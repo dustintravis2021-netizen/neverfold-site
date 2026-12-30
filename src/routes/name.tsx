@@ -1,3 +1,4 @@
+import { pageSeo } from "@/lib/nfm/seo";
 import { Link, createFileRoute } from "@tanstack/react-router";
 import { useMemo, useState } from "react";
 import { Guardrail } from "@/components/nfm/dropin-ui";
@@ -8,16 +9,7 @@ export const Route = createFileRoute("/name")({
   validateSearch: (search: Record<string, unknown>) => ({
     q: typeof search.q === "string" ? search.q : "",
   }),
-  head: () => ({
-    meta: [
-      { title: "Name Page — UNREPRESENTED" },
-      {
-        name: "description",
-        content:
-          "Search a name across the public felony roll: indictment to disposition, one timeline. Presumed innocent.",
-      },
-    ],
-  }),
+  head: () => pageSeo("/name"),
   component: NamePage,
 });
 

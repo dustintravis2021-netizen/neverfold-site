@@ -1,8 +1,12 @@
+import { pageSeo } from "@/lib/nfm/seo";
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { useState } from "react";
 import { GROK_PROVIDERS, authClient, authEnabled, signIn } from "@/lib/auth/client";
 
-export const Route = createFileRoute("/login")({ component: LoginPage });
+export const Route = createFileRoute("/login")({
+  head: () => pageSeo("/login"),
+  component: LoginPage,
+});
 
 function LoginPage() {
   const navigate = useNavigate();

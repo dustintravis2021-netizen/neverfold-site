@@ -1,10 +1,14 @@
+import { pageSeo } from "@/lib/nfm/seo";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useState } from "react";
 import { skuById } from "@/lib/nfm/catalog";
 import { analyzeCase, fileToText, type Workup } from "@/lib/nfm/portal";
 import { useNfm } from "@/lib/nfm/state";
 
-export const Route = createFileRoute("/portal")({ component: PortalPage });
+export const Route = createFileRoute("/portal")({
+  head: () => pageSeo("/portal"),
+  component: PortalPage,
+});
 
 const SAMPLE = `Offense report, Ector County. Arrest date March 2, 2026. Charged with driving while intoxicated, misdemeanor. Bond $1500 surety, fee nonrefundable. DIC-24 served March 2, 2026. Next court date April 14, 2026. No body cam in the file. No witness list. No intoxilyzer certificate. Complaint attached. Lawyer is court-appointed and said the plea will be fine.`;
 

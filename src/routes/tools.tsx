@@ -1,3 +1,4 @@
+import { pageSeo } from "@/lib/nfm/seo";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useState } from "react";
 import { ToolStage } from "@/components/nfm/tool-stage";
@@ -5,6 +6,7 @@ import { TOOLS } from "@/lib/nfm/catalog";
 import { HEARING_SCRIPTS, PAROLE_CODES, TRAFFIC } from "@/lib/nfm/shelf";
 
 export const Route = createFileRoute("/tools")({
+  head: () => pageSeo("/tools"),
   validateSearch: (search: Record<string, unknown>) => {
     const tool = typeof search.tool === "string" ? search.tool : "rights-card";
     return { tool: TOOLS.some((t) => t.id === tool) ? tool : "rights-card" };

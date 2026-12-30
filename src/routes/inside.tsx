@@ -1,3 +1,4 @@
+import { pageSeo } from "@/lib/nfm/seo";
 import { createFileRoute } from "@tanstack/react-router";
 import { useMemo, useState } from "react";
 import { skuById } from "@/lib/nfm/catalog";
@@ -15,7 +16,10 @@ import {
 } from "@/lib/nfm/inside";
 import { useNfm } from "@/lib/nfm/state";
 
-export const Route = createFileRoute("/inside")({ component: InsideDesk });
+export const Route = createFileRoute("/inside")({
+  head: () => pageSeo("/inside"),
+  component: InsideDesk,
+});
 
 function InsideDesk() {
   const nfm = useNfm();

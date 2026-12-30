@@ -1,3 +1,4 @@
+import { pageSeo } from "@/lib/nfm/seo";
 import { createFileRoute } from "@tanstack/react-router";
 import { useMemo, useState } from "react";
 import { BLOTTER, BLOTTER_PAGE, blotterIsSex, type BlotterDay } from "@/lib/nfm/blotter";
@@ -7,6 +8,7 @@ type View = "ROLL" | "SEX" | "BLOTTER" | "FORFEITURE";
 type RecordsSearch = { view?: View; kind?: RollKind };
 
 export const Route = createFileRoute("/records")({
+  head: ({ match }) => pageSeo("/records", match.search),
   validateSearch: (search: Record<string, unknown>): RecordsSearch => ({
     view:
       search.view === "ROLL" ||

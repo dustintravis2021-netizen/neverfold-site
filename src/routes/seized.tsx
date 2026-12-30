@@ -1,19 +1,11 @@
+import { pageSeo } from "@/lib/nfm/seo";
 import { createFileRoute } from "@tanstack/react-router";
 import { useMemo, useState } from "react";
 import { CopyButton, Guardrail, daysBetween, useNow } from "@/components/nfm/dropin-ui";
 import { addDays, fmtDate, mondayAfter20, todayIso } from "@/lib/nfm/dates";
 
 export const Route = createFileRoute("/seized")({
-  head: () => ({
-    meta: [
-      { title: "Seized Asset Clock — UNREPRESENTED" },
-      {
-        name: "description",
-        content:
-          "Texas seized cash, car, or property? Compute the forfeiture clocks and print a claim checklist.",
-      },
-    ],
-  }),
+  head: () => pageSeo("/seized"),
   component: SeizedPage,
 });
 

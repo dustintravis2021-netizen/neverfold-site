@@ -1,10 +1,14 @@
+import { FACEBOOK_URL, pageSeo } from "@/lib/nfm/seo";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ToolStage } from "@/components/nfm/tool-stage";
 import { MISSIONS, skuById } from "@/lib/nfm/catalog";
 import { fmtDate, mondayAfter20, todayIso } from "@/lib/nfm/dates";
 import { deadlineOf, useNfm } from "@/lib/nfm/state";
 
-export const Route = createFileRoute("/")({ component: StartPage });
+export const Route = createFileRoute("/")({
+  head: () => pageSeo("/"),
+  component: StartPage,
+});
 
 function StartPage() {
   const nfm = useNfm();
@@ -21,6 +25,11 @@ function StartPage() {
           Pick the fight. The date is free. The manual is how you walk in ready. A prepared person
           with one case is more work than a court-appointed lawyer moving forty pleas.
         </p>
+        <div className="row" style={{ marginTop: 16 }}>
+          <a className="btn" href={FACEBOOK_URL} target="_blank" rel="noopener noreferrer">
+            Follow Never Fold Media on Facebook ↗
+          </a>
+        </div>
       </header>
 
       <section className="panel edge-amber stack" aria-labelledby="public-records-heading">

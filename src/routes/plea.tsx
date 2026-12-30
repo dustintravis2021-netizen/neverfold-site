@@ -1,17 +1,10 @@
+import { pageSeo } from "@/lib/nfm/seo";
 import { createFileRoute } from "@tanstack/react-router";
 import { useEffect, useMemo, useState } from "react";
 import { Guardrail, money } from "@/components/nfm/dropin-ui";
 
 export const Route = createFileRoute("/plea")({
-  head: () => ({
-    meta: [
-      { title: "Plea Offer Board — UNREPRESENTED" },
-      {
-        name: "description",
-        content: "Anonymous plea offers by charge and court. Local-only board; compare before you sign.",
-      },
-    ],
-  }),
+  head: () => pageSeo("/plea"),
   component: PleaPage,
 });
 

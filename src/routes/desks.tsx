@@ -1,3 +1,4 @@
+import { pageSeo } from "@/lib/nfm/seo";
 import { Link, createFileRoute } from "@tanstack/react-router";
 
 const DESKS: Array<{
@@ -24,12 +25,7 @@ const GUARDRAILS = [
 ];
 
 export const Route = createFileRoute("/desks")({
-  head: () => ({
-    meta: [
-      { title: "Desks — Never Fold" },
-      { name: "description", content: "Seven Never Fold desks — criminal, parole, civil, war room, institutional, money, and the record spine. Start with the record." },
-    ],
-  }),
+  head: () => pageSeo("/desks"),
   component: DesksPage,
 });
 

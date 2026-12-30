@@ -1,18 +1,11 @@
+import { pageSeo } from "@/lib/nfm/seo";
 import { createFileRoute } from "@tanstack/react-router";
 import { useMemo, useState } from "react";
 import { CopyButton, Guardrail, useNow } from "@/components/nfm/dropin-ui";
 import { fmtDate } from "@/lib/nfm/dates";
 
 export const Route = createFileRoute("/jaildays")({
-  head: () => ({
-    meta: [
-      { title: "Jail Days Counter — UNREPRESENTED" },
-      {
-        name: "description",
-        content: "Days held, Texas Art. 17.151 release clocks (90/30/15 days), and a shareable family card.",
-      },
-    ],
-  }),
+  head: () => pageSeo("/jaildays"),
   component: JailDaysPage,
 });
 

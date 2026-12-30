@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://neverfoldmedia.vercel.app/sitemap.xml
