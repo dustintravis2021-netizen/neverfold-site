@@ -1,36 +1,53 @@
 import { Link, useRouterState } from "@tanstack/react-router";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { UserButton } from "@/lib/auth/gates";
 import { useCurrentUserState } from "@/lib/auth/use-current-user";
-import {
-  CIVIL_ROWS,
-  GUMROAD,
-  MISSIONS,
-  discountPct,
-} from "@/lib/nfm/catalog";
+import { CIVIL_ROWS, GUMROAD, MISSIONS, discountPct } from "@/lib/nfm/catalog";
 import { pad, splitRemain } from "@/lib/nfm/dates";
 import { deadlineOf, useNfm } from "@/lib/nfm/state";
 
-const NAV = [
-  { to: "/", label: "Fight" },
-  { to: "/family", label: "Family" },
-  { to: "/inside", label: "Inside" },
-  { to: "/store", label: "Books" },
-  { to: "/records", label: "Names" },
-  { to: "/name", label: "Timeline" },
-  { to: "/seized", label: "Seized" },
-  { to: "/cost", label: "Cost" },
-  { to: "/bodycam", label: "Bodycam" },
-  { to: "/jaildays", label: "Jail Days" },
-  { to: "/plea", label: "Plea" },
-  { to: "/tools", label: "Tools" },
-  { to: "/desks", label: "Desks" },
-  { to: "/portal", label: "Portal" },
+const NAV_GROUPS = [
+  {
+    label: "Start here",
+    links: [
+      { to: "/", label: "Fight" },
+      { to: "/family", label: "Family" },
+      { to: "/inside", label: "Inside" },
+      { to: "/desks", label: "Desks" },
+    ],
+  },
+  {
+    label: "Records & tools",
+    links: [
+      { to: "/records", label: "Records" },
+      { to: "/tools", label: "Tools" },
+      { to: "/name", label: "Timeline" },
+      { to: "/seized", label: "Seized" },
+      { to: "/cost", label: "Cost" },
+      { to: "/bodycam", label: "Bodycam" },
+      { to: "/jaildays", label: "Jail Days" },
+      { to: "/plea", label: "Plea" },
+      { to: "/intel", label: "Courthouses" },
+    ],
+  },
+  {
+    label: "Books & casework",
+    links: [
+      { to: "/store", label: "Books" },
+      { to: "/portal", label: "Portal" },
+    ],
+  },
 ] as const;
+
+const PRIMARY_NAV = ["/", "/family", "/inside", "/records", "/tools", "/store"];
+const NAV = NAV_GROUPS.flatMap((group) => [...group.links]);
 
 export function Shell({ children }: { children: React.ReactNode }) {
   const nfm = useNfm();
   const path = useRouterState({ select: (s) => s.location.pathname });
+  const [menuOpen, setMenuOpen] = useState(false);
+  const headerRef = useRef<HTMLElement>(null);
+  const menuButtonRef = useRef<HTMLButtonElement>(null);
   const [now, setNow] = useState<number | null>(null);
 
   useEffect(() => {
@@ -38,6 +55,25 @@ export function Shell({ children }: { children: React.ReactNode }) {
     const id = window.setInterval(() => setNow(Date.now()), 1000);
     return () => window.clearInterval(id);
   }, []);
+
+  useEffect(() => {
+    if (!menuOpen) return;
+    const closeOnEscape = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        setMenuOpen(false);
+        menuButtonRef.current?.focus();
+      }
+    };
+    const closeOutside = (event: PointerEvent) => {
+      if (!headerRef.current?.contains(event.target as Node)) setMenuOpen(false);
+    };
+    document.addEventListener("keydown", closeOnEscape);
+    document.addEventListener("pointerdown", closeOutside);
+    return () => {
+      document.removeEventListener("keydown", closeOnEscape);
+      document.removeEventListener("pointerdown", closeOutside);
+    };
+  }, [menuOpen]);
 
   const mission = MISSIONS.find((m) => m.id === nfm.fight.mission);
   const due = nfm.ready ? deadlineOf(nfm.fight) : null;
@@ -47,33 +83,95 @@ export function Shell({ children }: { children: React.ReactNode }) {
 
   return (
     <div className="shell">
-      <header className="topbar">
-        <Link to="/" className="brand">
-          <b>NEVER FOLD</b>
-          <span>UNREPRESENTED</span>
-        </Link>
-        <nav className="desk-nav" aria-label="Primary">
-          {NAV.map((item) => (
-            <Link
-              key={item.to}
-              to={item.to}
-              className={path === item.to ? "active" : undefined}
+      <a className="skip-link" href="#main-content">
+        Skip to content
+      </a>
+      <header className="topbar" ref={headerRef}>
+        <div className="topbar-inner">
+          <Link to="/" className="brand" onClick={() => setMenuOpen(false)}>
+            <b>NEVER FOLD</b>
+            <span>UNREPRESENTED</span>
+          </Link>
+          <div className="top-actions">
+            <button
+              type="button"
+              className="btn btn-amber"
+              onClick={() => {
+                setMenuOpen(false);
+                nfm.setDrawer("pack");
+              }}
             >
-              {item.label}
-            </Link>
-          ))}
-        </nav>
-        <div className="top-actions">
-          <button type="button" className="btn btn-sm" onClick={nfm.toggleTheme} aria-label="Toggle theme">
-            {nfm.theme === "dark" ? "Day" : "Night"}
-          </button>
-          <button type="button" className="btn btn-sm" onClick={() => nfm.setDrawer("comms")} aria-label="Open comms">
-            Comms
-          </button>
-          <AccountSlot />
-          <button type="button" className="btn btn-amber btn-sm" onClick={() => nfm.setDrawer("pack")}>
-            Pack {nfm.pack.length}
-          </button>
+              Pack {nfm.pack.length}
+            </button>
+            <button
+              ref={menuButtonRef}
+              type="button"
+              className="btn"
+              aria-expanded={menuOpen}
+              aria-controls="site-menu"
+              onClick={() => setMenuOpen((open) => !open)}
+            >
+              {menuOpen ? "Close" : "Menu"}
+              <span aria-hidden="true">{menuOpen ? "−" : "+"}</span>
+            </button>
+          </div>
+          <nav className="desk-nav" aria-label="Primary">
+            {NAV.filter((item) => PRIMARY_NAV.includes(item.to)).map((item) => (
+              <Link
+                key={item.to}
+                to={item.to}
+                className={path === item.to ? "active" : undefined}
+                aria-current={path === item.to ? "page" : undefined}
+                onClick={() => setMenuOpen(false)}
+              >
+                {item.label}
+              </Link>
+            ))}
+          </nav>
+          {menuOpen && (
+            <div className="site-menu" id="site-menu">
+              <nav className="nav-groups" aria-label="All pages">
+                {NAV_GROUPS.map((group) => (
+                  <div key={group.label}>
+                    <div className="eyebrow">{group.label}</div>
+                    <div className="nav-group-links">
+                      {group.links.map((item) => (
+                        <Link
+                          key={item.to}
+                          to={item.to}
+                          aria-current={path === item.to ? "page" : undefined}
+                          onClick={() => setMenuOpen(false)}
+                        >
+                          {item.label}
+                        </Link>
+                      ))}
+                    </div>
+                  </div>
+                ))}
+              </nav>
+              <div className="menu-utilities">
+                <button
+                  type="button"
+                  className="btn"
+                  onClick={nfm.toggleTheme}
+                  aria-label="Toggle theme"
+                >
+                  {nfm.theme === "dark" ? "Day theme" : "Night theme"}
+                </button>
+                <button
+                  type="button"
+                  className="btn"
+                  onClick={() => {
+                    setMenuOpen(false);
+                    nfm.setDrawer("comms");
+                  }}
+                >
+                  Comms
+                </button>
+                <AccountSlot onNavigate={() => setMenuOpen(false)} />
+              </div>
+            </div>
+          )}
         </div>
       </header>
 
@@ -92,19 +190,25 @@ export function Shell({ children }: { children: React.ReactNode }) {
         </Link>
       )}
 
-      <div className="page">{children}</div>
+      <main className="page" id="main-content" tabIndex={-1}>
+        {children}
+      </main>
       <footer className="site-footer">
         <div className="display" style={{ fontSize: 22, color: "var(--color-ink)" }}>
           NEVER FOLD
         </div>
         <div>
           Educational manuals and public records. Not legal advice. No attorney-client relationship.
-          Not for tenant, job, credit, or insurance screening. Sex-offense names stay on the public roll.
-          This site does not write a defense for them.
+          Not for tenant, job, credit, or insurance screening. Sex-offense names stay on the public
+          roll. This site does not write a defense for them.
         </div>
         <div className="row">
           <Link to="/records">Ranges</Link>
-          <button type="button" className="btn btn-crimson btn-sm" onClick={() => nfm.setDrawer("takedown")}>
+          <button
+            type="button"
+            className="btn btn-crimson btn-sm"
+            onClick={() => nfm.setDrawer("takedown")}
+          >
             Correction
           </button>
           <button type="button" className="btn btn-sm" onClick={() => nfm.setDrawer("bug")}>
@@ -113,19 +217,14 @@ export function Shell({ children }: { children: React.ReactNode }) {
         </div>
       </footer>
 
-      <nav className="dock" aria-label="Mobile">
-        {NAV.map((item) => (
-          <Link key={item.to} to={item.to} className={path === item.to ? "active" : undefined}>
-            <span className="display" style={{ fontSize: 16, letterSpacing: "0.08em" }}>
-              {item.label}
-            </span>
-          </Link>
-        ))}
-      </nav>
-
       {nfm.drawer && (
         <>
-          <button type="button" className="sheet-back" aria-label="Close" onClick={() => nfm.setDrawer(null)} />
+          <button
+            type="button"
+            className="sheet-back"
+            aria-label="Close"
+            onClick={() => nfm.setDrawer(null)}
+          />
           <aside className="sheet" role="dialog" aria-modal="true">
             <DrawerBody />
           </aside>
@@ -137,12 +236,12 @@ export function Shell({ children }: { children: React.ReactNode }) {
   );
 }
 
-function AccountSlot() {
+function AccountSlot({ onNavigate }: { onNavigate?: () => void }) {
   const { user, isPending } = useCurrentUserState();
   if (isPending) return <span className="btn btn-sm" style={{ width: 88 }} aria-hidden />;
   if (user) return <UserButton />;
   return (
-    <Link to="/login" className="btn btn-sm">
+    <Link to="/login" className="btn btn-sm" onClick={onNavigate}>
       Account
     </Link>
   );
