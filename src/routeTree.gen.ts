@@ -10,12 +10,19 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as BodycamRouteImport } from './routes/bodycam'
+import { Route as CostRouteImport } from './routes/cost'
+import { Route as DesksRouteImport } from './routes/desks'
 import { Route as FamilyRouteImport } from './routes/family'
 import { Route as InsideRouteImport } from './routes/inside'
 import { Route as IntelRouteImport } from './routes/intel'
+import { Route as JaildaysRouteImport } from './routes/jaildays'
 import { Route as LoginRouteImport } from './routes/login'
+import { Route as NameRouteImport } from './routes/name'
+import { Route as PleaRouteImport } from './routes/plea'
 import { Route as PortalRouteImport } from './routes/portal'
 import { Route as RecordsRouteImport } from './routes/records'
+import { Route as SeizedRouteImport } from './routes/seized'
 import { Route as StoreRouteImport } from './routes/store'
 import { Route as ToolsRouteImport } from './routes/tools'
 import { Route as ApiAuthSplatRouteImport } from './routes/api/auth/$'
@@ -23,6 +30,21 @@ import { Route as ApiAuthSplatRouteImport } from './routes/api/auth/$'
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const BodycamRoute = BodycamRouteImport.update({
+  id: '/bodycam',
+  path: '/bodycam',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CostRoute = CostRouteImport.update({
+  id: '/cost',
+  path: '/cost',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DesksRoute = DesksRouteImport.update({
+  id: '/desks',
+  path: '/desks',
   getParentRoute: () => rootRouteImport,
 } as any)
 const FamilyRoute = FamilyRouteImport.update({
@@ -40,9 +62,24 @@ const IntelRoute = IntelRouteImport.update({
   path: '/intel',
   getParentRoute: () => rootRouteImport,
 } as any)
+const JaildaysRoute = JaildaysRouteImport.update({
+  id: '/jaildays',
+  path: '/jaildays',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const LoginRoute = LoginRouteImport.update({
   id: '/login',
   path: '/login',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const NameRoute = NameRouteImport.update({
+  id: '/name',
+  path: '/name',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PleaRoute = PleaRouteImport.update({
+  id: '/plea',
+  path: '/plea',
   getParentRoute: () => rootRouteImport,
 } as any)
 const PortalRoute = PortalRouteImport.update({
@@ -53,6 +90,11 @@ const PortalRoute = PortalRouteImport.update({
 const RecordsRoute = RecordsRouteImport.update({
   id: '/records',
   path: '/records',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SeizedRoute = SeizedRouteImport.update({
+  id: '/seized',
+  path: '/seized',
   getParentRoute: () => rootRouteImport,
 } as any)
 const StoreRoute = StoreRouteImport.update({
@@ -73,24 +115,38 @@ const ApiAuthSplatRoute = ApiAuthSplatRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/bodycam': typeof BodycamRoute
+  '/cost': typeof CostRoute
+  '/desks': typeof DesksRoute
   '/family': typeof FamilyRoute
   '/inside': typeof InsideRoute
   '/intel': typeof IntelRoute
+  '/jaildays': typeof JaildaysRoute
   '/login': typeof LoginRoute
+  '/name': typeof NameRoute
+  '/plea': typeof PleaRoute
   '/portal': typeof PortalRoute
   '/records': typeof RecordsRoute
+  '/seized': typeof SeizedRoute
   '/store': typeof StoreRoute
   '/tools': typeof ToolsRoute
   '/api/auth/$': typeof ApiAuthSplatRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/bodycam': typeof BodycamRoute
+  '/cost': typeof CostRoute
+  '/desks': typeof DesksRoute
   '/family': typeof FamilyRoute
   '/inside': typeof InsideRoute
   '/intel': typeof IntelRoute
+  '/jaildays': typeof JaildaysRoute
   '/login': typeof LoginRoute
+  '/name': typeof NameRoute
+  '/plea': typeof PleaRoute
   '/portal': typeof PortalRoute
   '/records': typeof RecordsRoute
+  '/seized': typeof SeizedRoute
   '/store': typeof StoreRoute
   '/tools': typeof ToolsRoute
   '/api/auth/$': typeof ApiAuthSplatRoute
@@ -98,12 +154,19 @@ export interface FileRoutesByTo {
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/bodycam': typeof BodycamRoute
+  '/cost': typeof CostRoute
+  '/desks': typeof DesksRoute
   '/family': typeof FamilyRoute
   '/inside': typeof InsideRoute
   '/intel': typeof IntelRoute
+  '/jaildays': typeof JaildaysRoute
   '/login': typeof LoginRoute
+  '/name': typeof NameRoute
+  '/plea': typeof PleaRoute
   '/portal': typeof PortalRoute
   '/records': typeof RecordsRoute
+  '/seized': typeof SeizedRoute
   '/store': typeof StoreRoute
   '/tools': typeof ToolsRoute
   '/api/auth/$': typeof ApiAuthSplatRoute
@@ -112,36 +175,57 @@ export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
+    | '/bodycam'
+    | '/cost'
+    | '/desks'
     | '/family'
     | '/inside'
     | '/intel'
+    | '/jaildays'
     | '/login'
+    | '/name'
+    | '/plea'
     | '/portal'
     | '/records'
+    | '/seized'
     | '/store'
     | '/tools'
     | '/api/auth/$'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
+    | '/bodycam'
+    | '/cost'
+    | '/desks'
     | '/family'
     | '/inside'
     | '/intel'
+    | '/jaildays'
     | '/login'
+    | '/name'
+    | '/plea'
     | '/portal'
     | '/records'
+    | '/seized'
     | '/store'
     | '/tools'
     | '/api/auth/$'
   id:
     | '__root__'
     | '/'
+    | '/bodycam'
+    | '/cost'
+    | '/desks'
     | '/family'
     | '/inside'
     | '/intel'
+    | '/jaildays'
     | '/login'
+    | '/name'
+    | '/plea'
     | '/portal'
     | '/records'
+    | '/seized'
     | '/store'
     | '/tools'
     | '/api/auth/$'
@@ -149,12 +233,19 @@ export interface FileRouteTypes {
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  BodycamRoute: typeof BodycamRoute
+  CostRoute: typeof CostRoute
+  DesksRoute: typeof DesksRoute
   FamilyRoute: typeof FamilyRoute
   InsideRoute: typeof InsideRoute
   IntelRoute: typeof IntelRoute
+  JaildaysRoute: typeof JaildaysRoute
   LoginRoute: typeof LoginRoute
+  NameRoute: typeof NameRoute
+  PleaRoute: typeof PleaRoute
   PortalRoute: typeof PortalRoute
   RecordsRoute: typeof RecordsRoute
+  SeizedRoute: typeof SeizedRoute
   StoreRoute: typeof StoreRoute
   ToolsRoute: typeof ToolsRoute
   ApiAuthSplatRoute: typeof ApiAuthSplatRoute
@@ -167,6 +258,27 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof IndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/bodycam': {
+      id: '/bodycam'
+      path: '/bodycam'
+      fullPath: '/bodycam'
+      preLoaderRoute: typeof BodycamRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/cost': {
+      id: '/cost'
+      path: '/cost'
+      fullPath: '/cost'
+      preLoaderRoute: typeof CostRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/desks': {
+      id: '/desks'
+      path: '/desks'
+      fullPath: '/desks'
+      preLoaderRoute: typeof DesksRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/family': {
@@ -190,11 +302,32 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IntelRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/jaildays': {
+      id: '/jaildays'
+      path: '/jaildays'
+      fullPath: '/jaildays'
+      preLoaderRoute: typeof JaildaysRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/login': {
       id: '/login'
       path: '/login'
       fullPath: '/login'
       preLoaderRoute: typeof LoginRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/name': {
+      id: '/name'
+      path: '/name'
+      fullPath: '/name'
+      preLoaderRoute: typeof NameRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/plea': {
+      id: '/plea'
+      path: '/plea'
+      fullPath: '/plea'
+      preLoaderRoute: typeof PleaRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/portal': {
@@ -209,6 +342,13 @@ declare module '@tanstack/react-router' {
       path: '/records'
       fullPath: '/records'
       preLoaderRoute: typeof RecordsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/seized': {
+      id: '/seized'
+      path: '/seized'
+      fullPath: '/seized'
+      preLoaderRoute: typeof SeizedRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/store': {
@@ -237,12 +377,19 @@ declare module '@tanstack/react-router' {
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  BodycamRoute: BodycamRoute,
+  CostRoute: CostRoute,
+  DesksRoute: DesksRoute,
   FamilyRoute: FamilyRoute,
   InsideRoute: InsideRoute,
   IntelRoute: IntelRoute,
+  JaildaysRoute: JaildaysRoute,
   LoginRoute: LoginRoute,
+  NameRoute: NameRoute,
+  PleaRoute: PleaRoute,
   PortalRoute: PortalRoute,
   RecordsRoute: RecordsRoute,
+  SeizedRoute: SeizedRoute,
   StoreRoute: StoreRoute,
   ToolsRoute: ToolsRoute,
   ApiAuthSplatRoute: ApiAuthSplatRoute,
