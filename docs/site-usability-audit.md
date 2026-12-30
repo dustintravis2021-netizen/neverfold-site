@@ -8,6 +8,7 @@ Scope: all 16 page routes, shared navigation/footer, records discovery, introduc
 | --- | --- | --- |
 | Records competed with the main homepage task | Large amber records panel appeared before situation selection | Replaced with two modest text links at the bottom of the homepage; 11px disclaimer beneath, 44px-high link targets |
 | Repeated slogans replaced useful explanations | Homepage and family pages dismissed appointed lawyers and urged urgent purchases | Plain-language introductions, optional-book language and separation of legal help from purchases |
+| Free situation choices looked like purchases | Book prices appeared directly on the free tool-selection buttons | Removed those price badges; actual book listings and prices remain unchanged |
 | Incomplete archive presented as a complete history | Name search promised “One name. Whole timeline.” | Explicit archive limits, possible same-name matches and source checks |
 | Local notebook sounded like a public service | Plea introduction said it fixed offer comparison “anonymously” | Clearly identifies a browser-only notebook; examples and their statistics are not reported local offers |
 | A local form implied external submission | Correction description claimed the live site posted to an endpoint, but the handler only wrote localStorage | Description, button and confirmation now say nothing is sent or removed |

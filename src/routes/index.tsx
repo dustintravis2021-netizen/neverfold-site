@@ -44,7 +44,6 @@ function StartPage() {
         </div>
         <div className="missions" id="fights">
           {MISSIONS.map((m, i) => {
-            const sku = skuById(m.sku);
             const on = mission?.id === m.id;
             return (
               <button
@@ -64,7 +63,6 @@ function StartPage() {
                     {m.line}
                   </span>
                 </span>
-                <span className="badge">{sku ? `$${sku.price}` : ""}</span>
               </button>
             );
           })}
