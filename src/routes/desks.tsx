@@ -34,8 +34,8 @@ function DesksPage() {
     <div className="stack">
       <div>
         <div className="eyebrow">Never Fold Desks · Seven desks, one record</div>
-        <h1 className="display" style={{ fontSize: "clamp(40px, 10vw, 72px)", margin: 0 }}>START WITH THE RECORD.</h1>
-        <p className="lead">Every fight runs through a desk, and every desk runs on paper. Pick the desk that matches the front you are on, build the file first, and let the record carry the argument.</p>
+        <h1 className="display" style={{ fontSize: "clamp(40px, 10vw, 72px)", margin: 0 }}>Get your paperwork in order.</h1>
+        <p className="lead">Start with the part of the case that needs attention. Each desk suggests a way to organize documents, dates and questions so your next conversation is easier.</p>
         <div className="row">
           <Link className="btn btn-amber" to="/tools" search={{ tool: "rights-card" }}>Start in Tools</Link>
           <Link className="btn" to="/store">Browse the Store</Link>
@@ -44,7 +44,7 @@ function DesksPage() {
       </div>
       <div>
         <p className="eyebrow">The desks</p>
-        <h2 className="display" style={{ fontSize: 32 }}>Seven desks. One spine.</h2>
+        <h2 className="display" style={{ fontSize: 32 }}>Choose a place to start.</h2>
         <p className="muted">Criminal, parole, civil, war room, institutional, and money — all bolted to the same record spine, so a fact proven at one desk holds at every desk.</p>
         <div className="sku-grid">
           {DESKS.map((desk) => (
@@ -60,7 +60,7 @@ function DesksPage() {
       </div>
       <div>
         <p className="eyebrow">Guardrails</p>
-        <h2 className="display" style={{ fontSize: 32 }}>Quarantine first. Publish last.</h2>
+        <h2 className="display" style={{ fontSize: 32 }}>Check it before you share it.</h2>
         <p className="muted">The desks move fast because the rules are fixed. These guardrails keep a strong record from being poisoned by a weak claim.</p>
         <div className="sku-grid">
           {GUARDRAILS.map((rule) => (
@@ -75,7 +75,7 @@ function DesksPage() {
       </div>
       <div>
         <p className="eyebrow">Next step</p>
-        <h2 className="display" style={{ fontSize: 32 }}>Pick a desk. Open the file.</h2>
+        <h2 className="display" style={{ fontSize: 32 }}>You do not need to do it all today.</h2>
         <p className="muted">Run the free tools first, then take the workbooks from the store when the desk needs deeper paper.</p>
         <div className="row">
           <Link className="btn btn-amber" to="/tools" search={{ tool: "rights-card" }}>Open Tools</Link>

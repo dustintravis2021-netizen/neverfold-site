@@ -20,10 +20,10 @@ function StartPage() {
     <div className="stack">
       <header className="lead home-intro">
         <div className="eyebrow">Never Fold Media · Texas · not a law firm</div>
-        <h1 className="hero-title display">What happened?</h1>
+        <h1 className="hero-title display">Let’s work out the next step.</h1>
         <p>
-          Pick the fight. The date is free. The manual is how you walk in ready. A prepared person
-          with one case is more work than a court-appointed lawyer moving forty pleas.
+          Court papers can be hard to make sense of, especially when you are helping someone else.
+          Start with your situation below. The tools are free to use; books are optional.
         </p>
         <div className="row" style={{ marginTop: 16 }}>
           <a className="btn" href={FACEBOOK_URL} target="_blank" rel="noopener noreferrer">
@@ -83,7 +83,7 @@ function StartPage() {
           <div>
             <div className="eyebrow">Go deeper · Manuals</div>
             <h2 className="display" id="reading-heading">
-              For the person inside. And outside.
+              Something to read, when you’re ready.
             </h2>
           </div>
           <Link to="/store">Browse all books →</Link>
@@ -92,7 +92,7 @@ function StartPage() {
           <article className="panel edge-crimson">
             <div className="t-lbl">Inside</div>
             <h2 className="display" style={{ fontSize: 30, margin: "4px 0" }}>
-              In the bunk.
+              For someone in custody
             </h2>
             <p className="muted">
               {inside?.title}. Paperback, mailed by the publisher to the jail or prison. Not from a
@@ -111,7 +111,7 @@ function StartPage() {
           <article className="panel edge-amber">
             <div className="t-lbl">Outside</div>
             <h2 className="display" style={{ fontSize: 30, margin: "4px 0" }}>
-              Tonight, on a phone.
+              For the person helping at home
             </h2>
             <p className="muted">
               {flagship?.title}. For the person who can still buy, run the clock, and order the
@@ -133,14 +133,14 @@ function StartPage() {
       <section className="panel">
         <div className="eyebrow">Why the books exist</div>
         <p>
-          Justice is not the product. Speed is. Pleas in, fees out. The other side already has the
-          paper. These manuals hand it back so you can fight the case, beat the date, and make the
-          hearing.
+          It is easier to ask a useful question when you have the paperwork in front of you.
+          These resources help you put dates, documents and questions in one place, whether you
+          are working with a lawyer or trying to understand a notice before your first call.
         </p>
         <p className="muted" style={{ marginBottom: 0 }}>
-          If a lawyer will actually fight, hand them the book. If the one you were given is walking
-          you to a plea, the book is how you go in yourself. Nothing here says hide, lie, or break
-          the law.
+          Start with the free tools. Keep the original notice, check which court issued it, and
+          write down anything you do not understand. A book can help you prepare, but it does not
+          replace advice from a licensed lawyer who knows your case.
         </p>
       </section>
 
@@ -151,8 +151,8 @@ function StartPage() {
         <Link to="/tools" search={{ tool: "art17151" }}>
           Clocks and tickets
         </Link>
-        <Link to="/portal">Run your paper · $49</Link>
-        <Link to="/records">Ranges</Link>
+        <Link to="/portal">Case worksheet</Link>
+        <Link to="/records">Public records</Link>
       </nav>
 
       <section className="home-records" aria-label="Public records">

@@ -33,9 +33,9 @@ function IntelPage() {
       <div>
         <div className="eyebrow">{HUBS.length} courthouses · Permian first</div>
         <h1 className="display" style={{ fontSize: "clamp(40px, 10vw, 64px)", margin: 0 }}>
-          Where the case is
+          Find the right court office.
         </h1>
-        <p className="muted">Clerk, courts, and the public portal. The Basin is first. The big counties are the rest of Texas.</p>
+        <p className="muted">Search by county or city for a clerk portal, phone number and courthouse address. Start with the county named on your paperwork. Confirm hours and filing instructions with the office before making a trip.</p>
       </div>
 
       <div className="row">
@@ -77,7 +77,7 @@ function IntelPage() {
         <div className="panel panel-accent">
           <div className="between">
             <h2 className="display" style={{ fontSize: 28, margin: 0 }}>
-              Watched timelines
+              Saved watches & example changes
             </h2>
             <span className="badge">Local</span>
           </div>
@@ -101,7 +101,7 @@ function IntelPage() {
               </div>
             ))}
           </div>
-          <p className="mono muted">CourtListener/RECAP + county public pages. No blind mass scrape.</p>
+          <p className="muted">The changes shown above are labeled examples, not a live clerk feed. Saved watches are browser notes unless the registration service confirms otherwise.</p>
         </div>
 
         <form
@@ -148,8 +148,9 @@ function IntelPage() {
             Register the number
           </h2>
           <p className="muted">
-            Same desk as v6. A live deploy registers the watch on the docket-diff API. If that route
-            is down, the number stays on this phone and nothing is emailed.
+            This form attempts to register a case watch. Read the status after submitting: if the
+            service is unavailable, the watch is saved only in this browser and no email is sent.
+            Keep checking the official docket; a saved watch is not a court notification.
           </p>
           <input name="website" tabIndex={-1} autoComplete="off" aria-hidden style={{ position: "absolute", left: -9999 }} />
           <label className="field-label">
@@ -169,7 +170,7 @@ function IntelPage() {
             <input name="email" type="email" placeholder="you@example.com" />
           </label>
           <button className="btn btn-amber" type="submit">
-            Activate case watch
+            Request a case watch
           </button>
           {status && <div className="mono">{status}</div>}
         </form>

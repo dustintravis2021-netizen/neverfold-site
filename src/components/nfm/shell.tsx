@@ -1,3 +1,4 @@
+import { ReadingNotes } from "@/components/nfm/reading-notes";
 import { FACEBOOK_URL } from "@/lib/nfm/seo";
 import { Link, useRouterState } from "@tanstack/react-router";
 import { useEffect, useRef, useState } from "react";
@@ -11,7 +12,7 @@ const NAV_GROUPS = [
   {
     label: "Start here",
     links: [
-      { to: "/", label: "Fight" },
+      { to: "/", label: "Start here" },
       { to: "/family", label: "Family" },
       { to: "/inside", label: "Inside" },
       { to: "/desks", label: "Desks" },
@@ -193,6 +194,7 @@ export function Shell({ children }: { children: React.ReactNode }) {
 
       <main className="page" id="main-content" tabIndex={-1}>
         {children}
+        <ReadingNotes path={path} />
       </main>
       <footer className="site-footer">
         <div className="row">
@@ -209,7 +211,7 @@ export function Shell({ children }: { children: React.ReactNode }) {
           roll. This site does not write a defense for them.
         </div>
         <div className="row">
-          <Link to="/records">Ranges</Link>
+          <Link to="/records">Public records</Link>
           <button
             type="button"
             className="btn btn-crimson btn-sm"
@@ -381,10 +383,11 @@ function TakedownSheet() {
   const [status, setStatus] = useState("");
   return (
     <>
-      <SheetHead title="Takedown desk" />
+      <SheetHead title="Correction notes" />
       <p className="muted">
-        Correction, expunction, sealed record, or wrong-person match. Logged on this device in the
-        preview. The live site posts to the takedown endpoint.
+        Use this to keep a correction, sealed-record or wrong-person note on this device.
+        This form does not send a request or remove a record. Keep the original source link
+        and any supporting order for a separate request to the publisher or record custodian.
       </p>
       <form
         className="stack"
@@ -403,7 +406,7 @@ function TakedownSheet() {
             at: new Date().toISOString(),
           });
           localStorage.setItem(key, JSON.stringify(prev.slice(0, 20)));
-          setStatus(`Logged ${caseNo}. No raw email was stored.`);
+          setStatus(`Saved ${caseNo} in this browser only. Nothing was sent or removed.`);
           e.currentTarget.reset();
         }}
       >
@@ -423,7 +426,7 @@ function TakedownSheet() {
           </select>
         </label>
         <button className="btn btn-crimson" type="submit">
-          File takedown note
+          Save a local correction note
         </button>
         {status && <div className="mono">{status}</div>}
       </form>

@@ -20,14 +20,15 @@ function StorePage() {
   return (
     <div className="stack">
       <div>
-        <div className="eyebrow">Bookstore · non-UPL · non-FCRA</div>
+        <div className="eyebrow">Books & optional memberships</div>
         <h1 className="display" style={{ fontSize: "clamp(40px, 10vw, 64px)", margin: 0 }}>
-          The shelf
+          Find the right book.
         </h1>
         <p className="muted">
-          Inside edition for the person in custody. Texas manuals for the fight. California, Florida,
-          and New York for the rest of the country. Vaults are the editable motions. Two books take
-          10% off, three take 15%, five take 25%.
+          Browse by state or subject before choosing a title. The inside edition is for someone
+          in custody; the other manuals and template collections are for preparation at home.
+          Pack discounts are 10% for two books, 15% for three, and 25% for five. Free tools
+          remain available without a purchase.
         </p>
       </div>
       <div>
@@ -43,7 +44,7 @@ function StorePage() {
 </article>
 ))}
 </div>
-<p className="muted">Live titles below check out on Gumroad. Titles marked Coming soon are not on sale yet — no dead buy buttons.</p>
+<p className="muted">Available titles open Gumroad for checkout. Check the product listing for format, delivery and purchase terms. Titles marked Coming soon are not available to buy.</p>
 </div>
 <div className="chips">
         {FILTERS.map((f) => (

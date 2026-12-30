@@ -50,12 +50,12 @@ function BodycamPage() {
       <div>
         <div className="eyebrow">Bodycam delete clock · preservation letter</div>
         <h1 className="display" style={{ fontSize: "clamp(40px, 10vw, 64px)", margin: 0 }}>
-          Video deletes itself.
+          Keep track of a video request.
         </h1>
         <p>
-          Most agencies auto-delete bodycam/dashcam video after a retention window unless it is
-          flagged as evidence. Pick the incident date and the agency's retention period — if you do
-          not know it, assume 30 days and send the letter today.
+          Use the incident date and a retention period to explore an estimated date. The period
+          you select is an assumption, not confirmation of an agency’s policy. If you do not
+          know the policy, ask the records office and discuss preservation with counsel promptly.
         </p>
         <Guardrail extra="Retention varies by agency and by whether the video was flagged. Sending the letter early is the whole point." />
       </div>

@@ -37,7 +37,7 @@ function NamesPage() {
   return (
     <div className="stack">
       <div>
-        <div className="eyebrow">Ector County · public paper · city blotter</div>
+        <div className="eyebrow">Ector County & Odessa · published records</div>
         <h1 className="display" style={{ fontSize: "clamp(40px, 10vw, 64px)", margin: 0 }}>
           {view === "BLOTTER"
             ? "Daily blotter"
@@ -47,7 +47,7 @@ function NamesPage() {
                 ? "Civil forfeitures"
                 : kind === "DISPOSITION"
                   ? "Felony dispositions"
-                  : "Full names"}
+                  : "Felony records"}
         </h1>
         {view === "ROLL" ? (
           kind === "DISPOSITION" ? (
@@ -73,10 +73,9 @@ function NamesPage() {
         ) : null}
         {view === "BLOTTER" ? (
           <p>
-            Odessa posts the daily police blotter as PDFs on a city page most people never open. The
-            new files do not print suspect names or victim names. Every offense line from the files
-            we opened is below, sex offenses included. If the PDF has no name, this page does not
-            invent one.
+            Browse the Odessa police blotter files loaded here, organized by date. The city PDFs
+            do not print suspect or victim names. Each day links back to its original PDF;
+            this page is not a live incident feed or a complete police history.
           </p>
         ) : null}
         {view === "FORFEITURE" ? (
@@ -87,6 +86,14 @@ function NamesPage() {
           </p>
         ) : null}
       </div>
+
+      <p className="muted record-coverage">
+        {view === "BLOTTER"
+          ? `${BLOTTER.length} loaded blotter files · latest file: ${BLOTTER[0]?.label ?? "none loaded"}. Not a live feed.`
+          : view === "FORFEITURE"
+            ? `${FORFEITURES.length} published civil forfeiture entries. See each card for its edition date and source.`
+            : `${ROLL.length} loaded felony entries. This is a publication archive, not a complete or current court docket.`}
+      </p>
 
       <div className="row">
         <button

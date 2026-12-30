@@ -14,7 +14,6 @@ const SAMPLE = `Offense report, Ector County. Arrest date March 2, 2026. Charged
 
 function PortalPage() {
   const nfm = useNfm();
-  const sku = skuById("PORTAL-01");
   const open = nfm.pack.some((p) => p.id === "PORTAL-01");
   const [text, setText] = useState("");
   const [note, setNote] = useState("");
@@ -44,18 +43,17 @@ function PortalPage() {
   return (
     <div className="stack">
       <section className="panel panel-accent">
-        <div className="eyebrow">Case portal · ${sku?.price} a matter · stays on this phone</div>
+        <div className="eyebrow">Case worksheet · processed in this browser</div>
         <h1 className="display" style={{ fontSize: "clamp(40px, 10vw, 64px)", margin: 0 }}>
-          Put the paper in. Get the three ways out.
+          Make sense of the documents you have.
         </h1>
         <p>
-          Upload the discovery PDF or describe the situation. You get the dates, the paper that is missing,
-          the ways this kind of file usually ends, and a workup of court-appointed against a lawyer you pay
-          against pro se. It is a field worksheet from the manuals. It is not a prediction, not a lawyer, and
-          not your verdict.
+          Choose a text-based PDF or paste a short description. This worksheet uses built-in
+          rules to identify possible dates, document gaps and questions to review. It does
+          not read a court docket, verify allegations or predict how a case will end.
         </p>
         <p className="muted" style={{ marginBottom: 0 }}>
-          The file is read on your phone. It is not uploaded to us. Do not put a minor's name in the box.
+          File text is processed here rather than uploaded for this worksheet. Avoid names of minors and other sensitive details.
           Sex-offense matters get no workup. An indictment is an accusation.
         </p>
       </section>
@@ -154,14 +152,15 @@ function Result({ work, open }: { work: Workup; open: boolean }) {
             ${sku?.price}
           </h2>
           <p>
-            Ways this file usually ends. Court-appointed against a lawyer you pay against pro se. The
-            gameplan in order. The manual that matches the lane. One matter. Yours stays on this phone.
+            The extended worksheet describes general case paths and preparation questions.
+            It does not recommend a plea, select representation or assess your chances.
           </p>
           <button type="button" className="btn btn-amber" onClick={() => sku && nfm.addSku(sku.id)}>
-            Unlock this workup · ${sku?.price}
+            Open worksheet preview
           </button>
           <p className="mono muted" style={{ marginBottom: 0 }}>
-            Adding it to the pack opens it here. Checkout is Gumroad, same as the books.
+            This button adds the worksheet to your local pack and opens the preview. It does not
+            charge a card or confirm a purchase.
           </p>
         </section>
       )}

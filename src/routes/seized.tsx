@@ -72,7 +72,7 @@ function SeizedPage() {
       <div>
         <div className="eyebrow">Seized asset clock · Texas forfeiture ch. 59</div>
         <h1 className="display" style={{ fontSize: "clamp(40px, 10vw, 64px)", margin: 0 }}>
-          They took it. Clock is running.
+          When property has been seized.
         </h1>
         <p>
           Cash on a traffic stop, a truck, a phone, a house — Texas civil forfeiture moves on paper

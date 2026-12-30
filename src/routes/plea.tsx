@@ -115,20 +115,19 @@ function PleaPage() {
       <div>
         <div className="eyebrow">Plea offer board · anonymous · local-only</div>
         <h1 className="display" style={{ fontSize: "clamp(40px, 10vw, 64px)", margin: 0 }}>
-          Compare before you sign.
+          Keep your plea-offer notes together.
         </h1>
         <p>
-          Defendants have nowhere to compare plea offers. This board fixes that — anonymously. Right
-          now it is <strong>local-only</strong>: entries you add stay in this browser, and the seed
-          rows are clearly labeled EXAMPLES, not real offers. A moderated shared backend is the
-          next step (see README-DROPIN.md). Never post your name, cause number, or anything that
-          identifies you.
+          This is a <strong>local notebook, not a public database</strong>. Entries stay in
+          this browser. The example rows are illustrations, not offers reported by other
+          people. Use the fields to prepare questions for your lawyer, and leave out names,
+          cause numbers and other identifying details.
         </p>
         <Guardrail extra="An offer in one case does not guarantee the same offer in another. Priors, facts, and the prosecutor matter." />
       </div>
 
       <section className="panel panel-accent">
-        <div className="eyebrow">Medians for shown entries</div>
+        <div className="eyebrow">Summary of displayed notes · includes examples</div>
         <div className="row" style={{ gap: 18 }}>
           <span><strong>{stats.count}</strong> entries</span>
           <span>Probation median: <strong>{stats.probation == null ? "—" : `${stats.probation} mo`}</strong></span>
