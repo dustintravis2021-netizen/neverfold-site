@@ -944,3 +944,12 @@ tr.quar td { background: color-mix(in srgb, var(--color-crimson) 12%, var(--colo
 @media (max-width: 759px) {
   .top-actions .btn { padding-inline: 9px; font-size: 10px; }
 }
+
+.home-records {
+  border-top: 1px solid var(--color-line);
+  padding-top: 12px;
+  font-size: 13px;
+}
+.home-records nav { gap: 4px 16px; }
+.home-records a { display: inline-flex; align-items: center; min-height: 44px; }
+.home-records p { margin: 4px 0 0; font-size: 11px; line-height: 1.5; max-width: 85ch; }
