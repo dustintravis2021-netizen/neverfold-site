@@ -23,6 +23,31 @@ function StartPage() {
         </p>
       </header>
 
+      <section className="panel edge-amber stack" aria-labelledby="public-records-heading">
+        <div>
+          <div className="eyebrow">Public records · Free to read</div>
+          <h2 className="display" id="public-records-heading" style={{ fontSize: 32, margin: 0 }}>
+            Police blotter & felony dispositions
+          </h2>
+          <p className="muted" style={{ marginBottom: 0 }}>
+            Browse the Odessa police blotter or see published Ector County felony case outcomes.
+            No account required.
+          </p>
+        </div>
+        <div className="row">
+          <Link className="btn btn-amber" to="/records" search={{ view: "BLOTTER" }}>
+            Police Blotter
+          </Link>
+          <Link
+            className="btn btn-amber"
+            to="/records"
+            search={{ view: "ROLL", kind: "DISPOSITION" }}
+          >
+            Felony Dispositions
+          </Link>
+        </div>
+      </section>
+
       <section className="stack mission-section" aria-labelledby="choose-fight">
         <div className="section-heading">
           <div>

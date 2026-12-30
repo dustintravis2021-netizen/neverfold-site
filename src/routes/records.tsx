@@ -3,14 +3,33 @@ import { useMemo, useState } from "react";
 import { BLOTTER, BLOTTER_PAGE, blotterIsSex, type BlotterDay } from "@/lib/nfm/blotter";
 import { FORFEITURES, ROLL, isQuarantined, type RollKind } from "@/lib/nfm/wire";
 
-export const Route = createFileRoute("/records")({ component: NamesPage });
-
 type View = "ROLL" | "SEX" | "BLOTTER" | "FORFEITURE";
+type RecordsSearch = { view?: View; kind?: RollKind };
+
+export const Route = createFileRoute("/records")({
+  validateSearch: (search: Record<string, unknown>): RecordsSearch => ({
+    view:
+      search.view === "ROLL" ||
+      search.view === "SEX" ||
+      search.view === "BLOTTER" ||
+      search.view === "FORFEITURE"
+        ? search.view
+        : undefined,
+    kind: search.kind === "INDICTMENT" || search.kind === "DISPOSITION" ? search.kind : undefined,
+  }),
+  component: NamesPage,
+});
 
 const REGISTRY = "https://publicsite.dps.texas.gov/SexOffenderRegistry";
 
 function NamesPage() {
-  const [view, setView] = useState<View>("ROLL");
+  const search = Route.useSearch();
+  const navigate = Route.useNavigate();
+  const view = search.view ?? "ROLL";
+  const kind = search.kind ?? "ALL";
+  const setView = (next: View) => {
+    void navigate({ search: { view: next } });
+  };
   const sexCount = ROLL.filter((r) => isQuarantined(r.detail)).length;
 
   return (
@@ -24,14 +43,24 @@ function NamesPage() {
               ? "Sex offenses"
               : view === "FORFEITURE"
                 ? "Civil forfeitures"
-                : "Full names"}
+                : kind === "DISPOSITION"
+                  ? "Felony dispositions"
+                  : "Full names"}
         </h1>
         {view === "ROLL" ? (
-          <p>
-            First- and second-degree felony indictments and dispositions, printed with the name the
-            Odessa American used. An indictment is an accusation. Every person on that list is
-            presumed innocent until a court says otherwise.
-          </p>
+          kind === "DISPOSITION" ? (
+            <p>
+              Published first- and second-degree felony dispositions from Ector County, with case
+              outcomes and source links as printed by the Odessa American. A disposition is what the
+              court did; an indictment alone is not a conviction.
+            </p>
+          ) : (
+            <p>
+              First- and second-degree felony indictments and dispositions, printed with the name
+              the Odessa American used. An indictment is an accusation. Every person on that list is
+              presumed innocent until a court says otherwise.
+            </p>
+          )
         ) : null}
         {view === "SEX" ? (
           <p>
@@ -61,6 +90,7 @@ function NamesPage() {
         <button
           type="button"
           className={view === "ROLL" ? "btn btn-amber btn-sm" : "btn btn-sm"}
+          aria-pressed={view === "ROLL"}
           onClick={() => setView("ROLL")}
         >
           Felony roll {ROLL.length}
@@ -68,6 +98,7 @@ function NamesPage() {
         <button
           type="button"
           className={view === "SEX" ? "btn btn-crimson btn-sm" : "btn btn-sm"}
+          aria-pressed={view === "SEX"}
           onClick={() => setView("SEX")}
         >
           Sex offenses {sexCount}
@@ -75,6 +106,7 @@ function NamesPage() {
         <button
           type="button"
           className={view === "BLOTTER" ? "btn btn-amber btn-sm" : "btn btn-sm"}
+          aria-pressed={view === "BLOTTER"}
           onClick={() => setView("BLOTTER")}
         >
           Blotter
@@ -82,6 +114,7 @@ function NamesPage() {
         <button
           type="button"
           className={view === "FORFEITURE" ? "btn btn-amber btn-sm" : "btn btn-sm"}
+          aria-pressed={view === "FORFEITURE"}
           onClick={() => setView("FORFEITURE")}
         >
           Forfeitures {FORFEITURES.length}
@@ -98,7 +131,12 @@ function NamesPage() {
 
 function RollView() {
   const [q, setQ] = useState("");
-  const [kind, setKind] = useState<"ALL" | RollKind>("ALL");
+  const search = Route.useSearch();
+  const navigate = Route.useNavigate();
+  const kind = search.kind ?? "ALL";
+  const setKind = (next: "ALL" | RollKind) => {
+    void navigate({ search: { view: "ROLL", kind: next === "ALL" ? undefined : next } });
+  };
   const rows = useMemo(() => {
     const needle = q.trim().toLowerCase();
     return ROLL.filter((r) => {
@@ -122,6 +160,7 @@ function RollView() {
             key={k}
             type="button"
             className={kind === k ? "btn btn-amber btn-sm" : "btn btn-sm"}
+            aria-pressed={kind === k}
             onClick={() => setKind(k)}
           >
             {k === "ALL" ? "All" : k === "INDICTMENT" ? "Indictments" : "Dispositions"}
