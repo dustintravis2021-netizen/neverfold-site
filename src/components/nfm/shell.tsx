@@ -12,20 +12,20 @@ import { pad, splitRemain } from "@/lib/nfm/dates";
 import { deadlineOf, useNfm } from "@/lib/nfm/state";
 
 const NAV = [
-  { to: "/", label: "Fight" },
-  { to: "/family", label: "Family" },
-  { to: "/inside", label: "Inside" },
-  { to: "/store", label: "Books" },
-  { to: "/records", label: "Names" },
-  { to: "/name", label: "Timeline" },
-  { to: "/seized", label: "Seized" },
-  { to: "/cost", label: "Cost" },
-  { to: "/bodycam", label: "Bodycam" },
-  { to: "/jaildays", label: "Jail Days" },
-  { to: "/plea", label: "Plea" },
-  { to: "/tools", label: "Tools" },
-  { to: "/desks", label: "Desks" },
-  { to: "/portal", label: "Portal" },
+  { to: "/", label: "Start Here", description: "Choose a case and next steps." },
+  { to: "/family", label: "Family Support", description: "Help someone facing jail or court." },
+  { to: "/inside", label: "Prison & Parole", description: "Appeals, parole, and revocation." },
+  { to: "/store", label: "Books & Manuals", description: "Browse the educational workbooks." },
+  { to: "/records", label: "Public Records", description: "Indictments, outcomes, and blotter." },
+  { to: "/name", label: "Name Timeline", description: "Search the public roll by name." },
+  { to: "/seized", label: "Seized Property", description: "Estimate forfeiture deadlines." },
+  { to: "/cost", label: "Cost Calculator", description: "Estimate bond, fines, and fees." },
+  { to: "/bodycam", label: "Preserve Bodycam", description: "Video deadlines and request letters." },
+  { to: "/jaildays", label: "Jail Days Counter", description: "Track time held and release clocks." },
+  { to: "/plea", label: "Plea Offer Board", description: "Compare examples and saved offers." },
+  { to: "/tools", label: "Legal Tools", description: "Checklists, letters, and calculators." },
+  { to: "/desks", label: "Case Desks", description: "Organize work by case topic." },
+  { to: "/portal", label: "Case Worksheet", description: "Review case papers on your device." },
 ] as const;
 
 export function Shell({ children }: { children: React.ReactNode }) {
@@ -52,17 +52,6 @@ export function Shell({ children }: { children: React.ReactNode }) {
           <b>NEVER FOLD</b>
           <span>UNREPRESENTED</span>
         </Link>
-        <nav className="desk-nav" aria-label="Primary">
-          {NAV.map((item) => (
-            <Link
-              key={item.to}
-              to={item.to}
-              className={path === item.to ? "active" : undefined}
-            >
-              {item.label}
-            </Link>
-          ))}
-        </nav>
         <div className="top-actions">
           <button type="button" className="btn btn-sm" onClick={nfm.toggleTheme} aria-label="Toggle theme">
             {nfm.theme === "dark" ? "Day" : "Night"}
@@ -76,6 +65,20 @@ export function Shell({ children }: { children: React.ReactNode }) {
           </button>
         </div>
       </header>
+
+      <nav className="desk-nav" aria-label="Primary">
+        {NAV.map((item) => (
+          <Link
+            key={item.to}
+            to={item.to}
+            className={path === item.to ? "active" : undefined}
+            aria-current={path === item.to ? "page" : undefined}
+          >
+            <span className="nav-label">{item.label}</span>
+            <span className="nav-description">{item.description}</span>
+          </Link>
+        ))}
+      </nav>
 
       {mission && remain && (
         <Link to="/" className={`clock-strip ${tone} ${hot ? "pulse" : ""}`}>
@@ -115,10 +118,14 @@ export function Shell({ children }: { children: React.ReactNode }) {
 
       <nav className="dock" aria-label="Mobile">
         {NAV.map((item) => (
-          <Link key={item.to} to={item.to} className={path === item.to ? "active" : undefined}>
-            <span className="display" style={{ fontSize: 16, letterSpacing: "0.08em" }}>
-              {item.label}
-            </span>
+          <Link
+            key={item.to}
+            to={item.to}
+            className={path === item.to ? "active" : undefined}
+            aria-current={path === item.to ? "page" : undefined}
+          >
+            <span className="nav-label">{item.label}</span>
+            <span className="nav-description">{item.description}</span>
           </Link>
         ))}
       </nav>
