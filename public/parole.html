@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Texas Parole Desk — Never Fold</title>
+<meta name="description" content="Texas Board of Pardons and Paroles vote codes, panel rules, and a browser-only parole packet builder. Not legal advice." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=IBM+Plex+Mono:wght@400;600&family=Outfit:wght@400;600&display=swap" rel="stylesheet" />
+<style>
+:root{--bg:#090B0D;--surface:#12161B;--ink:#ECE8DF;--muted:#A6A299;--line:rgba(236,232,223,.16);--amber:#E09F3E;--crimson:#C1121F}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Outfit,system-ui,sans-serif;line-height:1.45}a{color:var(--amber)}header,main{max-width:980px;margin:0 auto;padding:20px}header{display:flex;justify-content:space-between;gap:12px;align-items:end;border-bottom:1px solid var(--line)}.brand{font-family:"Bebas Neue",sans-serif;font-size:34px;letter-spacing:.04em;text-decoration:none;color:var(--ink)}h1,h2{font-family:"Bebas Neue",sans-serif;letter-spacing:.04em;margin:0 0 8px}h1{font-size:clamp(42px,8vw,72px);line-height:.9}.mono{font-family:"IBM Plex Mono",monospace}.muted{color:var(--muted)}.warn{border-left:3px solid var(--crimson);padding:8px 12px;color:var(--muted)}table{width:100%;border-collapse:collapse;font-size:14px}th,td{border-bottom:1px solid var(--line);text-align:left;padding:8px 6px;vertical-align:top}th{font-family:"IBM Plex Mono",monospace;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}.panel{background:var(--surface);border:1px solid var(--line);padding:16px;margin:16px 0}label{display:block;font-family:"IBM Plex Mono",monospace;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:12px 0 4px}input,select,textarea{width:100%;background:#090B0D;color:var(--ink);border:1px solid var(--line);padding:10px;font:16px Outfit,sans-serif}textarea{min-height:110px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}@media(max-width:700px){.grid{grid-template-columns:1fr}}button,.btn{background:var(--amber);color:#090B0D;border:0;padding:10px 14px;font-family:"IBM Plex Mono",monospace;font-weight:600;text-transform:uppercase;letter-spacing:.05em;cursor:pointer;text-decoration:none;display:inline-block}button.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}pre{white-space:pre-wrap;background:#090B0D;padding:12px;border:1px solid var(--line)}
+</style>
+</head>
+<body>
+<header>
+  <div><a class="brand" href="/">NEVER FOLD</a><div class="mono muted">Parole desk · checked 2026-12-29</div></div>
+  <a class="btn" href="/desks">Desks</a>
+</header>
+<main>
+  <p class="mono" style="color:var(--amber)">TEXAS BOARD OF PARDONS AND PAROLES</p>
+  <h1>THE VOTE IS A RISK CALL. THE PACKET IS A RISK REPORT.</h1>
+  <p class="warn">This page is a reading of the Board’s own vote sheet and review process. It is not a law firm, not a prediction, and not a release order. An approval can be withdrawn if new information hits the file.</p>
+
+  <section class="panel">
+    <h2>HOW THE VOTE ACTUALLY WORKS</h2>
+    <ul>
+      <li>A normal panel is three voters. A majority is two <strong>identical</strong> votes. Voting is sequential: if the first two match, it stops. If they differ, the third breaks the tie.</li>
+      <li>FI-1 and FI-6R are not “two yes.” Different favorable codes are a split.</li>
+      <li>Government Code §508.046 cases do not use a three-person panel. Capital felony, continuous trafficking, continuous sexual abuse of a young child, indecency with a child by contact, and aggravated sexual assault need five votes of the seven-member Board.</li>
+      <li>The file the panel reads includes the Institutional Parole Officer interview and case summary, disciplinary history, program completion, offense, prior revocations, protest letters, and victim input. A packet is not required and is not the vote.</li>
+    </ul>
+    <p class="muted">Sources: <a href="https://www.tdcj.texas.gov/bpp/what_is_parole/review.htm">review process</a> · <a href="https://www.tdcj.texas.gov/bpp/what_is_parole/vote-options.htm">vote options</a></p>
+  </section>
+
+  <section class="panel">
+    <h2>APPROVAL CODES</h2>
+    <p class="muted">FI means Further Investigation. It is not “you walk today.”</p>
+    <table>
+      <thead><tr><th>Code</th><th>What it does</th></tr></thead>
+      <tbody>
+        <tr><td class="mono">FI-1</td><td>Release when eligible. Not “as soon as processing is done.”</td></tr>
+        <tr><td class="mono">FI-2</td><td>Release on a specified future month and year.</td></tr>
+        <tr><td class="mono">FI-3R</td><td>Program, then parole. CHANGES, Life Skills, CIP, STRIVE, or THRIVE. There is no current FI-3.</td></tr>
+        <tr><td class="mono">FI-4R</td><td>Sex Offender Education Program. Not before four months from the specified date.</td></tr>
+        <tr><td class="mono">FI-5</td><td>In-Prison Therapeutic Community, then aftercare.</td></tr>
+        <tr><td class="mono">FI-6</td><td>DWI program, then a continuum of care. This is not PRTC.</td></tr>
+        <tr><td class="mono">FI-6R</td><td>PRTC, PRSAP, IPTC, Female Cognitive Pre-Release, SUEP, or another approved tier. Not before six months from the specified date.</td></tr>
+        <tr><td class="mono">FI-7R</td><td>SVORI. Not before seven months.</td></tr>
+        <tr><td class="mono">FI-9R</td><td>Nine-month Sex Offender Treatment Program.</td></tr>
+        <tr><td class="mono">FI-18R</td><td>Eighteen-month Sex Offender Treatment Program.</td></tr>
+        <tr><td class="mono">CU/FI</td><td>Consecutive-sentence eligibility date, inside a three-year window.</td></tr>
+        <tr><td class="mono">RMS</td><td>Release to mandatory supervision. This is an approval, not a denial.</td></tr>
+      </tbody>
+    </table>
+    <p class="muted">Program list: <a href="https://www.tdcj.texas.gov/bpp/what_is_parole/parole-voted_programs.htm">parole-voted programs</a>. Credit for a similar completed program is discretion, not a right.</p>
+  </section>
+
+  <section class="panel">
+    <h2>DENIAL CODES</h2>
+    <p class="warn">There is no “Serve to MR/MS” code. Kill that shorthand.</p>
+    <table>
+      <thead><tr><th>Code</th><th>What it does</th></tr></thead>
+      <tbody>
+        <tr><td class="mono">NR</td><td>Deny and set the next review. Annual review is the rule only outside Government Code §508.149(a) and second- or third-degree injury to a child under Penal Code §22.04. Those listed offenses can be set off up to five years, and not less than one. “Usually one year” is false for the cases that matter most.</td></tr>
+        <tr><td class="mono">SA</td><td>No regular subsequent parole review. Serve the balance unless mandatory-supervision consideration is still available before the projected release date. Not automatic flat time.</td></tr>
+        <tr><td class="mono">CU/NR · CU/SA</td><td>Consecutive-sentence versions, with the same one-year and five-year limits.</td></tr>
+        <tr><td class="mono">DMS</td><td>Deny mandatory supervision and reset that review in one year. Separate from the parole vote.</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="panel">
+    <h2>THE SCORE</h2>
+    <p>Guidelines produce a score from 1 to 7: offense severity plus a risk instrument. Static points cover age at first commitment, felony supervision revocations, prior incarcerations, employment history, and the commitment offense. Dynamic points cover current age, confirmed security-threat-group status, education or vocational work this incarceration, disciplinary conduct, and custody level. The panel is not bound by the score.</p>
+    <p class="muted">Source: <a href="https://www.tdcj.texas.gov/bpp/parole_guidelines/parole_guidelines.html">parole guidelines</a>.</p>
+  </section>
+
+  <section class="panel" id="packet">
+    <h2>PACKET BUILDER</h2>
+    <p>Short, precise, readable in under two minutes. Lead with responsibility, structure, and follow-through. Nothing typed here is uploaded. It stays in this browser until you clear it.</p>
+    <form id="packet">
+      <div class="grid">
+        <div><label>Name on the file</label><input id="name" required /></div>
+        <div><label>TDCJ number</label><input id="tdcj" /></div>
+        <div><label>Eligibility or next review date</label><input id="elig" type="date" /></div>
+        <div><label>Review type</label><select id="review"><option value="first">First review — file can be pulled about 6 months out</option><option value="later">Later review — file can be pulled about 4 months out</option></select></div>
+        <div><label>Offense class for the vote rule</label><select id="offense"><option value="ordinary">Ordinary panel — 2 of 3 identical votes</option><option value="508046">§508.046 — 5 of 7 Board votes</option></select></div>
+        <div><label>Majors in the last 12 months</label><input id="majors" type="number" min="0" value="0" /></div>
+      </div>
+      <label>Programs completed, with dates</label><textarea id="programs" placeholder="CHANGES, completed MM/YYYY. Vocational, completed MM/YYYY."></textarea>
+      <label>Release plan — address, who lives there, work or training, transportation, meetings, sponsor</label><textarea id="plan" required></textarea>
+      <label>Responsibility statement — under 150 words. No blame shift.</label><textarea id="resp" required></textarea>
+      <p class="mono muted" id="count">0 words</p>
+      <p id="clock" class="muted"></p>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px">
+        <button type="submit">Build draft</button>
+        <button type="button" class="ghost" id="print">Print</button>
+        <button type="button" class="ghost" id="download">Download .txt</button>
+        <button type="button" class="ghost" id="clear">Clear</button>
+      </div>
+    </form>
+    <pre id="out">Draft appears here.</pre>
+  </section>
+  <p class="muted">Board pages change. Recheck the vote sheet before anyone relies on a code. Last pass against the Board site: December 29, 2026.</p>
+</main>
+<script>
+const KEY = "nfm_parole_packet_v1";
+const fields = ["name","tdcj","elig","review","offense","majors","programs","plan","resp"];
+const form = document.getElementById("packet");
+function words(s){return (s.trim().match(/\S+/g)||[]).length}
+function load(){try{const d=JSON.parse(localStorage.getItem(KEY)||"{}");fields.forEach(id=>{if(d[id]!=null)document.getElementById(id).value=d[id]})}catch(e){}}
+function save(){const d={};fields.forEach(id=>d[id]=document.getElementById(id).value);localStorage.setItem(KEY,JSON.stringify(d))}
+function clock(){
+  const elig=document.getElementById("elig").value;
+  const box=document.getElementById("clock");
+  if(!elig){box.textContent="Enter the eligibility or review date to see the file-pull window.";return}
+  const months=document.getElementById("review").value==="first"?6:4;
+  const d=new Date(elig+"T12:00:00");
+  d.setMonth(d.getMonth()-months);
+  box.textContent="Institutional file can be pulled about "+months+" months before that date — around "+d.toLocaleDateString()+". If the packet is not in the file before the sequential vote, it does not exist for that vote.";
+}
+function draft(){
+  const w=words(document.getElementById("resp").value);
+  document.getElementById("count").textContent=w+" words"+(w>150?" — cut it.":"");
+  const offense=document.getElementById("offense").value==="508046"?"Vote rule: Government Code 508.046 — five of seven Board members, not a three-person panel.":"Vote rule: three-person panel. Two identical votes are final.";
+  const text=[
+    "TEXAS PAROLE PACKET DRAFT",
+    "Not a filing. Not legal advice. Board can withdraw an approval.",
+    "",
+    "Name: "+document.getElementById("name").value,
+    "TDCJ: "+document.getElementById("tdcj").value,
+    "Date on the notice: "+document.getElementById("elig").value,
+    offense,
+    "Majors, last 12 months: "+document.getElementById("majors").value,
+    "",
+    "RESPONSIBILITY",
+    document.getElementById("resp").value.trim(),
+    "",
+    "PROGRAMS",
+    document.getElementById("programs").value.trim()||"None listed.",
+    "",
+    "RELEASE PLAN",
+    document.getElementById("plan").value.trim(),
+    "",
+    "Built locally. Do not mail SSNs, medical detail, or anyone else’s address."
+  ].join("\n");
+  document.getElementById("out").textContent=text;
+  return text;
+}
+form.addEventListener("submit",e=>{e.preventDefault();save();clock();draft()});
+form.addEventListener("input",()=>{save();document.getElementById("count").textContent=words(document.getElementById("resp").value)+" words";clock()});
+document.getElementById("print").onclick=()=>{draft();window.print()};
+document.getElementById("download").onclick=()=>{const t=draft();const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([t],{type:"text/plain"}));a.download="parole-packet-draft.txt";a.click()};
+document.getElementById("clear").onclick=()=>{localStorage.removeItem(KEY);form.reset();document.getElementById("out").textContent="Draft cleared."};
+load();clock();
+</script>
+</body>
+</html>
