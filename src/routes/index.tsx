@@ -24,15 +24,16 @@ function focusSection(id: string) {
 function StartPage() {
   const nfm = useNfm();
   const mission = MISSIONS.find((m) => m.id === nfm.fight.mission);
-  const focusTools = useRef(false);
+  const pendingFocus = useRef<string | null>(null);
 
   useEffect(() => {
     // Move only after an explicit selection, never when a saved situation is restored.
-    if (focusTools.current && nfm.ready && mission) {
-      focusTools.current = false;
-      focusSection("mission-heading");
+    if (pendingFocus.current && nfm.ready) {
+      const target = pendingFocus.current;
+      pendingFocus.current = null;
+      focusSection(target);
     }
-  }, [nfm.fight, nfm.ready, mission]);
+  }, [nfm.fight, nfm.ready]);
 
   const flagship = skuById("TX-01");
   const inside = skuById("TX-07");
@@ -79,7 +80,7 @@ function StartPage() {
                 aria-controls="mission-tools"
                 disabled={!nfm.ready}
                 onClick={() => {
-                  focusTools.current = true;
+                  pendingFocus.current = "mission-heading";
                   nfm.armMission(m.id, todayIso());
                 }}
               >
@@ -103,7 +104,14 @@ function StartPage() {
         )}
       </section>
 
-      {nfm.ready && mission ? <Lane /> : null}
+      {nfm.ready && mission ? (
+        <Lane
+          onChangeSituation={() => {
+            pendingFocus.current = "choose-fight";
+            nfm.clearMission();
+          }}
+        />
+      ) : null}
 
       <section className="stack" aria-labelledby="reading-heading">
         <div className="section-heading">
@@ -202,7 +210,7 @@ function StartPage() {
   );
 }
 
-function Lane() {
+function Lane({ onChangeSituation }: { onChangeSituation: () => void }) {
   const nfm = useNfm();
   const mission = MISSIONS.find((m) => m.id === nfm.fight.mission);
   if (!mission) return null;
@@ -224,14 +232,7 @@ function Lane() {
             {mission.title}
           </h2>
         </div>
-        <button
-          type="button"
-          className="btn btn-sm"
-          onClick={() => {
-            nfm.clearMission();
-            focusSection("choose-fight");
-          }}
-        >
+        <button type="button" className="btn btn-sm" onClick={onChangeSituation}>
           Change situation
         </button>
       </div>
