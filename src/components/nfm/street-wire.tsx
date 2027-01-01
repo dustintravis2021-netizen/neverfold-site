@@ -38,7 +38,7 @@ export function StreetWire() {
         {channel === "THE NUMBERS" && (
           <div className="wire-split">
             <div>
-              <div className="eyebrow">Curious about what’s happening locally?</div>
+              <div className="eyebrow">Read the record. Not just the headline.</div>
               <h3>Inside the felony archive.</h3>
               <p>
                 Explore the Ector County publication entries loaded on this site, grouped by
@@ -95,8 +95,8 @@ export function StreetWire() {
         {channel === "SCANNER DESK" && (
           <div className="wire-split">
             <div>
-              <div className="eyebrow">If you’re here to listen</div>
-              <h3>Listen with some context.</h3>
+              <div className="eyebrow">Listen. Then verify.</div>
+              <h3>Chatter isn’t evidence.</h3>
               <p>
                 Open a public county feed directory on Broadcastify. Check the feed name, area and
                 current availability before listening.
@@ -129,8 +129,8 @@ export function StreetWire() {
         {channel === "SOURCE CHECK" && (
           <div className="wire-split">
             <div>
-              <div className="eyebrow">Before you share it</div>
-              <h3>There’s more to the story.</h3>
+              <div className="eyebrow">The source comes first</div>
+              <h3>Show the source. Keep the context.</h3>
               <p>
                 It’s easy for a radio call or a headline to travel without the full story. A blotter
                 entry, an accusation and a court outcome mean different things. Check the original

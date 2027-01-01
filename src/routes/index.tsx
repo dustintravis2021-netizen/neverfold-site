@@ -47,54 +47,71 @@ function StartPage() {
         <div className="lead home-intro">
           <div className="eyebrow">Never Fold Media · Texas · not a law firm</div>
           <div className="home-edition">
-            Independent. West Texas. <span aria-hidden="true">/</span> For people on both sides of
-            the wall.
+            Dustin Anthony Travis / Never Fold Media <span aria-hidden="true">/</span> For both
+            sides of the wall.
           </div>
           <h1 className="hero-title display" id="home-heading">
-            MORE THAN A CASE.
+            KNOW THE RULES.
             <br />
-            <em>THIS IS YOUR LIFE.</em>
+            <em>KEEP THE RECEIPTS.</em>
           </h1>
           <p>
-            Maybe you just got pulled over. Maybe someone you love called from jail. Or you’re
-            trying to understand what comes next. Start with what brought you here—you don’t have to
-            sort through everything at once.
+            The books question the pressure, delay and confusion behind the courthouse language. The
+            tools help you work through the paper. For the person facing a case, the family making
+            the calls, and the person inside who refuses to stop learning.
           </p>
           <div className="home-actions">
-            <a className="btn btn-amber" href="#choose-fight">
-              Find where to start <span aria-hidden="true">↓</span>
+            <Link className="btn btn-amber" to="/store">
+              Read the books <span aria-hidden="true">↗</span>
+            </Link>
+            <a className="btn" href="#choose-fight">
+              Work the paper <span aria-hidden="true">↓</span>
             </a>
             <Link className="btn" to="/tools" search={{ tool: "rights-card" }}>
-              Look through the free tools
+              Open the free tools
             </Link>
           </div>
           <p className="home-reassurance muted">
-            No account needed for the free tools. Books are optional. Take what’s useful.
+            Books with a point of view. Records with sources. Tools you can use without buying.
           </p>
         </div>
         <ResearchFile />
       </header>
 
+      <section className="author-position" aria-labelledby="author-position-heading">
+        <div className="eyebrow">From the manuscript / The Manual No One Wanted You to Read</div>
+        <h2 id="author-position-heading">“you don’t need permission to be competent.”</h2>
+        <p className="author-byline">— Dustin Anthony Travis</p>
+        <p>
+          That’s the thread running through Never Fold: learn the language, document what happened,
+          keep copies, and ask questions that deserve an answer. The books bring the argument. The
+          public records and tools give you material to examine for yourself.
+        </p>
+        <Link to="/store" className="btn">
+          Explore the books & memberships →
+        </Link>
+      </section>
+
       <nav className="street-entries" aria-label="Find your starting point">
         <Link to="/tools" search={{ tool: "traffic" }}>
           <span className="street-entry-code">01 / THE TICKET</span>
           <strong>GOT A TICKET.</strong>
-          <span>Make sense of the ticket you were handed ↗</span>
+          <span>Read the citation. Know what to ask. ↗</span>
         </Link>
         <a href="#choose-fight">
           <span className="street-entry-code">02 / THE CASE</span>
           <strong>GOT A CASE.</strong>
-          <span>Put the papers and your questions together ↓</span>
+          <span>Facts. Dates. Questions. Build your file. ↓</span>
         </a>
         <Link to="/family">
           <span className="street-entry-code">03 / COUNTY JAIL</span>
           <strong>SOMEONE IN JAIL.</strong>
-          <span>Find a starting point for helping them ↗</span>
+          <span>For the family doing the calling and waiting. ↗</span>
         </Link>
         <Link to="/inside">
           <span className="street-entry-code">04 / THE INSIDE</span>
           <strong>SOMEONE IN PRISON.</strong>
-          <span>Understand the letters, contacts and next steps ↗</span>
+          <span>Keep the letters. Track the process. ↗</span>
         </Link>
       </nav>
 
@@ -103,12 +120,14 @@ function StartPage() {
       <section className="stack mission-section" aria-labelledby="choose-fight">
         <div className="section-heading">
           <div>
-            <div className="eyebrow">Let’s start with your situation</div>
+            <div className="eyebrow">The working desk / Start with the paper you have</div>
             <h2 className="display" id="choose-fight" tabIndex={-1}>
-              What are you dealing with?
+              Pick the fight. Get organized.
             </h2>
           </div>
-          <p className="muted">Choose the closest match. You can always change it.</p>
+          <p className="muted">
+            Not a promise to beat a case. A place to start asking better questions.
+          </p>
         </div>
         <div className="missions" id="fights">
           {MISSIONS.map((m, i) => {
@@ -163,9 +182,9 @@ function StartPage() {
       <section className="stack" aria-labelledby="reading-heading">
         <div className="section-heading">
           <div>
-            <div className="eyebrow">The reference shelf / Optional reading</div>
+            <div className="eyebrow">The books / By Dustin Anthony Travis</div>
             <h2 className="display" id="reading-heading">
-              More help, if you want it.
+              Not a pep talk. A closer look.
             </h2>
           </div>
           <Link to="/store">Browse all books →</Link>
@@ -174,7 +193,7 @@ function StartPage() {
           <article className="panel edge-crimson">
             <div className="t-lbl">Inside</div>
             <h2 className="display" style={{ fontSize: 30, margin: "4px 0" }}>
-              For someone in custody
+              For the person inside
             </h2>
             <p className="muted">
               {inside?.title}. Paperback, mailed by the publisher to the jail or prison. Not from a
@@ -193,7 +212,7 @@ function StartPage() {
           <article className="panel edge-amber">
             <div className="t-lbl">Outside</div>
             <h2 className="display" style={{ fontSize: 30, margin: "4px 0" }}>
-              For the person helping at home
+              For the ones holding it down outside
             </h2>
             <p className="muted">
               {flagship?.title}. For the person at home keeping track of the papers, the calls and
@@ -213,16 +232,16 @@ function StartPage() {
       </section>
 
       <section className="panel">
-        <div className="eyebrow">Why the books exist</div>
+        <div className="eyebrow">The author’s position / Why Never Fold exists</div>
         <p>
-          It is easier to ask a useful question when you have the paperwork in front of you. These
-          resources help you put dates, documents and questions in one place, whether you are
-          working with a lawyer or trying to understand a notice before your first call.
+          These books argue that confusion, delay and exhaustion can push people toward decisions
+          they don’t fully understand. The response running through the manuscripts is discipline,
+          documentation and learning how the process works—not another empty slogan.
         </p>
         <p className="muted" style={{ marginBottom: 0 }}>
-          Start with the free tools. Keep the original notice, check which court issued it, and
-          write down anything you do not understand. A book can help you prepare, but it does not
-          replace advice from a licensed lawyer who knows your case.
+          Question the process. Check the source. Keep the receipt. The books are commentary and
+          education, not case-specific legal advice. Representing yourself carries serious risks;
+          neither a manual nor a stack of filings guarantees a better outcome.
         </p>
       </section>
 
