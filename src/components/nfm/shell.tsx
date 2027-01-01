@@ -60,15 +60,7 @@ export function Shell({ children }: { children: React.ReactNode }) {
     <div className="shell">
       <header className="topbar">
         <Link to="/" className="brand">
-          <span className="fold-mark" aria-hidden="true">
-            N<span>F</span>
-          </span>
-          <span className="brand-name">
-            <b>
-              NEVER FOLD<span className="brand-period">.</span>
-            </b>
-            <span>Independent books. Public record.</span>
-          </span>
+          <img className="brand-artwork" src="/never-fold-media-logo.jpeg" alt="Never Fold Media — scales balancing money and a heart" width="160" height="160" fetchPriority="high" />
         </Link>
         <div className="masthead-note">
           Texas / Unrepresented
