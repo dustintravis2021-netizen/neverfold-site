@@ -139,6 +139,7 @@ function FamilyDesk() {
 
   return (
     <div className="kin stack">
+      <div className="panel"><Link to="/jail-help" className="btn btn-amber">Ector County jail resource hub →</Link><p>Official contacts, visits, mail, accounts, legal help and release support—all in one place.</p></div>
       <header>
         <div className="kin-kicker">
           <span>File · family desk</span>

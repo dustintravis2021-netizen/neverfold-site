@@ -16,6 +16,7 @@ import { Route as DesksRouteImport } from './routes/desks'
 import { Route as FamilyRouteImport } from './routes/family'
 import { Route as InsideRouteImport } from './routes/inside'
 import { Route as IntelRouteImport } from './routes/intel'
+import { Route as JailHelpRouteImport } from './routes/jail-help'
 import { Route as JaildaysRouteImport } from './routes/jaildays'
 import { Route as JudgesRouteImport } from './routes/judges'
 import { Route as LoginRouteImport } from './routes/login'
@@ -61,6 +62,11 @@ const InsideRoute = InsideRouteImport.update({
 const IntelRoute = IntelRouteImport.update({
   id: '/intel',
   path: '/intel',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const JailHelpRoute = JailHelpRouteImport.update({
+  id: '/jail-help',
+  path: '/jail-help',
   getParentRoute: () => rootRouteImport,
 } as any)
 const JaildaysRoute = JaildaysRouteImport.update({
@@ -127,6 +133,7 @@ export interface FileRoutesByFullPath {
   '/family': typeof FamilyRoute
   '/inside': typeof InsideRoute
   '/intel': typeof IntelRoute
+  '/jail-help': typeof JailHelpRoute
   '/jaildays': typeof JaildaysRoute
   '/judges': typeof JudgesRoute
   '/login': typeof LoginRoute
@@ -147,6 +154,7 @@ export interface FileRoutesByTo {
   '/family': typeof FamilyRoute
   '/inside': typeof InsideRoute
   '/intel': typeof IntelRoute
+  '/jail-help': typeof JailHelpRoute
   '/jaildays': typeof JaildaysRoute
   '/judges': typeof JudgesRoute
   '/login': typeof LoginRoute
@@ -168,6 +176,7 @@ export interface FileRoutesById {
   '/family': typeof FamilyRoute
   '/inside': typeof InsideRoute
   '/intel': typeof IntelRoute
+  '/jail-help': typeof JailHelpRoute
   '/jaildays': typeof JaildaysRoute
   '/judges': typeof JudgesRoute
   '/login': typeof LoginRoute
@@ -190,6 +199,7 @@ export interface FileRouteTypes {
     | '/family'
     | '/inside'
     | '/intel'
+    | '/jail-help'
     | '/jaildays'
     | '/judges'
     | '/login'
@@ -210,6 +220,7 @@ export interface FileRouteTypes {
     | '/family'
     | '/inside'
     | '/intel'
+    | '/jail-help'
     | '/jaildays'
     | '/judges'
     | '/login'
@@ -230,6 +241,7 @@ export interface FileRouteTypes {
     | '/family'
     | '/inside'
     | '/intel'
+    | '/jail-help'
     | '/jaildays'
     | '/judges'
     | '/login'
@@ -251,6 +263,7 @@ export interface RootRouteChildren {
   FamilyRoute: typeof FamilyRoute
   InsideRoute: typeof InsideRoute
   IntelRoute: typeof IntelRoute
+  JailHelpRoute: typeof JailHelpRoute
   JaildaysRoute: typeof JaildaysRoute
   JudgesRoute: typeof JudgesRoute
   LoginRoute: typeof LoginRoute
@@ -313,6 +326,13 @@ declare module '@tanstack/react-router' {
       path: '/intel'
       fullPath: '/intel'
       preLoaderRoute: typeof IntelRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/jail-help': {
+      id: '/jail-help'
+      path: '/jail-help'
+      fullPath: '/jail-help'
+      preLoaderRoute: typeof JailHelpRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/jaildays': {
@@ -403,6 +423,7 @@ const rootRouteChildren: RootRouteChildren = {
   FamilyRoute: FamilyRoute,
   InsideRoute: InsideRoute,
   IntelRoute: IntelRoute,
+  JailHelpRoute: JailHelpRoute,
   JaildaysRoute: JaildaysRoute,
   JudgesRoute: JudgesRoute,
   LoginRoute: LoginRoute,

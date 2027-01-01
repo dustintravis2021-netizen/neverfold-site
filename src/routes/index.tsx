@@ -217,6 +217,7 @@ function StartPage() {
       </section>
 
       <nav className="jump">
+        <Link to="/jail-help">Ector County jail help</Link>
         <Link to="/inside">Prison, parole, revocation</Link>
         <Link to="/family">Family desk</Link>
         <Link to="/intel">Courthouses</Link>

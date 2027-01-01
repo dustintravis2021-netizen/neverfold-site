@@ -8,6 +8,7 @@ import { pad, splitRemain } from "@/lib/nfm/dates";
 import { deadlineOf, useNfm } from "@/lib/nfm/state";
 
 const NAV = [
+  { to: "/jail-help", label: "Ector Jail Help", description: "Visits, mail, legal support, safety and release resources." },
   { to: "/", label: "Start Here", description: "Choose a case and next steps." },
   { to: "/family", label: "Family Support", description: "Help someone facing jail or court." },
   { to: "/inside", label: "Prison & Parole", description: "Appeals, parole, and revocation." },
