@@ -8,7 +8,8 @@ import {
   useState,
   type ReactNode,
 } from "react";
-import { discountPct, skuById, type MissionId, type Sku } from "@/lib/nfm/catalog";
+import { SKUS, skuById, type MissionId, type Sku } from "@/lib/nfm/catalog";
+import { productCode, restorePack } from "@/lib/nfm/checkout";
 import { mondayAfter20, addDays, maskEmail, scrub } from "@/lib/nfm/dates";
 
 export type Fight = {
@@ -179,7 +180,7 @@ export function NfmProvider({ children }: { children: ReactNode }) {
             mission: cleanMission(data.fight.mission),
           });
         }
-        if (data.pack) setPack(data.pack);
+        if (data.pack) setPack(restorePack(data.pack, SKUS));
         if (data.cases) setCases(data.cases);
         if (data.watches) setWatches(data.watches);
         if (data.comms?.length) setComms(data.comms);
@@ -197,10 +198,14 @@ export function NfmProvider({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     if (!ready) return;
-    localStorage.setItem(
-      KEY,
-      JSON.stringify({ theme, fight, pack, cases, watches, comms, marks }),
-    );
+    try {
+      localStorage.setItem(
+        KEY,
+        JSON.stringify({ theme, fight, pack, cases, watches, comms, marks }),
+      );
+    } catch {
+      // A blocked or full browser store must not break the current session's cart.
+    }
   }, [ready, theme, fight, pack, cases, watches, comms, marks]);
 
   const ping = useCallback((msg: string) => {
@@ -232,16 +237,21 @@ export function NfmProvider({ children }: { children: ReactNode }) {
     (id: string) => {
       const sku = skuById(id);
       if (!sku) return;
+      if (!productCode(sku)) {
+        ping("This title is not available for checkout yet. Browse available books in the store.");
+        return;
+      }
+      touched.current = true;
       setPack((prev) => (prev.some((p) => p.id === id) ? prev : [...prev, sku]));
       setDrawer("pack");
-      ping(`Added ${sku.id} to the pack`);
+      ping(`${sku.id} is in your cart`);
     },
     [ping],
   );
 
   const value = useMemo<Store>(() => {
     const subtotal = pack.reduce((n, s) => n + s.price, 0);
-    const pct = discountPct(pack.length);
+    const pct = 0;
     const disc = subtotal * pct;
     return {
       ready,
@@ -276,10 +286,7 @@ export function NfmProvider({ children }: { children: ReactNode }) {
       postComms: (body) => {
         const clean = scrub(body).trim();
         if (!clean) return;
-        setComms((prev) => [
-          { id: String(Date.now()), body: clean, at: "You" },
-          ...prev,
-        ]);
+        setComms((prev) => [{ id: String(Date.now()), body: clean, at: "You" }, ...prev]);
       },
       toggleMark: (id) =>
         setMarks((prev) => (prev.includes(id) ? prev.filter((m) => m !== id) : [...prev, id])),

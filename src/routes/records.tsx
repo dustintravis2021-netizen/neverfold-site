@@ -3,14 +3,31 @@ import { useMemo, useState } from "react";
 import { BLOTTER, BLOTTER_PAGE, blotterIsSex, type BlotterDay } from "@/lib/nfm/blotter";
 import { FORFEITURES, ROLL, isQuarantined, type RollKind } from "@/lib/nfm/wire";
 
-export const Route = createFileRoute("/records")({ component: NamesPage });
+export const Route = createFileRoute("/records")({
+  validateSearch: (search: Record<string, unknown>): { view?: View; kind?: RollKind } => ({
+    view:
+      search.view === "ROLL" ||
+      search.view === "BLOTTER" ||
+      search.view === "FORFEITURE" ||
+      search.view === "SEX"
+        ? search.view
+        : undefined,
+    kind: search.kind === "INDICTMENT" || search.kind === "DISPOSITION" ? search.kind : undefined,
+  }),
+  component: NamesPage,
+});
 
 type View = "ROLL" | "SEX" | "BLOTTER" | "FORFEITURE";
 
 const REGISTRY = "https://publicsite.dps.texas.gov/SexOffenderRegistry";
 
 function NamesPage() {
-  const [view, setView] = useState<View>("ROLL");
+  const search = Route.useSearch();
+  const navigate = Route.useNavigate();
+  const view = search.view ?? "ROLL";
+  const setView = (next: View) => {
+    void navigate({ search: { view: next } });
+  };
   const sexCount = ROLL.filter((r) => isQuarantined(r.detail)).length;
 
   return (
@@ -24,7 +41,11 @@ function NamesPage() {
               ? "Sex offenses"
               : view === "FORFEITURE"
                 ? "Civil forfeitures"
-                : "Full names"}
+                : search.kind === "DISPOSITION"
+                  ? "Felony dispositions"
+                  : search.kind === "INDICTMENT"
+                    ? "Felony indictments"
+                    : "Full names"}
         </h1>
         {view === "ROLL" ? (
           <p>
@@ -98,7 +119,12 @@ function NamesPage() {
 
 function RollView() {
   const [q, setQ] = useState("");
-  const [kind, setKind] = useState<"ALL" | RollKind>("ALL");
+  const search = Route.useSearch();
+  const navigate = Route.useNavigate();
+  const kind = search.kind ?? "ALL";
+  const setKind = (next: "ALL" | RollKind) => {
+    void navigate({ search: { view: "ROLL", kind: next === "ALL" ? undefined : next } });
+  };
   const rows = useMemo(() => {
     const needle = q.trim().toLowerCase();
     return ROLL.filter((r) => {

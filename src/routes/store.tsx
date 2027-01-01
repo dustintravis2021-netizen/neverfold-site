@@ -21,27 +21,48 @@ function StorePage() {
           The shelf
         </h1>
         <p className="muted">
-          Inside edition for the person in custody. Texas manuals for the fight. California, Florida,
-          and New York for the rest of the country. Vaults are the editable motions. Two books take
-          10% off, three take 15%, five take 25%.
+          Inside edition for the person in custody. Texas manuals for the fight. California,
+          Florida, and New York for the rest of the country. Vaults are the editable motions.
+          Available titles can be added to your cart; Gumroad confirms the final price and any valid
+          offers.
         </p>
       </div>
       <div>
-<p className="eyebrow">Memberships</p>
-<h2 className="display" style={{ fontSize: 32 }}>Docket Watch &amp; War Room</h2>
-<div className="sku-grid">
-{MEMBERSHIPS.map((m) => (
-<article key={m.id} className="panel" style={{ display: "flex", flexDirection: "column", gap: 10 }}>
-<div className="between"><span className="badge badge-amber">{m.id}</span><span className="display" style={{ fontSize: 28, color: "var(--color-amber)" }}>{"$"}{m.price}/{m.period}</span></div>
-<strong>{m.title}</strong>
-<div className="muted">{m.desc}</div>
-<div className="row" style={{ marginTop: "auto" }}><a className="btn btn-amber btn-sm" href={m.url} target="_blank" rel="noreferrer">Join — {"$"}{m.price}/mo</a></div>
-</article>
-))}
-</div>
-<p className="muted">Live titles below check out on Gumroad. Titles marked Coming soon are not on sale yet — no dead buy buttons.</p>
-</div>
-<div className="chips">
+        <p className="eyebrow">Memberships</p>
+        <h2 className="display" style={{ fontSize: 32 }}>
+          Docket Watch &amp; War Room
+        </h2>
+        <div className="sku-grid">
+          {MEMBERSHIPS.map((m) => (
+            <article
+              key={m.id}
+              className="panel"
+              style={{ display: "flex", flexDirection: "column", gap: 10 }}
+            >
+              <div className="between">
+                <span className="badge badge-amber">{m.id}</span>
+                <span className="display" style={{ fontSize: 28, color: "var(--color-amber)" }}>
+                  {"$"}
+                  {m.price}/{m.period}
+                </span>
+              </div>
+              <strong>{m.title}</strong>
+              <div className="muted">{m.desc}</div>
+              <div className="row" style={{ marginTop: "auto" }}>
+                <a className="btn btn-amber btn-sm" href={m.url} target="_blank" rel="noreferrer">
+                  Join — {"$"}
+                  {m.price}/mo
+                </a>
+              </div>
+            </article>
+          ))}
+        </div>
+        <p className="muted">
+          Live titles below check out on Gumroad. Titles marked Coming soon are not on sale yet — no
+          dead buy buttons.
+        </p>
+      </div>
+      <div className="chips">
         {FILTERS.map((f) => (
           <button
             key={f.id}
@@ -55,18 +76,42 @@ function StorePage() {
       </div>
       <div className="sku-grid">
         {list.map((s) => (
-          <SkuCard key={s.id} sku={s} inPack={nfm.pack.some((p) => p.id === s.id)} onAdd={() => nfm.addSku(s.id)} />
+          <SkuCard
+            key={s.id}
+            sku={s}
+            ready={nfm.ready}
+            inPack={nfm.pack.some((p) => p.id === s.id)}
+            onAdd={() => nfm.addSku(s.id)}
+          />
         ))}
       </div>
     </div>
   );
 }
 
-function SkuCard({ sku, inPack, onAdd }: { sku: Sku; inPack: boolean; onAdd: () => void }) {
+function SkuCard({
+  sku,
+  ready,
+  inPack,
+  onAdd,
+}: {
+  sku: Sku;
+  ready: boolean;
+  inPack: boolean;
+  onAdd: () => void;
+}) {
   return (
     <article className="panel" style={{ display: "flex", flexDirection: "column", gap: 10 }}>
       <div className="between">
-        <span className={sku.type === "BUNDLE" ? "badge badge-amber" : sku.type === "DATA" ? "badge badge-olive" : "badge"}>
+        <span
+          className={
+            sku.type === "BUNDLE"
+              ? "badge badge-amber"
+              : sku.type === "DATA"
+                ? "badge badge-olive"
+                : "badge"
+          }
+        >
           {sku.id} · {sku.tag}
         </span>
         <span className="display" style={{ fontSize: 28, color: "var(--color-amber)" }}>
@@ -76,11 +121,25 @@ function SkuCard({ sku, inPack, onAdd }: { sku: Sku; inPack: boolean; onAdd: () 
       <strong>{sku.title}</strong>
       <div className="muted">{sku.desc}</div>
       <div className="row" style={{ marginTop: "auto" }}>
-        {sku.live && sku.url ? (<><button type="button" className="btn btn-amber btn-sm" onClick={onAdd}>
-          {inPack ? "In pack" : "+ Pack"}
-        </button>
-        <a className="btn btn-sm" href={sku.url} target="_blank" rel="noreferrer">
-          Buy</a></>) : (<span className="btn btn-sm" aria-disabled="true">Coming soon</span>)}
+        {sku.live && sku.url ? (
+          <>
+            <button
+              type="button"
+              className="btn btn-amber btn-sm"
+              disabled={!ready}
+              onClick={onAdd}
+            >
+              {inPack ? "In cart" : "Add to cart"}
+            </button>
+            <a className="btn btn-sm" href={sku.url} target="_blank" rel="noreferrer">
+              Buy
+            </a>
+          </>
+        ) : (
+          <span className="btn btn-sm" aria-disabled="true">
+            Coming soon
+          </span>
+        )}
       </div>
     </article>
   );
