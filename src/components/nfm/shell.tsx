@@ -1,36 +1,42 @@
 import { Link, useRouterState } from "@tanstack/react-router";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import { RecordTicker } from "./record-ticker";
 import { UserButton } from "@/lib/auth/gates";
 import { useCurrentUserState } from "@/lib/auth/use-current-user";
-import {
-  CIVIL_ROWS,
-  GUMROAD,
-  MISSIONS,
-  discountPct,
-} from "@/lib/nfm/catalog";
+import { CIVIL_ROWS, GUMROAD, MISSIONS, discountPct } from "@/lib/nfm/catalog";
 import { pad, splitRemain } from "@/lib/nfm/dates";
 import { deadlineOf, useNfm } from "@/lib/nfm/state";
 
 const NAV = [
-  { to: "/", label: "Fight" },
-  { to: "/family", label: "Family" },
-  { to: "/inside", label: "Inside" },
-  { to: "/store", label: "Books" },
-  { to: "/records", label: "Names" },
-  { to: "/name", label: "Timeline" },
-  { to: "/seized", label: "Seized" },
-  { to: "/cost", label: "Cost" },
-  { to: "/bodycam", label: "Bodycam" },
-  { to: "/jaildays", label: "Jail Days" },
-  { to: "/plea", label: "Plea" },
-  { to: "/tools", label: "Tools" },
-  { to: "/desks", label: "Desks" },
-  { to: "/portal", label: "Portal" },
+  { to: "/", label: "Start Here", description: "Choose a case and next steps." },
+  { to: "/family", label: "Family Support", description: "Help someone facing jail or court." },
+  { to: "/inside", label: "Prison & Parole", description: "Appeals, parole, and revocation." },
+  { to: "/store", label: "Books & Manuals", description: "Browse the educational workbooks." },
+  { to: "/judges", label: "Judge Data Sheets", description: "Ector County courts, sources, and public records." },
+  { to: "/records", label: "Public Records", description: "Indictments, outcomes, and blotter." },
+  { to: "/name", label: "Name Timeline", description: "Search the public roll by name." },
+  { to: "/seized", label: "Seized Property", description: "Estimate forfeiture deadlines." },
+  { to: "/cost", label: "Cost Calculator", description: "Estimate bond, fines, and fees." },
+  {
+    to: "/bodycam",
+    label: "Preserve Bodycam",
+    description: "Video deadlines and request letters.",
+  },
+  {
+    to: "/jaildays",
+    label: "Jail Days Counter",
+    description: "Track time held and release clocks.",
+  },
+  { to: "/plea", label: "Plea Offer Board", description: "Compare examples and saved offers." },
+  { to: "/tools", label: "Legal Tools", description: "Checklists, letters, and calculators." },
+  { to: "/desks", label: "Case Desks", description: "Organize work by case topic." },
+  { to: "/portal", label: "Case Worksheet", description: "Review case papers on your device." },
 ] as const;
 
 export function Shell({ children }: { children: React.ReactNode }) {
   const nfm = useNfm();
   const path = useRouterState({ select: (s) => s.location.pathname });
+  const indexRef = useRef<HTMLDetailsElement>(null);
   const [now, setNow] = useState<number | null>(null);
 
   useEffect(() => {
@@ -38,6 +44,10 @@ export function Shell({ children }: { children: React.ReactNode }) {
     const id = window.setInterval(() => setNow(Date.now()), 1000);
     return () => window.clearInterval(id);
   }, []);
+
+  useEffect(() => {
+    if (indexRef.current) indexRef.current.open = false;
+  }, [path]);
 
   const mission = MISSIONS.find((m) => m.id === nfm.fight.mission);
   const due = nfm.ready ? deadlineOf(nfm.fight) : null;
@@ -49,33 +59,87 @@ export function Shell({ children }: { children: React.ReactNode }) {
     <div className="shell">
       <header className="topbar">
         <Link to="/" className="brand">
-          <b>NEVER FOLD</b>
-          <span>UNREPRESENTED</span>
+          <span className="fold-mark" aria-hidden="true">
+            N<span>F</span>
+          </span>
+          <span className="brand-name">
+            <b>
+              NEVER FOLD<span className="brand-period">.</span>
+            </b>
+            <span>Independent books. Public record.</span>
+          </span>
         </Link>
-        <nav className="desk-nav" aria-label="Primary">
-          {NAV.map((item) => (
-            <Link
-              key={item.to}
-              to={item.to}
-              className={path === item.to ? "active" : undefined}
-            >
-              {item.label}
-            </Link>
-          ))}
-        </nav>
+        <div className="masthead-note">
+          Texas / Unrepresented
+          <br />
+          The paper is the starting point.
+        </div>
         <div className="top-actions">
-          <button type="button" className="btn btn-sm" onClick={nfm.toggleTheme} aria-label="Toggle theme">
+          <button
+            type="button"
+            className="btn btn-sm"
+            onClick={nfm.toggleTheme}
+            aria-label="Toggle theme"
+          >
             {nfm.theme === "dark" ? "Day" : "Night"}
           </button>
-          <button type="button" className="btn btn-sm" onClick={() => nfm.setDrawer("comms")} aria-label="Open comms">
+          <button
+            type="button"
+            className="btn btn-sm"
+            onClick={() => nfm.setDrawer("comms")}
+            aria-label="Open comms"
+          >
             Comms
           </button>
           <AccountSlot />
-          <button type="button" className="btn btn-amber btn-sm" onClick={() => nfm.setDrawer("pack")}>
+          <button
+            type="button"
+            className="btn btn-amber btn-sm"
+            onClick={() => nfm.setDrawer("pack")}
+          >
             Pack {nfm.pack.length}
           </button>
         </div>
       </header>
+
+      <div className="index-bar">
+        <nav className="quick-nav" aria-label="Featured sections">
+          <Link to="/store">
+            Books &amp; Manuals <span aria-hidden="true">→</span>
+          </Link>
+          <Link to="/records">
+            Public Records <span aria-hidden="true">→</span>
+          </Link>
+          <Link to="/tools" search={{ tool: "rights-card" }}>
+            Legal Tools <span aria-hidden="true">→</span>
+          </Link>
+        </nav>
+        <details className="site-index" ref={indexRef} onKeyDown={(event) => {
+          if (event.key === "Escape") {
+            event.currentTarget.open = false;
+            event.currentTarget.querySelector("summary")?.focus();
+          }
+        }}>
+          <summary>
+            Explore the index <span aria-hidden="true">+</span>
+          </summary>
+          <nav className="desk-nav" aria-label="All sections">
+            {NAV.map((item) => (
+              <Link
+                key={item.to}
+                to={item.to}
+                className={path === item.to ? "active" : undefined}
+                aria-current={path === item.to ? "page" : undefined}
+              >
+                <span className="nav-label">{item.label}</span>
+                <span className="nav-description">{item.description}</span>
+              </Link>
+            ))}
+          </nav>
+        </details>
+      </div>
+
+      <RecordTicker />
 
       {mission && remain && (
         <Link to="/" className={`clock-strip ${tone} ${hot ? "pulse" : ""}`}>
@@ -94,17 +158,23 @@ export function Shell({ children }: { children: React.ReactNode }) {
 
       <div className="page">{children}</div>
       <footer className="site-footer">
-        <div className="display" style={{ fontSize: 22, color: "var(--color-ink)" }}>
-          NEVER FOLD
+        <div className="footer-signature">
+          Never silent.
+          <br />
+          <em>Never fold.</em>
         </div>
         <div>
           Educational manuals and public records. Not legal advice. No attorney-client relationship.
-          Not for tenant, job, credit, or insurance screening. Sex-offense names stay on the public roll.
-          This site does not write a defense for them.
+          Not for tenant, job, credit, or insurance screening. Sex-offense names stay on the public
+          roll. This site does not write a defense for them.
         </div>
         <div className="row">
           <Link to="/records">Ranges</Link>
-          <button type="button" className="btn btn-crimson btn-sm" onClick={() => nfm.setDrawer("takedown")}>
+          <button
+            type="button"
+            className="btn btn-crimson btn-sm"
+            onClick={() => nfm.setDrawer("takedown")}
+          >
             Correction
           </button>
           <button type="button" className="btn btn-sm" onClick={() => nfm.setDrawer("bug")}>
@@ -113,19 +183,14 @@ export function Shell({ children }: { children: React.ReactNode }) {
         </div>
       </footer>
 
-      <nav className="dock" aria-label="Mobile">
-        {NAV.map((item) => (
-          <Link key={item.to} to={item.to} className={path === item.to ? "active" : undefined}>
-            <span className="display" style={{ fontSize: 16, letterSpacing: "0.08em" }}>
-              {item.label}
-            </span>
-          </Link>
-        ))}
-      </nav>
-
       {nfm.drawer && (
         <>
-          <button type="button" className="sheet-back" aria-label="Close" onClick={() => nfm.setDrawer(null)} />
+          <button
+            type="button"
+            className="sheet-back"
+            aria-label="Close"
+            onClick={() => nfm.setDrawer(null)}
+          />
           <aside className="sheet" role="dialog" aria-modal="true">
             <DrawerBody />
           </aside>
