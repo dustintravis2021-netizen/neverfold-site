@@ -1,8 +1,11 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
+import { GapStage } from "@/components/nfm/gap-tools";
 import { ToolStage } from "@/components/nfm/tool-stage";
 import { MISSIONS, skuById } from "@/lib/nfm/catalog";
 import { fmtDate, mondayAfter20, todayIso } from "@/lib/nfm/dates";
 import { deadlineOf, useNfm } from "@/lib/nfm/state";
+
+const GAP = new Set(["evict5", "family-knock", "probate30"]);
 
 export const Route = createFileRoute("/")({ component: StartPage });
 
@@ -135,16 +138,23 @@ function Lane() {
             The clock below is free so you don't miss tonight. The book is the rest of the fight.
           </p>
           <div className="row">
-            {sku.live && sku.url ? (<><button type="button" className="btn btn-amber" onClick={() => nfm.addSku(sku.id)}>
-              Add to pack
-            </button>
-            <a className="btn" href={sku.url} target="_blank" rel="noreferrer">
-              Buy now</a></>) : (<span className="btn" aria-disabled="true">Coming soon</span>)}
+            {sku.live && sku.url ? (
+              <>
+                <button type="button" className="btn btn-amber" onClick={() => nfm.addSku(sku.id)}>
+                  Add to pack
+                </button>
+                <a className="btn" href={sku.url} target="_blank" rel="noreferrer">
+                  Buy now
+                </a>
+              </>
+            ) : (
+              <span className="btn" aria-disabled="true">
+                Coming soon
+              </span>
+            )}
           </div>
         </div>
       )}
-
-      {mission.id === "family" ? <FamilyScript /> : null}
 
       {mission.id === "debt" && (
         <div className="readout">
@@ -158,60 +168,20 @@ function Lane() {
         </div>
       )}
 
-      {mission.id === "eviction" && (
-        <div className="stack">
-          <label className="field-label" htmlFor="evictDate">
-            Date the justice court signed the judgment
-          </label>
-          <input
-            id="evictDate"
-            type="date"
-            value={f.evictDate}
-            onChange={(e) => nfm.patchFight({ evictDate: e.target.value })}
-          />
+      {mission.id !== "debt" &&
+        mission.id !== "family" &&
+        mission.id !== "eviction" &&
+        mission.id !== "probate" &&
+        due && (
           <div className="readout">
-            <span className="t-lbl">Appeal by the 5th day</span>
+            <span className="t-lbl">{mission.clock}</span>
             <strong>{fmtDate(due)}</strong>
-            <p style={{ margin: "8px 0 0" }}>
-              TRCP 510. File the bond, the cash deposit, or the inability statement in the justice
-              court within 5 days after the judgment is signed. Educational sketch.
-            </p>
           </div>
-        </div>
-      )}
+        )}
 
-      {mission.id === "probate" && (
-        <div className="stack">
-          <label className="field-label" htmlFor="deathDate">
-            Date of death
-          </label>
-          <input
-            id="deathDate"
-            type="date"
-            value={f.deathDate}
-            onChange={(e) => nfm.patchFight({ deathDate: e.target.value })}
-          />
-          <div className="readout">
-            <span className="t-lbl">Book map · day 30 · not a filing bar</span>
-            <strong>{fmtDate(due)}</strong>
-            <p style={{ margin: "8px 0 0" }}>
-              Will or no will is a decision, not a guess. A dead person’s debts do not automatically
-              move into your name. This date is the manual’s first window.
-            </p>
-          </div>
-        </div>
+      {mission.tools.map((id) =>
+        GAP.has(id) ? <GapStage key={id} toolId={id} /> : <ToolStage key={id} toolId={id} />,
       )}
-
-      {mission.id !== "debt" && mission.id !== "family" && mission.id !== "eviction" && mission.id !== "probate" && due && (
-        <div className="readout">
-          <span className="t-lbl">{mission.clock}</span>
-          <strong>{fmtDate(due)}</strong>
-        </div>
-      )}
-
-      {mission.tools.map((id) => (
-        <ToolStage key={id} toolId={id} />
-      ))}
 
       {mission.id === "criminal" && (
         <p className="muted">
@@ -219,28 +189,12 @@ function Lane() {
           manual. That is the paper they hope you never request.
         </p>
       )}
+      {mission.id === "family" && (
+        <p className="mono muted">
+          Educational. A CPS case and a custody case are not the same filing.{" "}
+          <Link to="/family">The family desk has the jail rules and the book.</Link>
+        </p>
+      )}
     </section>
-  );
-}
-
-function FamilyScript() {
-  const steps = [
-    ["At the door", "Ask for the name, the agency ID, and a card. Write all three down before you say anything else."],
-    ["The talk", "Calm and short. You do not have to invite them in. You do not have to guess at their questions."],
-    ["On paper", "If they want something from you, ask for it in writing. A conversation on the porch is not a record."],
-  ];
-  return (
-    <div className="stack">
-      {steps.map(([t, d]) => (
-        <div key={t} className="panel">
-          <strong>{t}</strong>
-          <div className="muted">{d}</div>
-        </div>
-      ))}
-      <p className="mono muted">
-        Educational. A CPS case and a custody case are not the same filing.{" "}
-        <Link to="/family">The family desk has the jail rules and the book.</Link>
-      </p>
-    </div>
   );
 }

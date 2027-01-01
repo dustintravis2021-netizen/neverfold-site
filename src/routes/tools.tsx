@@ -1,5 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useState } from "react";
+import { GapStage } from "@/components/nfm/gap-tools";
 import { ToolStage } from "@/components/nfm/tool-stage";
 import { ParoleCalculators } from "@/components/nfm/parole-calculators";
 import { ParoleDecoder } from "@/components/nfm/parole-decoder";
@@ -7,6 +8,8 @@ import { SetoffClock } from "@/components/nfm/setoff-clock";
 import { TOOLS } from "@/lib/nfm/catalog";
 import { HEARING_SCRIPTS, PAROLE_CODES, TRAFFIC } from "@/lib/nfm/shelf";
 import { PAROLE_FY } from "@/lib/nfm/parole-rate";
+
+const GAP = new Set(["evict5", "family-knock", "probate30"]);
 
 export const Route = createFileRoute("/tools")({
   validateSearch: (search: Record<string, unknown>) => {
@@ -72,7 +75,13 @@ function ToolsPage() {
         </div>
       </div>
 
-      {open === "setoff" ? <SetoffClock /> : <ToolStage key={open} toolId={open} />}
+      {open === "setoff" ? (
+        <SetoffClock />
+      ) : GAP.has(open) ? (
+        <GapStage key={open} toolId={open} />
+      ) : (
+        <ToolStage key={open} toolId={open} />
+      )}
 
       {open === "parole" && (
         <>
