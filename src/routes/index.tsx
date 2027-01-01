@@ -1,6 +1,7 @@
 import { useEffect, useRef } from "react";
 import { pageSeo } from "@/lib/nfm/seo";
 import { createFileRoute, Link } from "@tanstack/react-router";
+import { ResearchFile } from "@/components/nfm/research-file";
 import { PreparationDesk } from "@/components/nfm/preparation-desk";
 import { ToolStage } from "@/components/nfm/tool-stage";
 import { MISSIONS, skuById } from "@/lib/nfm/catalog";
@@ -45,77 +46,43 @@ function StartPage() {
         <div className="lead home-intro">
           <div className="eyebrow">Never Fold Media · Texas · not a law firm</div>
           <div className="home-edition">
-            The preparation desk <span aria-hidden="true">/</span> No. 01
+            Independent perspective <span aria-hidden="true">/</span> Texas research desk
           </div>
           <h1 className="hero-title display" id="home-heading">
-            Keep your footing.
+            Read between
             <br />
-            <em>Find your next step.</em>
+            the filings.
+            <br />
+            <em>Follow the paper.</em>
           </h1>
           <p>
-            You don’t have to sort it all at once. Choose your situation. Gather the papers. Leave
-            with a clearer list of questions to ask.
+            The notice. The rule. The record behind it. Look past the headline and into the
+            paperwork—with Texas reference tools, working notes and questions worth asking.
           </p>
           <div className="home-actions">
             <a className="btn btn-amber" href="#choose-fight">
-              Find my next step <span aria-hidden="true">↓</span>
+              Open your dossier <span aria-hidden="true">↓</span>
             </a>
             <Link className="btn" to="/tools" search={{ tool: "rights-card" }}>
-              Browse all free tools
+              Enter the reading room
             </Link>
           </div>
           <p className="home-reassurance muted">
-            Texas resources. Free tools first. Books are optional.
+            Public material. Independent perspective. Free research tools.
           </p>
         </div>
-        <aside className="desk-paper" aria-label="How the preparation desk works">
-          <div className="paper-meta">
-            <span>NEVER FOLD / FIELD NOTES</span>
-            <span aria-hidden="true">↗</span>
-          </div>
-          <div className="paper-title">
-            A little order.
-            <br />A little breathing room.
-          </div>
-          <ol className="paper-method">
-            <li>
-              <span>01</span>
-              <div>
-                <strong>Name the situation.</strong>
-                <small>Start with what brought you here.</small>
-              </div>
-            </li>
-            <li>
-              <span>02</span>
-              <div>
-                <strong>Gather what matters.</strong>
-                <small>A short list. No document uploads.</small>
-              </div>
-            </li>
-            <li>
-              <span>03</span>
-              <div>
-                <strong>Take the next step.</strong>
-                <small>Explore tools. Save your preparation card.</small>
-              </div>
-            </li>
-          </ol>
-          <div className="paper-footer">
-            <span>{mission ? `Your desk / ${mission.title}` : "Your situation. Your pace."}</span>
-            <span className="paper-stamp">NF</span>
-          </div>
-        </aside>
+        <ResearchFile />
       </header>
 
       <section className="stack mission-section" aria-labelledby="choose-fight">
         <div className="section-heading">
           <div>
-            <div className="eyebrow">Open a working folder</div>
+            <div className="eyebrow">The subject index / Seven entry points</div>
             <h2 className="display" id="choose-fight" tabIndex={-1}>
-              Choose your situation
+              Choose your dossier
             </h2>
           </div>
-          <p className="muted">Pick what brought you here. Start with a short preparation list.</p>
+          <p className="muted">Pick the matter. Open the working file. Know what to look for.</p>
         </div>
         <div className="missions" id="fights">
           {MISSIONS.map((m, i) => {
@@ -170,9 +137,9 @@ function StartPage() {
       <section className="stack" aria-labelledby="reading-heading">
         <div className="section-heading">
           <div>
-            <div className="eyebrow">Go deeper · Manuals</div>
+            <div className="eyebrow">The reference shelf / Optional reading</div>
             <h2 className="display" id="reading-heading">
-              Something to read, when you’re ready.
+              Stay with the details.
             </h2>
           </div>
           <Link to="/store">Browse all books →</Link>
@@ -276,7 +243,7 @@ function Lane({ onChangeSituation }: { onChangeSituation: () => void }) {
     <section id="mission-tools" className={`panel ${mission.edge} stack`}>
       <div className="between">
         <div>
-          <div className="eyebrow">Your preparation desk · {mission.kicker}</div>
+          <div className="eyebrow">Working dossier · {mission.kicker}</div>
           <h2
             id="mission-heading"
             tabIndex={-1}
