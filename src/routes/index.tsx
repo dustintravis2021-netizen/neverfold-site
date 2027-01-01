@@ -13,62 +13,98 @@ function StartPage() {
   const inside = skuById("TX-07");
 
   return (
-    <div className="stack">
+    <div className="stack home-editorial">
       <header className="lead excerpt-intro">
-        <div className="eyebrow">Never Fold Media · Texas · not a law firm</div>
-        <h1 className="hero-title display">Read past the plea.</h1>
-        <figure className="manuscript-quote manuscript-quote-lead">
-          <div className="eyebrow">From the book / Delay as strategy</div>
-          <blockquote>
-            “after months in county, a plea that once sounded insane starts sounding “better than
-            this.” that’s not random.”
-          </blockquote>
-          <figcaption>
-            <cite>The Manual No One Wanted You to Read</cite> · Chapter 1, §15
-          </figcaption>
-        </figure>
-        <p className="excerpt-context">
-          The book’s argument about pressure, delay and the cost of not knowing. Read the critique.
-          Examine the records. Use the free tools to organize your questions—not to predict a case
-          outcome.
-        </p>
-        <div className="row" style={{ marginTop: 20 }}>
-          <Link className="btn btn-amber" to="/store">
-            Read the books →
-          </Link>
-          <a className="btn" href="#fights">
-            Find your situation ↓
-          </a>
+        <div className="hero-copy">
+          <div className="eyebrow">
+            <span className="editorial-rule" /> An independent field guide / Texas
+          </div>
+          <h1 className="hero-title display">
+            Read past
+            <br />
+            <em>the plea.</em>
+          </h1>
+          <p className="hero-deck">
+            The paper. The pressure.
+            <br />
+            The person on the other side.
+          </p>
+          <div className="hero-reference">
+            BOOKS / RECORDS / TOOLS<span>Not a law firm. Not legal advice.</span>
+          </div>
+        </div>
+        <div className="hero-manuscript">
+          <div className="manuscript-tab">
+            <span>NF / READING ROOM</span>
+            <span>01 — THE MANUAL</span>
+          </div>
+          <figure className="manuscript-quote manuscript-quote-lead">
+            <div className="eyebrow">From the book / Delay as strategy</div>
+            <blockquote>
+              “after months in county, a plea that once sounded insane starts sounding “better than
+              this.” that’s not random.”
+            </blockquote>
+            <figcaption>
+              <cite>The Manual No One Wanted You to Read</cite> · Chapter 1, §15
+            </figcaption>
+          </figure>
+          <p className="excerpt-context">
+            The book’s argument about pressure, delay and the cost of not knowing. Read the
+            critique. Examine the records. Use the free tools to organize your questions—not to
+            predict a case outcome.
+          </p>
+          <div className="row" style={{ marginTop: 20 }}>
+            <Link className="btn btn-amber" to="/store">
+              Read the books →
+            </Link>
+            <a className="btn" href="#fights">
+              Find your situation ↓
+            </a>
+          </div>
         </div>
       </header>
 
-      <div className="missions" id="fights">
-        {MISSIONS.map((m, i) => {
-          const sku = skuById(m.sku);
-          const on = mission?.id === m.id;
-          return (
-            <button
-              key={m.id}
-              type="button"
-              className={on ? `mission on ${m.edge}` : `mission ${m.edge}`}
-              onClick={() => nfm.armMission(m.id, todayIso())}
-            >
-              <span className="code">{String(i + 1).padStart(2, "0")}</span>
-              <span>
-                <span className="display" style={{ fontSize: 34, display: "block" }}>
-                  {m.title}
+      <section className="situation-section" aria-labelledby="situation-heading">
+        <div className="section-heading">
+          <div>
+            <div className="eyebrow">01 / Find your footing</div>
+            <h2 id="situation-heading">What brought you here?</h2>
+          </div>
+          <p>
+            Pick the situation.
+            <br />
+            Start with the paper in your hand.
+          </p>
+        </div>
+        <div className="missions" id="fights">
+          {MISSIONS.map((m, i) => {
+            const sku = skuById(m.sku);
+            const on = mission?.id === m.id;
+            return (
+              <button
+                key={m.id}
+                type="button"
+                className={on ? `mission on ${m.edge}` : `mission ${m.edge}`}
+                onClick={() => nfm.armMission(m.id, todayIso())}
+              >
+                <span className="code">{String(i + 1).padStart(2, "0")}</span>
+                <span>
+                  <span className="display mission-title">{m.title}</span>
+                  <span className="muted" style={{ fontSize: 13 }}>
+                    {m.line}
+                  </span>
                 </span>
-                <span className="muted" style={{ fontSize: 13 }}>
-                  {m.line}
+                <span className="mission-end">
+                  <span className="badge">{sku ? `$${sku.price}` : ""}</span>
+                  <span aria-hidden="true">↗</span>
                 </span>
-              </span>
-              <span className="badge">{sku ? `$${sku.price}` : ""}</span>
-            </button>
-          );
-        })}
-      </div>
+              </button>
+            );
+          })}
+        </div>
 
-      {nfm.ready && mission ? <Lane /> : null}
+        {nfm.ready && mission ? <Lane /> : null}
+      </section>
 
       <figure className="manuscript-quote manuscript-quote-banner">
         <div className="eyebrow">From the book / Introduction</div>
