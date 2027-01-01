@@ -1046,3 +1046,14 @@ body { background-image: radial-gradient(ellipse at 10% 10%, #49647d0a, transpar
 .jail-resource summary { cursor: pointer; padding-block: 16px; font-size: 12px; }
 @media (max-width: 760px) { .jail-resource-grid { grid-template-columns: 1fr; } }
 @media print { body:has(.jail-resource-hub) .topbar, body:has(.jail-resource-hub) .index-bar, body:has(.jail-resource-hub) .record-wire, body:has(.jail-resource-hub) .site-footer, .jail-resource-hub button, .jail-resource-hub input { display: none !important; } .jail-resource-grid { display: block; } .jail-resource { break-inside: avoid; margin-bottom: 20px; } .jail-resource-hub, .jail-resource-hub .panel, .jail-urgent { background: white; color: black; box-shadow: none; backdrop-filter: none; } .jail-resource-hub p, .jail-resource-hub a { color: black; } }
+
+.plea-statistics { border-block: 1px solid var(--color-line); padding-block: 28px; }
+.plea-statistics h2 { font: 500 clamp(26px, 3vw, 38px)/1.2 var(--font-display); letter-spacing: -.04em; margin: 12px 0 28px; }
+.plea-stat-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px; margin: 0; }
+.plea-stat-grid > div { border-left: 2px solid var(--color-line); padding-left: 20px; }
+.plea-stat-grid dt { font-size: 12px; color: var(--color-muted); }
+.plea-stat-grid dd { font: 500 clamp(36px, 4.5vw, 58px)/1.2 var(--font-display); letter-spacing: -.05em; margin: 10px 0; color: var(--color-amber); }
+.plea-stat-grid dd span { font-size: 24px; }
+.plea-stat-grid p, .plea-statistics > p { font-size: 12px; line-height: 1.8; color: var(--color-muted); }
+.plea-statistics > a { font-size: 11px; }
+@media (max-width: 650px) { .plea-stat-grid { grid-template-columns: 1fr; gap: 20px; } }

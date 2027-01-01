@@ -64,6 +64,44 @@ function StartPage() {
         </div>
       </header>
 
+      <section className="plea-statistics" aria-labelledby="plea-stats-title">
+        <div className="eyebrow">THE BIGGER PICTURE / FEDERAL SENTENCING · FY 2024</div>
+        <h2 id="plea-stats-title">Most never reach a trial.</h2>
+        <dl className="plea-stat-grid">
+          <div>
+            <dt>Guilty pleas</dt>
+            <dd>
+              97.2<span>%</span>
+            </dd>
+            <p>Of cases reported to the U.S. Sentencing Commission.</p>
+          </div>
+          <div>
+            <dt>Trials</dt>
+            <dd>
+              2.8<span>%</span>
+            </dd>
+            <p>The trial share of that same federal dataset.</p>
+          </div>
+          <div>
+            <dt>Cases in the dataset</dt>
+            <dd>61,678</dd>
+            <p>Federal sentencing cases reported in fiscal year 2024.</p>
+          </div>
+        </dl>
+        <p className="muted">
+          These are national federal sentencing figures—not all arrests, all criminal cases, Texas
+          state courts, or Ector County plea rates. They do not measure coercion or predict any
+          person’s outcome.
+        </p>
+        <a
+          href="https://www.ussc.gov/sites/default/files/pdf/research-and-publications/annual-reports-and-sourcebooks/2024/Figure05.pdf"
+          target="_blank"
+          rel="noreferrer"
+        >
+          Source: U.S. Sentencing Commission · 2024 Sourcebook, Figure 5 →
+        </a>
+      </section>
+
       <section className="situation-section" aria-labelledby="situation-heading">
         <div className="section-heading">
           <div>
