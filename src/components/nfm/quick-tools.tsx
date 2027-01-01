@@ -2,7 +2,7 @@ import { Link } from "@tanstack/react-router";
 
 export function QuickTools() {
   return (
-    <nav className="quick-tools" aria-label="Important tools">
+    <nav id="quick-access" className="quick-tools" aria-label="Important tools">
       <div className="quick-tools-title">
         <span>QUICK ACCESS</span>
         <strong>Skip straight to the tool.</strong>
