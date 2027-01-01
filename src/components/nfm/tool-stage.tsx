@@ -1,6 +1,15 @@
 import { useEffect, useMemo, useState } from "react";
 import { ENHANCE, toolById } from "@/lib/nfm/catalog";
-import { addBusinessDays, addDays, fmtDate, mondayAfter20, pad, splitRemain, todayIso } from "@/lib/nfm/dates";
+import {
+  addBusinessDays,
+  addDays,
+  fmtDate,
+  mondayAfter20,
+  pad,
+  splitRemain,
+  todayIso,
+} from "@/lib/nfm/dates";
+import { TRAFFIC } from "@/lib/nfm/shelf";
 import { useNfm } from "@/lib/nfm/state";
 
 function buildPia(agency: string, name: string, ref: string, dt: string) {
@@ -79,10 +88,30 @@ const BLANKS: { title: string; body: string }[] = [
 ];
 
 const SOL_ROWS = [
-  { id: "misd", label: "Most misdemeanors", clock: "2 years", note: "Art. 12.02. Usually runs from the date of the offense. Tolling can stop the clock." },
-  { id: "fel", label: "Most felonies", clock: "3 years", note: "Art. 12.01 default. A long list of felonies uses a different number. This is the fallback, not a charging chart." },
-  { id: "fid", label: "Fiduciary theft / some forgery", clock: "10 years", note: "Art. 12.01. Only the listed theft and forgery theories. Ordinary theft is not automatically 10 years." },
-  { id: "hom", label: "Murder / manslaughter", clock: "No limitation", note: "Art. 12.01. There is no default expiration on these." },
+  {
+    id: "misd",
+    label: "Most misdemeanors",
+    clock: "2 years",
+    note: "Art. 12.02. Usually runs from the date of the offense. Tolling can stop the clock.",
+  },
+  {
+    id: "fel",
+    label: "Most felonies",
+    clock: "3 years",
+    note: "Art. 12.01 default. A long list of felonies uses a different number. This is the fallback, not a charging chart.",
+  },
+  {
+    id: "fid",
+    label: "Fiduciary theft / some forgery",
+    clock: "10 years",
+    note: "Art. 12.01. Only the listed theft and forgery theories. Ordinary theft is not automatically 10 years.",
+  },
+  {
+    id: "hom",
+    label: "Murder / manslaughter",
+    clock: "No limitation",
+    note: "Art. 12.01. There is no default expiration on these.",
+  },
 ];
 
 const COURT_CHECKS = [
@@ -178,6 +207,28 @@ export function ToolStage({ toolId }: { toolId: string }) {
   }, [nfm.ready]);
 
   const body = (() => {
+    if (tool.id === "traffic") {
+      return (
+        <div className="stack">
+          <p className="muted">
+            Start with the court and instructions on your citation. These are existing reference
+            examples, not a quote or a deadline confirmation. Check current amounts and options with
+            the court or a lawyer.
+          </p>
+          {TRAFFIC.map((ticket) => (
+            <article key={ticket.id} className="panel">
+              <div className="between">
+                <strong>{ticket.label}</strong>
+                <span className="badge badge-amber">{ticket.fine}</span>
+              </div>
+              <div className="muted">Insurance: {ticket.insurance}</div>
+              <p style={{ margin: "6px 0 0" }}>{ticket.move}</p>
+            </article>
+          ))}
+        </div>
+      );
+    }
+
     if (tool.id === "alr15") {
       const due = addDays(f.alrDate, 15);
       return (
@@ -340,8 +391,8 @@ export function ToolStage({ toolId }: { toolId: string }) {
         <>
           <p className="muted">
             § 508.145 sketch. Not a vote. Ordinary cases use one fourth, and the statute stops that
-            date at 15 years. The aggravated list uses half the sentence in real days, never under
-            2 years, and never over 30. Good time is not in the half-time number.
+            date at 15 years. The aggravated list uses half the sentence in real days, never under 2
+            years, and never over 30. Good time is not in the half-time number.
           </p>
           <label className="field-label" htmlFor="parYears">
             Sentence (years)
@@ -369,7 +420,9 @@ export function ToolStage({ toolId }: { toolId: string }) {
               <p style={{ margin: "6px 0 0" }}>
                 {months(flat)}
                 {half > 30 ? " The raw half was longer. The cap cut it." : ""}
-                {years > 0 && half < 2 ? " The raw half was under two years. The floor raised it." : ""}
+                {years > 0 && half < 2
+                  ? " The raw half was under two years. The floor raised it."
+                  : ""}
               </p>
             </div>
           </div>
@@ -527,7 +580,12 @@ export function ToolStage({ toolId }: { toolId: string }) {
               <label className="field-label" htmlFor="clNum">
                 Case #
               </label>
-              <input id="clNum" value={clNum} placeholder="26-1410-CR" onChange={(e) => setClNum(e.target.value)} />
+              <input
+                id="clNum"
+                value={clNum}
+                placeholder="26-1410-CR"
+                onChange={(e) => setClNum(e.target.value)}
+              />
             </div>
             <div>
               <label className="field-label" htmlFor="clCourt">
@@ -544,7 +602,12 @@ export function ToolStage({ toolId }: { toolId: string }) {
               <label className="field-label" htmlFor="clDate">
                 Next setting
               </label>
-              <input id="clDate" type="date" value={clDate} onChange={(e) => setClDate(e.target.value)} />
+              <input
+                id="clDate"
+                type="date"
+                value={clDate}
+                onChange={(e) => setClDate(e.target.value)}
+              />
             </div>
           </div>
           <div className="row">
@@ -600,7 +663,11 @@ export function ToolStage({ toolId }: { toolId: string }) {
               <label className="field-label" htmlFor="piaAgency">
                 Agency
               </label>
-              <input id="piaAgency" value={f.piaAgency} onChange={(e) => nfm.patchFight({ piaAgency: e.target.value })} />
+              <input
+                id="piaAgency"
+                value={f.piaAgency}
+                onChange={(e) => nfm.patchFight({ piaAgency: e.target.value })}
+              />
             </div>
             <div>
               <label className="field-label" htmlFor="piaName">
@@ -679,7 +746,12 @@ export function ToolStage({ toolId }: { toolId: string }) {
         <div className="stack">
           <p className="muted">Tap a format, then copy the blank. Fill it in your own words.</p>
           {BLANKS.map((b, i) => (
-            <button key={b.title} type="button" className={blank === i ? "pick on" : "pick"} onClick={() => setBlank(i)}>
+            <button
+              key={b.title}
+              type="button"
+              className={blank === i ? "pick on" : "pick"}
+              onClick={() => setBlank(i)}
+            >
               {b.title}
             </button>
           ))}
@@ -761,14 +833,20 @@ export function ToolStage({ toolId }: { toolId: string }) {
       ].join("\n");
       return (
         <div className="stack">
-          <p className="muted">Say the lines. Then stop talking. Do not add a speech on the shoulder.</p>
+          <p className="muted">
+            Say the lines. Then stop talking. Do not add a speech on the shoulder.
+          </p>
           <div className="panel edge-crimson">
             <div className="eyebrow">Say this, in this order</div>
-            <p className="mono" style={{ whiteSpace: "pre-wrap", margin: 0 }}>{say}</p>
+            <p className="mono" style={{ whiteSpace: "pre-wrap", margin: 0 }}>
+              {say}
+            </p>
           </div>
           <div className="panel edge-amber">
             <div className="eyebrow">Record it</div>
-            <p className="mono" style={{ whiteSpace: "pre-wrap", margin: 0 }}>{record}</p>
+            <p className="mono" style={{ whiteSpace: "pre-wrap", margin: 0 }}>
+              {record}
+            </p>
           </div>
           <button
             type="button"
@@ -784,9 +862,7 @@ export function ToolStage({ toolId }: { toolId: string }) {
       );
     }
 
-    return (
-      <p>That instrument is not on this rack. Pick one of the six steps above.</p>
-    );
+    return <p>That instrument is not on this rack. Pick one of the six steps above.</p>;
   })();
 
   return (
@@ -825,8 +901,13 @@ function CaseList() {
               <strong className="mono">{c.num}</strong>
               <div className="muted">{c.court}</div>
               {remain && (
-                <div className="mono" style={{ color: remain.past ? "var(--color-crimson)" : "var(--color-amber)" }}>
-                  {remain.past ? `${remain.days}d past the setting` : `${remain.days}d until 9:00 a.m. setting`}
+                <div
+                  className="mono"
+                  style={{ color: remain.past ? "var(--color-crimson)" : "var(--color-amber)" }}
+                >
+                  {remain.past
+                    ? `${remain.days}d past the setting`
+                    : `${remain.days}d until 9:00 a.m. setting`}
                 </div>
               )}
             </div>

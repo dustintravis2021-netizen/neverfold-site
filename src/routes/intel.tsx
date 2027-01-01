@@ -1,10 +1,15 @@
+import { SCANNER_DIRECTORIES } from "@/lib/nfm/public-sources";
+import { pageSeo } from "@/lib/nfm/seo";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useState } from "react";
 import { CIVIL_ROWS, MOVES } from "@/lib/nfm/catalog";
 import { DIRECTORY, HUBS } from "@/lib/nfm/shelf";
 import { useNfm } from "@/lib/nfm/state";
 
-export const Route = createFileRoute("/intel")({ component: IntelPage });
+export const Route = createFileRoute("/intel")({
+  head: () => pageSeo("/intel"),
+  component: IntelPage,
+});
 
 const PORTALS = [
   ["Texas AG open records", "https://www.texasattorneygeneral.gov/open-government"],
@@ -22,22 +27,40 @@ function IntelPage() {
   const [q, setQ] = useState("");
   const [group, setGroup] = useState<"ALL" | "PERMIAN" | "METRO">("PERMIAN");
   const rows = filter === "ALL" ? CIVIL_ROWS : CIVIL_ROWS.filter((r) => r.type === filter);
-  const hubs = HUBS.filter((h) => (group === "ALL" || h.group === group) && `${h.city} ${h.county}`.toLowerCase().includes(q.toLowerCase()));
+  const hubs = HUBS.filter(
+    (h) =>
+      (group === "ALL" || h.group === group) &&
+      `${h.city} ${h.county}`.toLowerCase().includes(q.toLowerCase()),
+  );
 
   return (
     <div className="stack">
       <div>
         <div className="eyebrow">{HUBS.length} courthouses · Permian first</div>
         <h1 className="display" style={{ fontSize: "clamp(40px, 10vw, 64px)", margin: 0 }}>
-          Where the case is
+          Find the right court office.
         </h1>
-        <p className="muted">Clerk, courts, and the public portal. The Basin is first. The big counties are the rest of Texas.</p>
+        <p className="muted">
+          Search by county or city for a clerk portal, phone number and courthouse address. Start
+          with the county named on your paperwork. Confirm hours and filing instructions with the
+          office before making a trip.
+        </p>
       </div>
 
       <div className="row">
-        <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="County or city" aria-label="Search counties" />
+        <input
+          value={q}
+          onChange={(e) => setQ(e.target.value)}
+          placeholder="County or city"
+          aria-label="Search counties"
+        />
         {(["PERMIAN", "METRO", "ALL"] as const).map((g) => (
-          <button key={g} type="button" className={group === g ? "btn btn-amber btn-sm" : "btn btn-sm"} onClick={() => setGroup(g)}>
+          <button
+            key={g}
+            type="button"
+            className={group === g ? "btn btn-amber btn-sm" : "btn btn-sm"}
+            onClick={() => setGroup(g)}
+          >
             {g === "PERMIAN" ? "Basin" : g === "METRO" ? "Metro" : "All"}
           </button>
         ))}
@@ -46,12 +69,24 @@ function IntelPage() {
         {hubs.map((h) => (
           <article key={h.id} className={h.featured ? "panel edge-amber" : "panel"}>
             <div className="t-lbl">{h.group === "PERMIAN" ? "Permian" : "Metro"}</div>
-            <h2 className="display" style={{ fontSize: 26, margin: "2px 0" }}>{h.city}</h2>
-            <div>{h.county} · {h.courts}</div>
-            <p className="muted" style={{ margin: "6px 0" }}>{h.coa}<br />{h.address}</p>
+            <h2 className="display" style={{ fontSize: 26, margin: "2px 0" }}>
+              {h.city}
+            </h2>
+            <div>
+              {h.county} · {h.courts}
+            </div>
+            <p className="muted" style={{ margin: "6px 0" }}>
+              {h.coa}
+              <br />
+              {h.address}
+            </p>
             <div className="row">
-              <a className="btn btn-sm" href={`tel:${h.phone.replace(/[^\d+]/g, "")}`}>{h.phone}</a>
-              <a className="btn btn-amber btn-sm" href={h.portal} target="_blank" rel="noreferrer">Clerk portal</a>
+              <a className="btn btn-sm" href={`tel:${h.phone.replace(/[^\d+]/g, "")}`}>
+                {h.phone}
+              </a>
+              <a className="btn btn-amber btn-sm" href={h.portal} target="_blank" rel="noreferrer">
+                Clerk portal
+              </a>
             </div>
           </article>
         ))}
@@ -61,11 +96,18 @@ function IntelPage() {
         {DIRECTORY.map((d) => (
           <article key={d.name} className="panel between" style={{ gap: 12 }}>
             <div>
-              <div className="t-lbl">{d.kind} · {d.where}</div>
+              <div className="t-lbl">
+                {d.kind} · {d.where}
+              </div>
               <strong>{d.name}</strong>
-              <div className="muted">{d.what}{d.phone ? ` · ${d.phone}` : ""}</div>
+              <div className="muted">
+                {d.what}
+                {d.phone ? ` · ${d.phone}` : ""}
+              </div>
             </div>
-            <a className="btn btn-sm" href={d.url} target="_blank" rel="noreferrer">Open</a>
+            <a className="btn btn-sm" href={d.url} target="_blank" rel="noreferrer">
+              Open
+            </a>
           </article>
         ))}
       </section>
@@ -73,7 +115,7 @@ function IntelPage() {
         <div className="panel panel-accent">
           <div className="between">
             <h2 className="display" style={{ fontSize: 28, margin: 0 }}>
-              Watched timelines
+              Saved watches & example changes
             </h2>
             <span className="badge">Local</span>
           </div>
@@ -97,7 +139,10 @@ function IntelPage() {
               </div>
             ))}
           </div>
-          <p className="mono muted">CourtListener/RECAP + county public pages. No blind mass scrape.</p>
+          <p className="muted">
+            The changes shown above are labeled examples, not a live clerk feed. Saved watches are
+            browser notes unless the registration service confirms otherwise.
+          </p>
         </div>
 
         <form
@@ -123,14 +168,21 @@ function IntelPage() {
               }),
             })
               .then(async (res) => {
-                const body = (await res.json().catch(() => ({}))) as { ok?: boolean; message?: string; error?: string; watch_id?: string };
+                const body = (await res.json().catch(() => ({}))) as {
+                  ok?: boolean;
+                  message?: string;
+                  error?: string;
+                  watch_id?: string;
+                };
                 if (!res.ok || body.ok === false) {
                   nfm.addWatch({ caseNum, court, email });
                   setStatus(body.error || "API offline. Watch pinned on this phone only.");
                   return;
                 }
                 nfm.addWatch({ caseNum, court, email });
-                setStatus(`${body.watch_id ? body.watch_id + " · " : ""}${body.message || "Watch registered."}`);
+                setStatus(
+                  `${body.watch_id ? body.watch_id + " · " : ""}${body.message || "Watch registered."}`,
+                );
                 form.reset();
               })
               .catch(() => {
@@ -144,10 +196,17 @@ function IntelPage() {
             Register the number
           </h2>
           <p className="muted">
-            Same desk as v6. A live deploy registers the watch on the docket-diff API. If that route
-            is down, the number stays on this phone and nothing is emailed.
+            This form attempts to register a case watch. Read the status after submitting: if the
+            service is unavailable, the watch is saved only in this browser and no email is sent.
+            Keep checking the official docket; a saved watch is not a court notification.
           </p>
-          <input name="website" tabIndex={-1} autoComplete="off" aria-hidden style={{ position: "absolute", left: -9999 }} />
+          <input
+            name="website"
+            tabIndex={-1}
+            autoComplete="off"
+            aria-hidden
+            style={{ position: "absolute", left: -9999 }}
+          />
           <label className="field-label">
             Case / docket
             <input name="case" required placeholder="26-1410-CR" />
@@ -165,7 +224,7 @@ function IntelPage() {
             <input name="email" type="email" placeholder="you@example.com" />
           </label>
           <button className="btn btn-amber" type="submit">
-            Activate case watch
+            Request a case watch
           </button>
           {status && <div className="mono">{status}</div>}
         </form>
@@ -176,16 +235,24 @@ function IntelPage() {
         <h2 className="display" style={{ fontSize: 28, margin: "8px 0" }}>
           Scanner firewall
         </h2>
-        <p className="muted">Never treat radio audio as proof of arrest, guilt, or a filing.</p>
+        <p className="muted">
+          Never treat radio audio as proof of arrest, guilt, or a filing. These are external county
+          directories, not verified local-police streams. Availability and coverage vary; feeds can
+          be delayed or offline.
+        </p>
         <div className="card-grid">
-          <a className="panel" href="https://www.broadcastify.com/listen/ctid/2591" target="_blank" rel="noreferrer">
-            <div className="t-lbl">Ector / Odessa</div>
-            <strong>Public safety stream</strong>
-          </a>
-          <a className="panel" href="https://www.broadcastify.com/listen/ctid/2688" target="_blank" rel="noreferrer">
-            <div className="t-lbl">Midland County</div>
-            <strong>Public safety stream</strong>
-          </a>
+          {SCANNER_DIRECTORIES.map((source) => (
+            <a
+              className="panel"
+              key={source.url}
+              href={source.url}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <div className="t-lbl">{source.label}</div>
+              <strong>Browse public feed directory ↗</strong>
+            </a>
+          ))}
           <Link to="/store" className="panel">
             <div className="t-lbl">Press wire · $99–$199/mo</div>
             <strong>Indictment alerts, not chatter</strong>
@@ -198,7 +265,11 @@ function IntelPage() {
           <h2 className="display" style={{ fontSize: 28, margin: 0 }}>
             Civil distress
           </h2>
-          <button type="button" className="btn btn-amber btn-sm" onClick={() => nfm.setDrawer("csv")}>
+          <button
+            type="button"
+            className="btn btn-amber btn-sm"
+            onClick={() => nfm.setDrawer("csv")}
+          >
             Export CSV
           </button>
         </div>
@@ -231,7 +302,11 @@ function IntelPage() {
               {rows.map((r) => (
                 <tr key={r.id}>
                   <td>
-                    <span className={r.type === "CH59" ? "badge badge-crimson" : "badge badge-amber"}>{r.type}</span>
+                    <span
+                      className={r.type === "CH59" ? "badge badge-crimson" : "badge badge-amber"}
+                    >
+                      {r.type}
+                    </span>
                   </td>
                   <td>{r.county}</td>
                   <td className="mono">{r.id}</td>
@@ -239,7 +314,11 @@ function IntelPage() {
                   <td className="mono">{r.date}</td>
                   <td>{r.note}</td>
                   <td>
-                    <button type="button" className="btn btn-amber btn-sm" onClick={() => nfm.addSku(r.sku)}>
+                    <button
+                      type="button"
+                      className="btn btn-amber btn-sm"
+                      onClick={() => nfm.addSku(r.sku)}
+                    >
                       Playbook
                     </button>
                   </td>
@@ -255,7 +334,11 @@ function IntelPage() {
           <a href="https://www.co.midland.tx.us/" target="_blank" rel="noreferrer">
             Midland clerk
           </a>
-          <a href="https://www.courtlistener.com/?type=r&court=txwb" target="_blank" rel="noreferrer">
+          <a
+            href="https://www.courtlistener.com/?type=r&court=txwb"
+            target="_blank"
+            rel="noreferrer"
+          >
             W.D. Tex. bankruptcy
           </a>
           <a href="https://www.txcourts.gov/" target="_blank" rel="noreferrer">

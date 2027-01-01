@@ -3,6 +3,7 @@ import { AuthProvider } from "@/lib/auth/provider";
 import { PreviewHostBridge } from "@/components/preview-host-bridge";
 import { Shell } from "@/components/nfm/shell";
 import { NfmProvider } from "@/lib/nfm/state";
+import { SITE_SCHEMA } from "@/lib/nfm/seo";
 import appCss from "../styles.css?url";
 
 const APP_NAME = "UNREPRESENTED | Never Fold Media";
@@ -20,6 +21,7 @@ export const Route = createRootRoute({
       },
       { name: "theme-color", content: "#090B0D" },
     ],
+    scripts: [{ type: "application/ld+json", children: JSON.stringify(SITE_SCHEMA) }],
     links: [
       { rel: "icon", type: "image/svg+xml", href: "/favicon.svg" },
       { rel: "preconnect", href: "https://fonts.googleapis.com" },

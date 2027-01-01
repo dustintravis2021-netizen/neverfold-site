@@ -1,18 +1,11 @@
+import { pageSeo } from "@/lib/nfm/seo";
 import { createFileRoute } from "@tanstack/react-router";
 import { useMemo, useState } from "react";
 import { CopyButton, Guardrail, daysBetween, useNow } from "@/components/nfm/dropin-ui";
 import { addDays, fmtDate, todayIso } from "@/lib/nfm/dates";
 
 export const Route = createFileRoute("/bodycam")({
-  head: () => ({
-    meta: [
-      { title: "Bodycam Delete Clock — UNREPRESENTED" },
-      {
-        name: "description",
-        content: "Bodycam and dashcam auto-delete. Compute the delete date and generate a preservation / public-information letter.",
-      },
-    ],
-  }),
+  head: () => pageSeo("/bodycam"),
   component: BodycamPage,
 });
 
@@ -57,12 +50,12 @@ function BodycamPage() {
       <div>
         <div className="eyebrow">Bodycam delete clock · preservation letter</div>
         <h1 className="display" style={{ fontSize: "clamp(40px, 10vw, 64px)", margin: 0 }}>
-          Video deletes itself.
+          Keep track of a video request.
         </h1>
         <p>
-          Most agencies auto-delete bodycam/dashcam video after a retention window unless it is
-          flagged as evidence. Pick the incident date and the agency's retention period — if you do
-          not know it, assume 30 days and send the letter today.
+          Use the incident date and a retention period to explore an estimated date. The period
+          you select is an assumption, not confirmation of an agency’s policy. If you do not
+          know the policy, ask the records office and discuss preservation with counsel promptly.
         </p>
         <Guardrail extra="Retention varies by agency and by whether the video was flagged. Sending the letter early is the whole point." />
       </div>

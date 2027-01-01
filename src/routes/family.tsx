@@ -1,10 +1,14 @@
+import { pageSeo } from "@/lib/nfm/seo";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { skuById } from "@/lib/nfm/catalog";
 import { DIRECTORY } from "@/lib/nfm/shelf";
 import { useNfm } from "@/lib/nfm/state";
 
-export const Route = createFileRoute("/family")({ component: FamilyDesk });
+export const Route = createFileRoute("/family")({
+  head: () => pageSeo("/family"),
+  component: FamilyDesk,
+});
 
 type Situation = "cps" | "booked" | "both";
 
@@ -144,16 +148,17 @@ function FamilyDesk() {
           <span>File · family desk</span>
           <span>Outside the glass</span>
         </div>
-        <h1 className="hero-title display">They have your person.</h1>
+        <h1 className="hero-title display">When someone you love needs help.</h1>
         <p className="lead">
-          You are not the defendant. You are the one with the phone, the bond money, and the kids.
-          The appointment was handed a stack. This page is the work that stack will not do.
+          You may be arranging calls, looking after children or trying to find the right court.
+          You do not have to sort it all out at once. Choose the situation that fits, then use
+          the checklists and contacts below to keep track of what needs attention.
         </p>
       </header>
 
       <nav className="file-index" aria-label="In this file">
-        <a href="#buy">01 Buy</a>
-        <a href="#exception">02 Exception</a>
+        <a href="#buy">01 Resources</a>
+        <a href="#exception">02 Legal help</a>
         <a href="#standards">03 Standards</a>
         <a href="#tonight">04 Tonight</a>
         <a href="#board">05 Who answers</a>
@@ -163,11 +168,12 @@ function FamilyDesk() {
         <div>
           <div className="eyebrow">01 · Which night is this</div>
           <h2 className="display" style={{ fontSize: "clamp(32px, 8vw, 52px)", margin: "0 0 8px" }}>
-            Buy the book that matches the door.
+            Find resources for your situation.
           </h2>
           <p style={{ margin: 0 }}>
-            A court-appointed lawyer is a name the county pays to keep a docket moving. Free is not
-            the same as building your file. Pick the night. The manual changes.
+            CPS, custody and a jail booking can involve different documents and different offices.
+            Select the closest match to see a related manual. The free checklists below are
+            available whether or not you buy a book.
           </p>
         </div>
         <div className="seg" role="tablist" aria-label="Which night">
@@ -187,7 +193,7 @@ function FamilyDesk() {
         </div>
         {primary ? (
           <article className="buy-sheet">
-            <div className="t-lbl">{primary.id} · the one to buy tonight</div>
+            <div className="t-lbl">{primary.id} · optional reading</div>
             <div className="buy-top">
               <h3 className="display" style={{ fontSize: "clamp(32px, 8vw, 48px)", margin: 0 }}>
                 {primary.title.replace("UNREPRESENTED: ", "")}
@@ -229,12 +235,13 @@ function FamilyDesk() {
         <div className="warn-rule">
           <div className="eyebrow">02 · Do not skip this</div>
           <h2 className="display" style={{ fontSize: "clamp(28px, 7vw, 40px)", margin: "0 0 8px" }}>
-            Termination. Ask in writing. Then buy the book anyway.
+            Parental-rights case? Ask about legal help.
           </h2>
           <p style={{ margin: 0 }}>
-            If the state is trying to end parental rights and you cannot pay, the family manual says
-            ask for appointed counsel the same day, on paper. Do not walk into that hearing with
-            nobody. The appointment does not replace TX-03. Buy it the same day. Walk in with both.
+            If the state is seeking to terminate parental rights and you cannot afford a lawyer,
+            ask the court about appointed counsel and the application process promptly. Keep
+            a copy of your request and any hearing notice. Buying a manual is not a condition
+            of seeking legal help.
           </p>
         </div>
       </section>
@@ -243,7 +250,7 @@ function FamilyDesk() {
         <section id="standards">
           <div className="eyebrow">03 · County jail only</div>
           <h2 className="display" style={{ fontSize: "clamp(32px, 8vw, 48px)", margin: "0 0 6px" }}>
-            The floor. Not a favor.
+            County jail standards
           </h2>
           <p style={{ marginTop: 0 }}>
             Texas Commission on Jail Standards. City lockups and state prisons are a different office.
@@ -281,7 +288,7 @@ function FamilyDesk() {
             </div>
           </div>
           <h2 className="display" style={{ fontSize: "clamp(32px, 8vw, 48px)", margin: "8px 0" }}>
-            Do these. Then stop scrolling.
+            A checklist for the next few calls
           </h2>
           <div className="bar-track" aria-hidden="true">
             <div className="bar-amber" style={{ width: `${(finished / MOVES.length) * 100}%` }} />

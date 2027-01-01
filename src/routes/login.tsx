@@ -1,8 +1,12 @@
+import { pageSeo } from "@/lib/nfm/seo";
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { useState } from "react";
 import { GROK_PROVIDERS, authClient, authEnabled, signIn } from "@/lib/auth/client";
 
-export const Route = createFileRoute("/login")({ component: LoginPage });
+export const Route = createFileRoute("/login")({
+  head: () => pageSeo("/login"),
+  component: LoginPage,
+});
 
 function LoginPage() {
   const navigate = useNavigate();
@@ -36,7 +40,7 @@ function LoginPage() {
         <h1 className="display" style={{ fontSize: "clamp(40px, 10vw, 64px)", margin: 0 }}>
           {mode === "in" ? "Sign in" : "Open an account"}
         </h1>
-        <p className="muted">Google, X, or an email and a password. The felony roll is public either way.</p>
+        <p className="muted">Use one of the available sign-in methods below. You do not need an account to read public records or use the free tools.</p>
       </div>
       {authEnabled ? (
         <>
@@ -81,7 +85,7 @@ function LoginPage() {
       ) : (
         <p>Sign-in is off.</p>
       )}
-      <Link to="/">Back to the fight</Link>
+      <Link to="/">Back to the homepage</Link>
     </div>
   );
 }

@@ -1,19 +1,11 @@
+import { pageSeo } from "@/lib/nfm/seo";
 import { createFileRoute } from "@tanstack/react-router";
 import { useMemo, useState } from "react";
 import { CopyButton, Guardrail, daysBetween, useNow } from "@/components/nfm/dropin-ui";
 import { addDays, fmtDate, mondayAfter20, todayIso } from "@/lib/nfm/dates";
 
 export const Route = createFileRoute("/seized")({
-  head: () => ({
-    meta: [
-      { title: "Seized Asset Clock — UNREPRESENTED" },
-      {
-        name: "description",
-        content:
-          "Texas seized cash, car, or property? Compute the forfeiture clocks and print a claim checklist.",
-      },
-    ],
-  }),
+  head: () => pageSeo("/seized"),
   component: SeizedPage,
 });
 
@@ -80,7 +72,7 @@ function SeizedPage() {
       <div>
         <div className="eyebrow">Seized asset clock · Texas forfeiture ch. 59</div>
         <h1 className="display" style={{ fontSize: "clamp(40px, 10vw, 64px)", margin: 0 }}>
-          They took it. Clock is running.
+          When property has been seized.
         </h1>
         <p>
           Cash on a traffic stop, a truck, a phone, a house — Texas civil forfeiture moves on paper

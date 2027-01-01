@@ -1,3 +1,4 @@
+import { pageSeo } from "@/lib/nfm/seo";
 import { Link, createFileRoute } from "@tanstack/react-router";
 import { useMemo, useState } from "react";
 import { Guardrail } from "@/components/nfm/dropin-ui";
@@ -8,16 +9,7 @@ export const Route = createFileRoute("/name")({
   validateSearch: (search: Record<string, unknown>) => ({
     q: typeof search.q === "string" ? search.q : "",
   }),
-  head: () => ({
-    meta: [
-      { title: "Name Page — UNREPRESENTED" },
-      {
-        name: "description",
-        content:
-          "Search a name across the public felony roll: indictment to disposition, one timeline. Presumed innocent.",
-      },
-    ],
-  }),
+  head: () => pageSeo("/name"),
   component: NamePage,
 });
 
@@ -70,16 +62,15 @@ function NamePage() {
   return (
     <div className="stack">
       <div>
-        <div className="eyebrow">Name page · arrest → indictment → bond → disposition</div>
+        <div className="eyebrow">Search the published records</div>
         <h1 className="display" style={{ fontSize: "clamp(40px, 10vw, 64px)", margin: 0 }}>
-          One name. Whole timeline.
+          Find the records we have.
         </h1>
         <p>
-          Mugshot sites stop at the arrest. Courts bury the outcome. This page closes the loop with
-          the public felony roll already on this site — indictment and disposition on one timeline,
-          source linked on every line. The city blotter prints no names, so blotter matches below
-          are by street, offense, or incident number only. If the paper has no name, we do not
-          invent one.
+          Search the felony editions loaded on this site, with a source link for each entry.
+          Results are not a complete case history and matching names may refer to different
+          people. Blotter results match streets, offenses or incident numbers—not identities,
+          because the city files do not publish names.
         </p>
         <Guardrail extra="Same name does not prove same person. A correction/takedown path is in the footer." />
       </div>

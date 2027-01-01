@@ -1,3 +1,4 @@
+import { pageSeo } from "@/lib/nfm/seo";
 import { createFileRoute } from "@tanstack/react-router";
 import { useMemo, useState } from "react";
 import { skuById } from "@/lib/nfm/catalog";
@@ -15,7 +16,10 @@ import {
 } from "@/lib/nfm/inside";
 import { useNfm } from "@/lib/nfm/state";
 
-export const Route = createFileRoute("/inside")({ component: InsideDesk });
+export const Route = createFileRoute("/inside")({
+  head: () => pageSeo("/inside"),
+  component: InsideDesk,
+});
 
 function InsideDesk() {
   const nfm = useNfm();
@@ -36,10 +40,11 @@ function InsideDesk() {
           <span>File · inside</span>
           <span>TDCJ · appeal · parole · revocation</span>
         </div>
-        <h1 className="hero-title display">Four clocks. Four offices.</h1>
+        <h1 className="hero-title display">Prison, appeals and parole.</h1>
         <p className="lead">
-          The county lawyer does not follow them to the unit. The parole board is not the court of appeals.
-          A revocation is not a new trial. Pick the door that matches the paper in your hand.
+          A sentence, an appeal notice and a parole letter do not all go to the same office.
+          Start with the document you have. This page separates the main processes so you
+          can prepare questions for counsel and find the right contact.
         </p>
       </header>
 
@@ -87,7 +92,7 @@ function InsideDesk() {
             <ul>
               <li>Parole math, back-time, and the writ, in the language of the unit.</li>
               <li>Do not mail it from your kitchen with notes in the margin. That copy gets read, and sometimes it never arrives.</li>
-              <li>An appointed lawyer on the appeal is a right. The book is how you know whether they used it.</li>
+              <li>A manual can help you prepare questions for appellate counsel; it does not replace representation.</li>
             </ul>
             <button type="button" className="btn btn-amber btn-block" onClick={() => nfm.addSku(book.id)}>
               Add the inside edition
