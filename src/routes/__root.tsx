@@ -18,7 +18,7 @@ export const Route = createRootRoute({
         content:
           "Texas pro se deadline clocks, PIA letters, West Texas court ledger, and educational playbooks. Never Fold Media.",
       },
-      { name: "theme-color", content: "#080d16" },
+      { name: "theme-color", content: "#050608" },
     ],
     links: [
       { rel: "icon", type: "image/svg+xml", href: "/favicon.svg" },

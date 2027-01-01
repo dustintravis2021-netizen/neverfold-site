@@ -1,22 +1,22 @@
 @import "tailwindcss";
 
-/* Existing semantic class names share the new print-inspired palette. */
+/* Shared neutral graphite palette with restrained steel-blue accents. */
 @theme {
   --font-sans: "Inter", Arial, sans-serif;
   --font-display: "Space Grotesk", "Inter", sans-serif;
   --font-mono: "IBM Plex Mono", ui-monospace, monospace;
-  --color-bg: #080d16;
-  --color-surface: #111c2c;
-  --color-surface-2: #1b2a40;
-  --color-ink: #edf4ff;
-  --color-muted: #a6b8ce;
-  --color-amber: #8acbff;
-  --color-amber-ink: #071321;
+  --color-bg: #050608;
+  --color-surface: #0d1015;
+  --color-surface-2: #161b22;
+  --color-ink: #e7ecf2;
+  --color-muted: #a4afbd;
+  --color-amber: #91b5d2;
+  --color-amber-ink: #080c10;
   --color-crimson: #b64b43;
   --color-olive: #286654;
   --color-slate: #3c6283;
-  --color-line: #2a3b51;
-  --color-line-strong: #6c87a6;
+  --color-line: #29313b;
+  --color-line-strong: #647487;
 }
 
 [data-theme="light"] {
@@ -38,18 +38,18 @@
 :root,
 [data-theme="dark"] {
   color-scheme: dark;
-  --color-bg: #080d16;
-  --color-surface: #111c2c;
-  --color-surface-2: #1b2a40;
-  --color-ink: #edf4ff;
-  --color-muted: #a6b8ce;
-  --color-amber: #8acbff;
-  --color-amber-ink: #071321;
+  --color-bg: #050608;
+  --color-surface: #0d1015;
+  --color-surface-2: #161b22;
+  --color-ink: #e7ecf2;
+  --color-muted: #a4afbd;
+  --color-amber: #91b5d2;
+  --color-amber-ink: #080c10;
   --color-crimson: #b64b43;
   --color-olive: #286654;
   --color-slate: #3c6283;
-  --color-line: #2a3b51;
-  --color-line-strong: #6c87a6;
+  --color-line: #29313b;
+  --color-line-strong: #647487;
 }
 
 @layer base {
@@ -831,7 +831,7 @@ a:focus-visible, button:focus-visible, summary:focus-visible { outline: 2px soli
 /* Judge sheets keep claims and their source documents together. */
 .record-context { display: flex; flex-wrap: wrap; gap: 6px 18px; margin: 12px 0; font: 11px/1.6 var(--font-mono); color: var(--color-muted); }
 /* A working court directory: numbered files, a persistent finder, one profile. */
-.court-desk { --desk-accent: #8acbff; --desk-panel: #111c2c; --desk-base: transparent; --desk-text: #edf4ff; --desk-muted: #a6b8ce; --desk-line: #2a3b51; color: var(--desk-text); background: var(--desk-base); margin: -36px calc(-1 * clamp(20px, 4vw, 64px)) -64px; padding: 36px clamp(20px, 4vw, 64px) 64px; }
+.court-desk { --desk-accent: #91b5d2; --desk-panel: #0d1015; --desk-base: transparent; --desk-text: #e7ecf2; --desk-muted: #a4afbd; --desk-line: #29313b; color: var(--desk-text); background: var(--desk-base); margin: -36px calc(-1 * clamp(20px, 4vw, 64px)) -64px; padding: 36px clamp(20px, 4vw, 64px) 64px; }
 .court-desk a { color: var(--desk-accent); }
 .court-desk-heading { display: flex; justify-content: space-between; align-items: end; gap: 32px; padding: 8px 0 30px; border-bottom: 2px solid var(--desk-text); }
 .desk-location { font: 9px/1.8 var(--font-mono); letter-spacing: .08em; color: var(--desk-muted); display: flex; gap: 12px; flex-wrap: wrap; }
@@ -868,7 +868,7 @@ a:focus-visible, button:focus-visible, summary:focus-visible { outline: 2px soli
 .finder-reset { background: transparent; border: 0; padding: 12px 0; min-height: 44px; color: var(--desk-accent); font-size: 12px; }
 .finder-footnote { color: var(--desk-muted); font-size: 11px; line-height: 1.8; margin-top: 20px; }
 .court-profile { background: var(--desk-panel); border: 1px solid var(--desk-line); scroll-margin-top: 24px; min-width: 0; }
-.profile-folder-tab { background: var(--desk-accent); color: #071321; font: 9px var(--font-mono); letter-spacing: .1em; padding: 12px 24px; display: flex; justify-content: space-between; }
+.profile-folder-tab { background: var(--desk-accent); color: #080c10; font: 9px var(--font-mono); letter-spacing: .1em; padding: 12px 24px; display: flex; justify-content: space-between; }
 .profile-masthead { display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 32px; }
 .profile-court-label { color: var(--desk-accent); font: 10px/1.6 var(--font-mono); }
 .profile-masthead h2 { font: 42px/1.12 var(--font-display); letter-spacing: -.05em; margin: 14px 0 10px; }
@@ -898,7 +898,7 @@ a:focus-visible, button:focus-visible, summary:focus-visible { outline: 2px soli
 .profile-disclosure > div { padding-bottom: 20px; font-size: 13px; line-height: 1.9; color: var(--desk-muted); }
 .profile-disclosure > div p { margin-top: 0; }
 .profile-disclosure a { font-size: 11px; }
-.review-outcome { display: grid; gap: 8px; padding: 16px; background: #8acbff0a; border-left: 2px solid var(--desk-accent); }
+.review-outcome { display: grid; gap: 8px; padding: 16px; background: #91b5d20a; border-left: 2px solid var(--desk-accent); }
 .review-outcome > span { color: var(--desk-muted); font: 8px/1.6 var(--font-mono); }
 .review-outcome strong { font-size: 13px; font-weight: 500; line-height: 1.8; }
 .research-gap { border-left: 2px solid var(--desk-line); padding-left: 16px; }
@@ -950,7 +950,7 @@ a:focus-visible, button:focus-visible, summary:focus-visible { outline: 2px soli
 }
 
 /* Graphite glass: opaque fallback first; blur is a progressive enhancement. */
-body { background-image: radial-gradient(ellipse at 10% 10%, #417dc11c, transparent 48%), radial-gradient(ellipse at 95% 60%, #3c80a615, transparent 45%); background-attachment: fixed; }
+body { background-image: radial-gradient(ellipse at 10% 10%, #49647d0a, transparent 48%), radial-gradient(ellipse at 95% 60%, #3a526809, transparent 45%); background-attachment: fixed; }
 .topbar { background: color-mix(in srgb, var(--color-bg) 88%, transparent); border-top-width: 2px; }
 .panel, .hero-manuscript, .court-profile { background: color-mix(in srgb, var(--color-surface) 88%, transparent); border: 1px solid color-mix(in srgb, var(--color-line) 82%, transparent); box-shadow: inset 0 1px 0 #ffffff09, 0 16px 48px #00000018; }
 .panel, .court-profile { border-radius: 16px; }
@@ -970,16 +970,16 @@ body { background-image: radial-gradient(ellipse at 10% 10%, #417dc11c, transpar
 .brand-name b { font-family: var(--font-display); }
 .record-wire { background: color-mix(in srgb, var(--color-surface) 76%, transparent); }
 .court-profile { overflow: hidden; }
-.profile-folder-tab { background: #142c45; color: #b8defe; border-bottom: 1px solid #304a65; }
+.profile-folder-tab { background: #111923; color: #c3d4e2; border-bottom: 1px solid #344252; }
 .court-file { border-radius: 10px; margin-bottom: 5px; border: 1px solid transparent; }
-.court-file.selected { background: #8acbff10; border-color: #8acbff50; box-shadow: inset 3px 0 #8acbff; }
-.court-search { border-radius: 10px; background: #111c2cdd; }
+.court-file.selected { background: #91b5d210; border-color: #91b5d250; box-shadow: inset 3px 0 #91b5d2; }
+.court-search { border-radius: 10px; background: #0d1015dd; }
 .profile-masthead h2 { font-family: var(--font-display); font-weight: 500; }
-.profile-court-seal { border-radius: 12px; background: #8acbff07; }
-.profile-actions { background: #8acbff04; }
-.review-outcome { background: #8acbff08; border-radius: 0 8px 8px 0; }
+.profile-court-seal { border-radius: 12px; background: #91b5d207; }
+.profile-actions { background: #91b5d204; }
+.review-outcome { background: #91b5d208; border-radius: 0 8px 8px 0; }
 .profile-disclosure summary { font-size: 13px; }
-.case-attribution-note { border-radius: 12px; background: #8acbff05; padding: 18px; margin-top: 20px; border: 1px solid var(--desk-line); }
+.case-attribution-note { border-radius: 12px; background: #91b5d205; padding: 18px; margin-top: 20px; border: 1px solid var(--desk-line); }
 .note-marker { border-radius: 8px; font-style: normal; }
 .sheet { border-radius: 16px 16px 0 0; }
 @supports (backdrop-filter: blur(16px)) {
@@ -1015,7 +1015,7 @@ body { background-image: radial-gradient(ellipse at 10% 10%, #417dc11c, transpar
 .tools-directory { gap: 28px; }
 .tools-heading h1 { font: 600 clamp(34px, 5vw, 60px)/1.1 var(--font-display); letter-spacing: -.05em; margin: 12px 0; }
 .tools-heading p, .tools-feature p { color: var(--color-muted); font-size: 14px; line-height: 1.8; }
-.tools-feature { display: flex; justify-content: space-between; align-items: center; gap: 24px; background: #8acbff0a; padding: 24px; border: 1px solid #8acbff40; border-radius: 14px; }
+.tools-feature { display: flex; justify-content: space-between; align-items: center; gap: 24px; background: #91b5d20a; padding: 24px; border: 1px solid #91b5d240; border-radius: 14px; }
 .tools-feature h2 { margin: 8px 0; font: 500 24px/1.2 var(--font-display); }
 .tools-feature p { margin: 0; }
 .tools-feature .btn { flex: none; }
@@ -1025,7 +1025,7 @@ body { background-image: radial-gradient(ellipse at 10% 10%, #417dc11c, transpar
 .tool-category h2 { font-size: 13px; font-weight: 600; margin: 0 0 12px; color: var(--color-muted); }
 .tool-choice { display: flex; align-items: center; justify-content: space-between; gap: 12px; text-align: left; width: 100%; padding: 12px 8px; min-height: 48px; border: 0; border-top: 1px solid var(--color-line); background: transparent; color: var(--color-ink); font-size: 13px; }
 .tool-choice span { color: var(--color-amber); }
-.tool-choice.selected { background: #8acbff12; box-shadow: inset 2px 0 var(--color-amber); }
+.tool-choice.selected { background: #91b5d212; box-shadow: inset 2px 0 var(--color-amber); }
 .selected-tool-heading { display: flex; align-items: end; justify-content: space-between; gap: 16px; border-top: 1px solid var(--color-line); padding-top: 24px; }
 .selected-tool-heading h2 { font-size: 24px; margin: 8px 0 0; }
 .selected-tool-heading > a { font-size: 12px; }
@@ -1033,7 +1033,7 @@ body { background-image: radial-gradient(ellipse at 10% 10%, #417dc11c, transpar
 @media (max-width: 550px) { .tools-category-grid { grid-template-columns: 1fr; } .selected-tool-heading { align-items: start; flex-direction: column; } }
 
 .jail-resource-hub { gap: 24px; }
-.jail-urgent { padding: 24px; border: 1px solid var(--color-amber); background: #8acbff0b; border-radius: 14px; }
+.jail-urgent { padding: 24px; border: 1px solid var(--color-amber); background: #91b5d20b; border-radius: 14px; }
 .jail-urgent h2 { font-size: 22px; margin-top: 0; }
 .jail-urgent p { font-size: 14px; line-height: 1.9; }
 .jail-quick { display: flex; flex-wrap: wrap; gap: 12px 24px; font-size: 13px; }
