@@ -2,6 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { useState } from "react";
 import { ToolStage } from "@/components/nfm/tool-stage";
 import { ParoleCalculators } from "@/components/nfm/parole-calculators";
+import { ParoleDecoder } from "@/components/nfm/parole-decoder";
 import { TOOLS } from "@/lib/nfm/catalog";
 import { HEARING_SCRIPTS, PAROLE_CODES, TRAFFIC } from "@/lib/nfm/shelf";
 import { PAROLE_FY } from "@/lib/nfm/parole-rate";
@@ -72,7 +73,12 @@ function ToolsPage() {
 
       <ToolStage key={open} toolId={open} />
 
-      {open === "parole" && <ParoleCalculators />}
+      {open === "parole" && (
+        <>
+          <ParoleDecoder />
+          <ParoleCalculators />
+        </>
+      )}
 
       {active.group.startsWith("02") && (
         <section className="stack">
