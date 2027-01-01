@@ -13,7 +13,10 @@ function JudgesPage() {
   useEffect(() => {
     const sync = () => {
       const id = window.location.hash.slice(1);
-      if (JUDGES.some((judge) => judge.id === id)) setSelectedId(id);
+      if (JUDGES.some((judge) => judge.id === id)) {
+        setSelectedId(id);
+        setQuery("");
+      }
     };
     sync();
     window.addEventListener("hashchange", sync);
