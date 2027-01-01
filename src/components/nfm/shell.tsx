@@ -152,9 +152,9 @@ export function Shell({ children }: { children: React.ReactNode }) {
       <div className="page">{children}</div>
       <footer className="site-footer">
         <div className="footer-signature">
-          Never silent.
+          Built for the ones
           <br />
-          <em>Never fold.</em>
+          <em>nobody explained it to.</em>
         </div>
         <div>
           Educational manuals and public records. Not legal advice. No attorney-client relationship.
