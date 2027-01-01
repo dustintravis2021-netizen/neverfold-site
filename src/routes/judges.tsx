@@ -1,188 +1,327 @@
 import { Link, createFileRoute } from "@tanstack/react-router";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { ECTOR_PORTAL, JUDGES, JUDGE_RESEARCH_DATE } from "@/lib/nfm/judges";
 
 export const Route = createFileRoute("/judges")({
-  head: () => ({ meta: [{ title: "Ector County Judge Data Sheets | Never Fold" }] }),
+  head: () => ({ meta: [{ title: "Ector County Court Desk | Never Fold" }] }),
   component: JudgesPage,
 });
 
 function JudgesPage() {
   const [query, setQuery] = useState("");
+  const [selectedId, setSelectedId] = useState(JUDGES[0].id);
+  useEffect(() => {
+    const sync = () => {
+      const id = window.location.hash.slice(1);
+      if (JUDGES.some((judge) => judge.id === id)) setSelectedId(id);
+    };
+    sync();
+    window.addEventListener("hashchange", sync);
+    return () => window.removeEventListener("hashchange", sync);
+  }, []);
   const shown = JUDGES.filter((judge) =>
-    `${judge.name} ${judge.court} ${judge.facts.map((f) => f.text).join(" ")}`
+    `${judge.name} ${judge.court} ${judge.facts.map((fact) => fact.text).join(" ")}`
       .toLowerCase()
       .includes(query.trim().toLowerCase()),
   );
+  const selected = shown.find((judge) => judge.id === selectedId) ?? shown[0];
+
   return (
-    <div className="stack judge-sheets">
-      <header>
-        <div className="eyebrow">Public office / Source-backed research</div>
-        <h1 className="display">
-          Know the court.
-          <br />
-          <em>Read the record.</em>
-        </h1>
-        <p>
-          Ector County, Texas · Five district-court judge data sheets · Sources checked{" "}
-          {JUDGE_RESEARCH_DATE}.
-        </p>
-        <p className="muted">
-          A starting file, not a live roster, a rating, or a complete investigation. Each fact links
-          to its source. Official office information is separate from historical biography and
-          disciplinary proceedings. Coverage does not yet include every county court, justice of the
-          peace, visiting judge, or associate judge.
-        </p>
+    <div className="court-desk">
+      <header className="court-desk-heading">
+        <div>
+          <div className="desk-location">
+            <span aria-hidden="true">◆</span> ECTOR COUNTY, TEXAS <span>/</span> PUBLIC OFFICE
+            DIRECTORY
+          </div>
+          <h1>
+            Court desk<span>.</span>
+          </h1>
+          <p>Find the judge. Contact the court. Check the source.</p>
+        </div>
+        <div className="desk-edition">
+          <span>RESEARCH FILE / 001</span>
+          <strong>5 district courts</strong>
+          <span>Reviewed {JUDGE_RESEARCH_DATE}</span>
+        </div>
       </header>
-      <section className="panel" aria-labelledby="case-match-heading">
-        <h2 id="case-match-heading">Which judge handled this disposition?</h2>
-        <p>
-          The current published felony archive is from <strong>Ector County</strong>. The imported
-          rows do not contain verified case numbers, court assignments or signing judges. No
-          disposition here has been matched to a judge yet. A judge holding office today does not
-          establish who handled an older case.
-        </p>
+
+      <div className="case-attribution-note">
+        <span className="note-marker" aria-hidden="true">
+          !
+        </span>
+        <div>
+          <strong>Looking for the judge in a specific case?</strong>
+          <p>
+            Our Ector County disposition archive does not identify the signing judges. These
+            profiles are a court directory—not case assignments.
+          </p>
+        </div>
+        <a href="#match-a-case">
+          How to check <span aria-hidden="true">↓</span>
+        </a>
+      </div>
+
+      <div className="court-workspace">
+        <aside className="court-finder" aria-label="Find a judge">
+          <label htmlFor="judge-search">Name, court number or keyword</label>
+          <div className="court-search">
+            <span aria-hidden="true">⌕</span>
+            <input
+              id="judge-search"
+              type="search"
+              value={query}
+              onChange={(event) => setQuery(event.target.value)}
+              placeholder="Try “161” or “Shrode”"
+            />
+          </div>
+          <div className="finder-count" role="status">
+            {shown.length} {shown.length === 1 ? "court" : "courts"} found{" "}
+            <span>SELECT A FILE ↓</span>
+          </div>
+          <nav aria-label="Judge profiles" className="court-file-list">
+            {shown.map((judge) => (
+              <a
+                key={judge.id}
+                href={`#${judge.id}`}
+                onClick={() => setSelectedId(judge.id)}
+                aria-current={selected?.id === judge.id ? "true" : undefined}
+                className={selected?.id === judge.id ? "court-file selected" : "court-file"}
+              >
+                <span className="court-file-number">{judge.court.split(" ")[0]}</span>
+                <span>
+                  <strong>{judge.name}</strong>
+                  <span>District Court · Ector County</span>
+                </span>
+                <span className="court-file-arrow" aria-hidden="true">
+                  →
+                </span>
+              </a>
+            ))}
+          </nav>
+          {query && (
+            <button type="button" className="finder-reset" onClick={() => setQuery("")}>
+              Clear search ×
+            </button>
+          )}
+          <p className="finder-footnote">
+            Five district courts, not every judge in the county. County courts, visiting judges and
+            associate judges are not fully covered.
+          </p>
+        </aside>
+
+        {selected ? (
+          <article
+            key={selected.id}
+            className="court-profile"
+            id={selected.id}
+            aria-labelledby="selected-judge-name"
+          >
+            <div className="profile-folder-tab">
+              JUDGE FILE{" "}
+              <span>
+                {String(JUDGES.findIndex((judge) => judge.id === selected.id) + 1).padStart(2, "0")}{" "}
+                / 05
+              </span>
+            </div>
+            <div className="profile-masthead">
+              <div>
+                <div className="profile-court-label">{selected.court} / Ector County, Texas</div>
+                <h2 id="selected-judge-name">{selected.name}</h2>
+                <p>Listed on the official county court page.</p>
+              </div>
+              <span className="profile-court-seal" aria-hidden="true">
+                {selected.court.split(" ")[0]}
+                <span>
+                  DISTRICT
+                  <br />
+                  COURT
+                </span>
+              </span>
+            </div>
+            <div className="profile-actions">
+              <a href={`tel:${selected.phone}`}>
+                <span className="action-caption">CALL THE COURT OFFICE</span>
+                <strong>{selected.phone}</strong>
+                <span aria-hidden="true">→</span>
+              </a>
+              <a href={selected.official} target="_blank" rel="noreferrer">
+                <span className="action-caption">DOCKETS, FORMS & CONTACTS</span>
+                <strong>Official court website</strong>
+                <span aria-hidden="true">→</span>
+              </a>
+            </div>
+            <section className="profile-at-a-glance" aria-labelledby="at-a-glance-heading">
+              <div className="profile-section-number">01</div>
+              <div>
+                <h3 id="at-a-glance-heading">Office & practical information</h3>
+                <p>{selected.facts[0].text}</p>
+                <a href={selected.facts[0].source} target="_blank" rel="noreferrer">
+                  Check the county listing →
+                </a>
+              </div>
+            </section>
+            <section className="profile-evidence" aria-labelledby="profile-details-heading">
+              <div className="profile-section-title">
+                <span>02</span>
+                <h3 id="profile-details-heading">Explore the file</h3>
+                <span>EXPAND TO READ +</span>
+              </div>
+              {selected.facts.slice(1).map((fact) => (
+                <details key={fact.label} className="profile-disclosure">
+                  <summary>
+                    {fact.label}
+                    <span aria-hidden="true">+</span>
+                  </summary>
+                  <div>
+                    <p>{fact.text}</p>
+                    <a href={fact.source} target="_blank" rel="noreferrer">
+                      Source: {fact.sourceLabel} →
+                    </a>
+                  </div>
+                </details>
+              ))}
+            </section>
+            <section className="profile-conduct" aria-labelledby="conduct-heading">
+              <div className="profile-section-title">
+                <span>03</span>
+                <h3 id="conduct-heading">Conduct & review records</h3>
+              </div>
+              {selected.review ? (
+                <>
+                  <div className="review-outcome">
+                    <span>DOCUMENTED REVIEW OUTCOME</span>
+                    <strong>{selected.review.title}</strong>
+                    <span>{selected.review.date}</span>
+                  </div>
+                  <details className="profile-disclosure">
+                    <summary>
+                      What happened—and what the court decided<span aria-hidden="true">+</span>
+                    </summary>
+                    <div>
+                      <p>{selected.review.text}</p>
+                      <a href={selected.review.source} target="_blank" rel="noreferrer">
+                        Read the majority and dissent →
+                      </a>
+                    </div>
+                  </details>
+                </>
+              ) : (
+                <div className="research-gap">
+                  <strong>Not yet researched in full</strong>
+                  <p>
+                    No individual proceeding is documented in this file. That does not mean no
+                    complaints or sanctions exist.
+                  </p>
+                </div>
+              )}
+            </section>
+            <details className="profile-disclosure research-limits">
+              <summary>
+                What this file does not tell you<span aria-hidden="true">+</span>
+              </summary>
+              <div>
+                <p>
+                  Current term dates, campaign-finance totals, complete bar and disciplinary
+                  history, appellate history, and case-to-judge matches have not been compiled. This
+                  is a sourced starting file, not a live roster, rating, complete investigation, or
+                  prediction of a case outcome. We do not infer conviction rates or sentencing
+                  averages from an incomplete archive.
+                </p>
+              </div>
+            </details>
+            <footer className="profile-footer">
+              <span>REVIEWED {JUDGE_RESEARCH_DATE}</span>
+              <a href={`#${selected.id}`}>Permalink to this file →</a>
+            </footer>
+          </article>
+        ) : (
+          <div className="court-empty">
+            <span aria-hidden="true">∅</span>
+            <h2>No matching court file</h2>
+            <p>Try a judge’s name or court number: 70, 161, 244, 358 or 446.</p>
+            <button type="button" className="btn" onClick={() => setQuery("")}>
+              Show all five courts
+            </button>
+          </div>
+        )}
+      </div>
+
+      <section className="case-check-guide" id="match-a-case" aria-labelledby="case-check-heading">
+        <div className="case-check-intro">
+          <div className="desk-location">CASE LOOKUP / BEFORE YOU ATTRIBUTE</div>
+          <h2 id="case-check-heading">
+            Match the case.
+            <br />
+            Not just the name.
+          </h2>
+          <p>
+            A current judge’s profile is not proof they handled an older disposition. Transfers and
+            visiting judges matter.
+          </p>
+          <a className="btn" href={ECTOR_PORTAL} target="_blank" rel="noreferrer">
+            Open clerk access information →
+          </a>
+        </div>
         <ol>
           <li>
-            Find the exact cause number and confirm the person’s identity; a name match alone is not
-            enough.
+            <span>1</span>
+            <div>
+              <strong>Find the exact cause number</strong>
+              <p>Confirm the person’s identity. A matching name alone is not enough.</p>
+            </div>
           </li>
           <li>
-            Check the assigned court and the case-specific docket or signed judgment. Visiting
-            judges and transfers can change who presided.
+            <span>2</span>
+            <div>
+              <strong>Read the docket or signed judgment</strong>
+              <p>Check the court, presiding judge and document date—not today’s roster.</p>
+            </div>
           </li>
           <li>
-            Keep the source document, document date, court and signing judge together before
-            publishing an attribution.
+            <span>3</span>
+            <div>
+              <strong>Keep the source with the attribution</strong>
+              <p>
+                No archived disposition has a verified judge match yet.{" "}
+                <Link to="/records">View the archive →</Link>
+              </p>
+            </div>
           </li>
         </ol>
-        <div className="row">
-          <a className="btn btn-amber" href={ECTOR_PORTAL} target="_blank" rel="noreferrer">
-            Official clerk portal information →
-          </a>
-          <Link to="/records" className="btn">
-            View archived dispositions →
-          </Link>
-        </div>
-        <p className="muted">
-          The county describes free index/docket access; document images may require approved
-          enhanced access. No paid access or bulk case retrieval has been performed.
+        <p className="case-access-note">
+          The county describes free index/docket access. Document images may require approved
+          enhanced access. No paid retrieval has been performed.
         </p>
       </section>
-      <label className="field-label">
-        Find a judge, court, or background detail
-        <input
-          type="search"
-          value={query}
-          onChange={(event) => setQuery(event.target.value)}
-          placeholder="Name, court number, or keyword"
-        />
-      </label>
-      <p role="status" className="muted">
-        {shown.length} of {JUDGES.length} judge sheets
-      </p>
-      <nav className="jump" aria-label="Judge sheet index">
-        {shown.map((judge) => (
-          <a href={`#${judge.id}`} key={judge.id}>
-            {judge.name} / {judge.court}
+      <details className="court-research-links">
+        <summary>
+          More research: conduct records, campaign finance & corrections{" "}
+          <span aria-hidden="true">+</span>
+        </summary>
+        <div>
+          <a
+            href="https://www.scjc.texas.gov/discipline/?page=2&ptype=1181&t=Public+Sanctions"
+            target="_blank"
+            rel="noreferrer"
+          >
+            State Commission on Judicial Conduct →
           </a>
-        ))}
-      </nav>
-      {shown.map((judge) => (
-        <article className="panel judge-sheet" id={judge.id} key={judge.id}>
-          <div className="eyebrow">Ector County, Texas / {judge.court}</div>
-          <h2 className="display">{judge.name}</h2>
-          <div className="row">
-            <a className="btn btn-sm" href={judge.official} target="_blank" rel="noreferrer">
-              Official court page →
-            </a>
-            <a className="btn btn-sm" href={`tel:${judge.phone}`}>
-              Court office · {judge.phone}
-            </a>
-            <a className="btn btn-sm" href={`#${judge.id}`}>
-              Link to this sheet
-            </a>
-          </div>
-          <dl className="judge-facts">
-            {judge.facts.map((fact) => (
-              <div key={fact.label}>
-                <dt>{fact.label}</dt>
-                <dd>
-                  <p>{fact.text}</p>
-                  <a href={fact.source} target="_blank" rel="noreferrer">
-                    Source: {fact.sourceLabel} →
-                  </a>
-                </dd>
-              </div>
-            ))}
-          </dl>
-          <section className="judge-review" aria-label={`${judge.name} public conduct records`}>
-            <h3>Public conduct records / review status</h3>
-            {judge.review ? (
-              <>
-                <strong>{judge.review.title}</strong>
-                <p>{judge.review.text}</p>
-                <a href={judge.review.source} target="_blank" rel="noreferrer">
-                  Read the majority and dissent · {judge.review.date} →
-                </a>
-              </>
-            ) : (
-              <p>
-                No individual conduct proceeding has been documented in this sheet. Research is
-                incomplete. This is <strong>not</strong> a finding that no complaints, sanctions,
-                reviews, or other proceedings exist.
-              </p>
-            )}
-          </section>
-          <p className="muted">
-            Not yet compiled: verified current term dates, campaign-finance totals, complete
-            bar/disciplinary history, appellate history, and judge-linked disposition data. No
-            conviction rates, sentencing averages or “toughness” scores are inferred from the
-            incomplete archive.
+          <a
+            href="http://webservices.ethics.state.tx.us/search/cf/"
+            target="_blank"
+            rel="noreferrer"
+          >
+            Texas Ethics Commission campaign-finance search →
+          </a>
+          <p>
+            Check review decisions as well as initial actions. Campaign-finance totals have not been
+            extracted. To report an error, use Correction in the footer and include the source
+            document. Public/professional information only; no private addresses or family dossiers.
+            Not legal advice.
           </p>
-          <small>
-            Source review: {JUDGE_RESEARCH_DATE} · Professional/public-office information only. No
-            private addresses, private contacts or family dossiers.
-          </small>
-        </article>
-      ))}
-      {shown.length === 0 && <p>No judge sheets match. Try a court number such as 161.</p>}
-      <section className="panel">
-        <h2>Keep researching from the source</h2>
-        <ul className="research-links">
-          <li>
-            <a
-              href="https://www.scjc.texas.gov/discipline/?page=2&ptype=1181&t=Public+Sanctions"
-              target="_blank"
-              rel="noreferrer"
-            >
-              State Commission on Judicial Conduct · public sanctions
-            </a>{" "}
-            — check later review decisions, not just the initial action.
-          </li>
-          <li>
-            <a
-              href="http://webservices.ethics.state.tx.us/search/cf/"
-              target="_blank"
-              rel="noreferrer"
-            >
-              Texas Ethics Commission · campaign-finance search
-            </a>{" "}
-            — search by the exact filer and reporting period; no totals have been extracted here.
-          </li>
-          <li>
-            <a href={ECTOR_PORTAL} target="_blank" rel="noreferrer">
-              Ector County · case index and document-access information
-            </a>{" "}
-            — case-level attribution needs the actual record.
-          </li>
-        </ul>
-        <p className="muted">
-          Report a factual error using the site’s Correction control and include the source
-          document. Allegations, findings and dismissed proceedings must remain distinguishable. Not
-          legal advice or a prediction of any case outcome.
-        </p>
-      </section>
+        </div>
+      </details>
     </div>
   );
 }
