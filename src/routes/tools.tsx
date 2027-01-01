@@ -3,6 +3,7 @@ import { useState } from "react";
 import { ToolStage } from "@/components/nfm/tool-stage";
 import { TOOLS } from "@/lib/nfm/catalog";
 import { HEARING_SCRIPTS, PAROLE_CODES, TRAFFIC } from "@/lib/nfm/shelf";
+import { PAROLE_FY } from "@/lib/nfm/parole-rate";
 
 export const Route = createFileRoute("/tools")({
   validateSearch: (search: Record<string, unknown>) => {
@@ -99,19 +100,40 @@ function ToolsPage() {
       )}
 
       {open === "parole" && (
-        <section className="panel">
-          <div className="eyebrow">The letter, short</div>
-          <div className="stack">
-            {PAROLE_CODES.map(([code, line]) => (
-              <div key={code}>
-                <strong className="mono">{code}</strong>
-                <span className="muted"> — {line}</span>
-              </div>
-            ))}
-          </div>
-          <p className="muted" style={{ marginBottom: 0 }}>
-            Reasons, warrants, and the appeal clock are on the <Link to="/inside">inside desk</Link>.
-          </p>
+        <section className="stack">
+          <article className="panel edge-amber">
+            <div className="eyebrow">Board approval rate · {PAROLE_FY.year}</div>
+            <h2 className="display" style={{ fontSize: 48, margin: "4px 0" }}>{PAROLE_FY.rate}</h2>
+            <p style={{ marginTop: 0 }}>
+              {PAROLE_FY.approved.toLocaleString("en-US")} approved out of {PAROLE_FY.considered.toLocaleString("en-US")} guideline-scored cases. A score is not a promise. Level 1 was approved {PAROLE_FY.levels[0].rate} of the time. Level 7 was approved {PAROLE_FY.levels[6].rate}.
+            </p>
+            <div className="stack">
+              {PAROLE_FY.levels.map((row) => (
+                <div key={row.level} className="between">
+                  <span className="mono">Level {row.level}</span>
+                  <span>{row.rate} <span className="muted">board band {row.band}</span></span>
+                </div>
+              ))}
+            </div>
+            <p className="muted" style={{ marginBottom: 0 }}>
+              {PAROLE_FY.note} Source:{" "}
+              <a href={PAROLE_FY.source}>{PAROLE_FY.sourceLabel}</a>.
+            </p>
+          </article>
+          <article className="panel">
+            <div className="eyebrow">The letter, short</div>
+            <div className="stack">
+              {PAROLE_CODES.map(([code, line]) => (
+                <div key={code}>
+                  <strong className="mono">{code}</strong>
+                  <span className="muted"> — {line}</span>
+                </div>
+              ))}
+            </div>
+            <p className="muted" style={{ marginBottom: 0 }}>
+              Reasons, warrants, and the appeal clock are on the <Link to="/inside">inside desk</Link>.
+            </p>
+          </article>
         </section>
       )}
     </div>

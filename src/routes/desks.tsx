@@ -7,10 +7,10 @@ const DESKS: Array<{
   points: Array<string>;
   cta: string;
   to: "/tools" | "/store" | "/records";
-  href?: string;
+  search?: { tool: "parole" };
 }> = [
   { tag: "01 · Criminal", title: "Criminal Desk", body: "Charges, court dates, and the paper that decides them. Build the file before you build the argument.", points: ["Charging instrument and docket first", "Discovery, motions, and deadlines in order", "Every claim tied to a page in the record"], cta: "Open the tools", to: "/tools" },
-  { tag: "02 · Parole", title: "Parole Desk", body: "Vote codes, set-offs, and the packet. Know the code the panel can actually cast before you write a memoir.", points: ["Two identical votes, not two different yes votes", "FI, NR, SA, RMS, and DMS from the Board sheet", "Packet stays in the browser until you print it"], cta: "Open the parole desk", to: "/tools", href: "/parole.html" },
+  { tag: "02 · Parole", title: "Parole Desk", body: "Eligibility sketch, FY 2025 approval rate, and the vote codes. Same tools page. Not a second site.", points: ["39.99% of guideline-scored cases were approved in FY 2025", "Level 1 was 8.22%. Level 7 was 78.18%.", "A score is not a release"], cta: "Open parole in Tools", to: "/tools", search: { tool: "parole" } },
   { tag: "03 · Civil", title: "Civil Desk", body: "Pleadings, service, and deadlines. A civil case is won on procedure and paper long before it is won on argument.", points: ["Complaint, answer, and service tracked", "Deadline calendar with proof of mailing", "Exhibits numbered and cross-referenced"], cta: "Get the workbooks", to: "/store" },
   { tag: "04 · War Room", title: "War Room", body: "When more than one front is moving at once, one chronology and one decision log keep the whole fight coherent.", points: ["One master chronology across every front", "Decision log: who decided, when, and why", "Next action, owner, and date — always named"], cta: "Open the tools", to: "/tools" },
   { tag: "05 · Institutional", title: "Institutional Desk", body: "Grievances, classification, and the inside paper trail. If it is not written down, it did not happen.", points: ["Grievance steps filed and receipts kept", "Classification and medical requests logged", "Names, dates, and badge numbers recorded"], cta: "Start with Records", to: "/records" },
@@ -59,11 +59,7 @@ function DesksPage() {
               <div className="muted">{desk.body}</div>
               <ul className="ticks">{desk.points.map((point) => <li key={point}>{point}</li>)}</ul>
               <div className="row" style={{ marginTop: "auto" }}>
-                {desk.href ? (
-                  <a className="btn btn-amber btn-sm" href={desk.href}>{desk.cta}</a>
-                ) : (
-                  <Link className="btn btn-amber btn-sm" to={desk.to}>{desk.cta}</Link>
-                )}
+                <Link className="btn btn-amber btn-sm" to={desk.to} search={desk.search}>{desk.cta}</Link>
               </div>
             </article>
           ))}
@@ -89,8 +85,7 @@ function DesksPage() {
         <h2 className="display" style={{ fontSize: 32 }}>Pick a desk. Open the file.</h2>
         <p className="muted">Run the free tools first, then take the workbooks from the store when the desk needs deeper paper.</p>
         <div className="row">
-          <Link className="btn btn-amber" to="/tools">Open Tools</Link>
-          <a className="btn" href="/parole.html">Open Parole Desk</a>
+          <Link className="btn btn-amber" to="/tools" search={{ tool: "parole" }}>Open parole in Tools</Link>
           <Link className="btn" to="/records">Start with Records</Link>
         </div>
       </div>
