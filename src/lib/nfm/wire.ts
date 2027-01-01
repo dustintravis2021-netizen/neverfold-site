@@ -8,6 +8,8 @@ export type RollLine = {
   kind: RollKind;
   edition: string;
   source: string;
+  county?: string;
+  presidingJudge?: { name: string; court: string; source: string; documentDate: string };
 };
 
 /** Civil forfeiture actions printed under the DA's Office heading. Not a criminal charge. */
@@ -18,7 +20,10 @@ export type ForfeitureLine = {
   source: string;
 };
 
-export { ROLL } from "./roll-data";
+import { ROLL as ARCHIVED_ROLL } from "./roll-data";
+
+/** This imported collection is exclusively the Ector County published roll. */
+export const ROLL: RollLine[] = ARCHIVED_ROLL.map((row) => ({ ...row, county: "Ector County, Texas" }));
 export { FORFEITURES } from "./forfeiture-data";
 
 const SEX =

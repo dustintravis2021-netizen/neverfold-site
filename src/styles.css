@@ -827,3 +827,23 @@ a:focus-visible, button:focus-visible, summary:focus-visible { outline: 2px soli
   .wire-track { animation: none; transform: none; }
   .wire-copy, .ticker-toggle { display: none; }
 }
+
+/* Judge sheets keep claims and their source documents together. */
+.record-context { display: flex; flex-wrap: wrap; gap: 6px 18px; margin: 12px 0; font: 11px/1.6 var(--font-mono); color: var(--color-muted); }
+.judge-sheets { gap: 28px; }
+.judge-sheets header h1 { font-size: clamp(44px, 7vw, 80px); margin: 0 0 24px; }
+.judge-sheets header h1 em { color: var(--color-amber); }
+.judge-sheets header p { max-width: 80ch; }
+.judge-sheets .panel { padding: clamp(20px, 3vw, 36px); }
+.judge-sheet { scroll-margin-top: 24px; }
+.judge-sheet h2 { font-size: clamp(32px, 5vw, 50px); margin: 12px 0 24px; }
+.judge-facts { margin-block: 28px; }
+.judge-facts > div { display: grid; grid-template-columns: minmax(150px, 1fr) 3fr; gap: 28px; border-top: 1px solid var(--color-line); padding-block: 20px; }
+.judge-facts dt { font: 11px/1.7 var(--font-mono); color: var(--color-muted); }
+.judge-facts dd { margin: 0; min-width: 0; }
+.judge-facts dd p { margin: 0 0 12px; }
+.judge-facts dd a { font-size: 12px; }
+.judge-review { border-left: 3px solid var(--color-amber); background: var(--color-surface-2); padding: 20px; }
+.judge-review h3 { margin-top: 0; }
+.research-links li { margin-block: 14px; }
+@media (max-width: 700px) { .judge-facts > div { grid-template-columns: 1fr; gap: 10px; } }

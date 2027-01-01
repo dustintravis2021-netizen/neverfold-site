@@ -12,6 +12,7 @@ const NAV = [
   { to: "/family", label: "Family Support", description: "Help someone facing jail or court." },
   { to: "/inside", label: "Prison & Parole", description: "Appeals, parole, and revocation." },
   { to: "/store", label: "Books & Manuals", description: "Browse the educational workbooks." },
+  { to: "/judges", label: "Judge Data Sheets", description: "Ector County courts, sources, and public records." },
   { to: "/records", label: "Public Records", description: "Indictments, outcomes, and blotter." },
   { to: "/name", label: "Name Timeline", description: "Search the public roll by name." },
   { to: "/seized", label: "Seized Property", description: "Estimate forfeiture deadlines." },

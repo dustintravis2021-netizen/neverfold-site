@@ -1,3 +1,4 @@
+import { RecordContext } from "@/components/nfm/record-context";
 import { Link, createFileRoute } from "@tanstack/react-router";
 import { useMemo, useState } from "react";
 import { Guardrail } from "@/components/nfm/dropin-ui";
@@ -209,6 +210,7 @@ function PersonCard({ person }: { person: Person }) {
               </span>
               <span className="mono muted" style={{ fontSize: 11 }}>{l.edition}</span>
             </div>
+            <RecordContext row={l} />
             <p style={{ margin: "6px 0" }}>{l.detail}</p>
             <a className="btn btn-sm" href={l.source} target="_blank" rel="noreferrer">
               Source: Odessa American

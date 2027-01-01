@@ -1,6 +1,7 @@
 import { Link } from "@tanstack/react-router";
 import { useState } from "react";
 import { ROLL } from "@/lib/nfm/wire";
+import { recordContext } from "@/lib/nfm/record-context";
 import { recentRoll } from "@/lib/nfm/recent-roll";
 
 const entries = recentRoll(ROLL);
@@ -36,6 +37,9 @@ export function RecordTicker() {
                 <a href={entry.source} target="_blank" rel="noreferrer" className="wire-entry">
                   <span className={`wire-kind ${entry.kind.toLowerCase()}`}>{entry.kind}</span>
                   <span className="wire-name">{entry.name}</span>
+                  <span>
+                    {recordContext(entry).county} · {recordContext(entry).judgeLabel}
+                  </span>
                   <span>{entry.detail}</span>
                   <span className="wire-date">Published {entry.edition} / Odessa American →</span>
                 </a>
@@ -47,6 +51,9 @@ export function RecordTicker() {
               <span className="wire-entry" key={i}>
                 <span className={`wire-kind ${entry.kind.toLowerCase()}`}>{entry.kind}</span>
                 <span className="wire-name">{entry.name}</span>
+                <span>
+                  {recordContext(entry).county} · {recordContext(entry).judgeLabel}
+                </span>
                 <span>{entry.detail}</span>
                 <span className="wire-date">Published {entry.edition} / Odessa American →</span>
               </span>

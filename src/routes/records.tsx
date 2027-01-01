@@ -1,4 +1,5 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { RecordContext } from "@/components/nfm/record-context";
+import { Link, createFileRoute } from "@tanstack/react-router";
 import { useMemo, useState } from "react";
 import { BLOTTER, BLOTTER_PAGE, blotterIsSex, type BlotterDay } from "@/lib/nfm/blotter";
 import { FORFEITURES, ROLL, isQuarantined, type RollKind } from "@/lib/nfm/wire";
@@ -57,6 +58,10 @@ function NamesPage() {
         ) : null}
       </div>
 
+      <div className="panel">
+        <p style={{ marginTop: 0 }}>Every felony-roll entry below is from Ector County, Texas. The published archive does not establish the presiding judge for each case. We will not substitute today’s court roster for a signed judgment or case-specific docket.</p>
+        <Link to="/judges" className="btn">Ector County judge data sheets →</Link>
+      </div>
       <div className="row">
         <button
           type="button"
@@ -149,6 +154,7 @@ function RollView() {
               <h2 className="display" style={{ fontSize: 32, margin: "6px 0 4px" }}>
                 {r.name}
               </h2>
+              <RecordContext row={r} />
               <p style={{ margin: 0 }}>{r.detail}</p>
               <div className="row" style={{ marginTop: 8 }}>
                 {sex ? (
@@ -194,6 +200,7 @@ function SexView() {
           <h2 className="display" style={{ fontSize: 34, margin: "6px 0 4px" }}>
             {r.name}
           </h2>
+          <RecordContext row={r} />
           <p style={{ margin: 0 }}>{r.detail}</p>
           <div className="row" style={{ marginTop: 8 }}>
             <a className="btn btn-sm" href={r.source} target="_blank" rel="noreferrer">
