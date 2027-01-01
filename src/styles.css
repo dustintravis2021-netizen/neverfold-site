@@ -317,7 +317,26 @@ main:focus {
   max-width: 68ch;
 }
 .home-intro {
-  padding-bottom: 8px;
+  padding: 8px 0 24px;
+  border-bottom: 1px solid var(--color-line);
+}
+.home-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 24px;
+}
+.page .home-intro .home-reassurance {
+  margin-top: 14px;
+  font-size: 13px;
+}
+.optional-manual {
+  margin-top: 12px;
+  border-top: 1px solid var(--color-line-strong);
+}
+.optional-manual h3 {
+  font-size: 26px;
+  margin: 8px 0;
 }
 .section-heading {
   display: flex;

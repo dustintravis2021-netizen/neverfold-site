@@ -1,4 +1,5 @@
-import { FACEBOOK_URL, pageSeo } from "@/lib/nfm/seo";
+import { useEffect, useRef } from "react";
+import { pageSeo } from "@/lib/nfm/seo";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ToolStage } from "@/components/nfm/tool-stage";
 import { MISSIONS, skuById } from "@/lib/nfm/catalog";
@@ -10,9 +11,29 @@ export const Route = createFileRoute("/")({
   component: StartPage,
 });
 
+function focusSection(id: string) {
+  const target = document.getElementById(id);
+  if (!target) return;
+  target.focus({ preventScroll: true });
+  target.scrollIntoView({
+    behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth",
+    block: "start",
+  });
+}
+
 function StartPage() {
   const nfm = useNfm();
   const mission = MISSIONS.find((m) => m.id === nfm.fight.mission);
+  const focusTools = useRef(false);
+
+  useEffect(() => {
+    // Move only after an explicit selection, never when a saved situation is restored.
+    if (focusTools.current && nfm.ready && mission) {
+      focusTools.current = false;
+      focusSection("mission-heading");
+    }
+  }, [nfm.fight, nfm.ready, mission]);
+
   const flagship = skuById("TX-01");
   const inside = skuById("TX-07");
 
@@ -22,25 +43,29 @@ function StartPage() {
         <div className="eyebrow">Never Fold Media · Texas · not a law firm</div>
         <h1 className="hero-title display">Let’s work out the next step.</h1>
         <p>
-          Court papers can be hard to make sense of, especially when you are helping someone else.
-          Start with your situation below. The tools are free to use; books are optional.
+          Make sense of your Texas court papers. Choose your situation for free tools to organize
+          dates, documents and questions for a lawyer.
         </p>
-        <div className="row" style={{ marginTop: 16 }}>
-          <a className="btn" href={FACEBOOK_URL} target="_blank" rel="noopener noreferrer">
-            Follow Never Fold Media on Facebook ↗
+        <div className="home-actions">
+          <a className="btn btn-amber" href="#choose-fight">
+            Find my next step <span aria-hidden="true">↓</span>
           </a>
+          <Link className="btn" to="/tools" search={{ tool: "rights-card" }}>
+            Browse all free tools
+          </Link>
         </div>
+        <p className="home-reassurance muted">Free tools first. Books are always optional.</p>
       </header>
 
       <section className="stack mission-section" aria-labelledby="choose-fight">
         <div className="section-heading">
           <div>
             <div className="eyebrow">01 · Start here</div>
-            <h2 className="display" id="choose-fight">
+            <h2 className="display" id="choose-fight" tabIndex={-1}>
               Choose your situation
             </h2>
           </div>
-          <p className="muted">Select a situation to open its free tools below.</p>
+          <p className="muted">Choose a card to go straight to its free tools.</p>
         </div>
         <div className="missions" id="fights">
           {MISSIONS.map((m, i) => {
@@ -52,7 +77,11 @@ function StartPage() {
                 className={on ? `mission on ${m.edge}` : `mission ${m.edge}`}
                 aria-pressed={on}
                 aria-controls="mission-tools"
-                onClick={() => nfm.armMission(m.id, todayIso())}
+                disabled={!nfm.ready}
+                onClick={() => {
+                  focusTools.current = true;
+                  nfm.armMission(m.id, todayIso());
+                }}
               >
                 <span className="code">{String(i + 1).padStart(2, "0")}</span>
                 <span>
@@ -68,7 +97,7 @@ function StartPage() {
           })}
         </div>
         {nfm.ready && mission && (
-          <a className="btn btn-amber mission-continue" href="#mission-tools">
+          <a className="btn btn-amber mission-continue" href="#mission-heading">
             Continue to {mission.title} tools ↓
           </a>
         )}
@@ -131,9 +160,9 @@ function StartPage() {
       <section className="panel">
         <div className="eyebrow">Why the books exist</div>
         <p>
-          It is easier to ask a useful question when you have the paperwork in front of you.
-          These resources help you put dates, documents and questions in one place, whether you
-          are working with a lawyer or trying to understand a notice before your first call.
+          It is easier to ask a useful question when you have the paperwork in front of you. These
+          resources help you put dates, documents and questions in one place, whether you are
+          working with a lawyer or trying to understand a notice before your first call.
         </p>
         <p className="muted" style={{ marginBottom: 0 }}>
           Start with the free tools. Keep the original notice, check which court issued it, and
@@ -156,14 +185,17 @@ function StartPage() {
       <section className="home-records" aria-label="Public records">
         <nav className="row" aria-label="Public record links">
           <span className="muted">Public records</span>
-          <Link to="/records" search={{ view: "BLOTTER" }}>Police Blotter</Link>
+          <Link to="/records" search={{ view: "BLOTTER" }}>
+            Police Blotter
+          </Link>
           <Link to="/records" search={{ view: "ROLL", kind: "DISPOSITION" }}>
             Felony Dispositions
           </Link>
         </nav>
         <p className="muted">
-          Published records, not a finding of guilt. An indictment is an accusation, not a conviction.
-          Check the original source. Not legal advice or for employment, housing, credit, or insurance screening.
+          Published records, not a finding of guilt. An indictment is an accusation, not a
+          conviction. Check the original source. Not legal advice or for employment, housing,
+          credit, or insurance screening.
         </p>
       </section>
     </div>
@@ -183,43 +215,27 @@ function Lane() {
       <div className="between">
         <div>
           <div className="eyebrow">02 · Your tools · {mission.kicker}</div>
-          <h2 className="display" style={{ fontSize: "clamp(36px, 9vw, 56px)", margin: 0 }}>
+          <h2
+            id="mission-heading"
+            tabIndex={-1}
+            className="display"
+            style={{ fontSize: "clamp(36px, 9vw, 56px)", margin: 0 }}
+          >
             {mission.title}
           </h2>
         </div>
-        <button type="button" className="btn btn-sm" onClick={nfm.clearMission}>
-          Not this
+        <button
+          type="button"
+          className="btn btn-sm"
+          onClick={() => {
+            nfm.clearMission();
+            focusSection("choose-fight");
+          }}
+        >
+          Change situation
         </button>
       </div>
       <p style={{ margin: 0 }}>{mission.line}</p>
-      {sku && (
-        <div className="panel edge-amber">
-          <div className="t-lbl">{sku.id} · the manual</div>
-          <strong>{sku.title}</strong>
-          <div className="display" style={{ fontSize: 40, color: "var(--color-amber)" }}>
-            ${sku.price}
-          </div>
-          <p className="muted" style={{ marginBottom: 8 }}>
-            The clock below is free so you don't miss tonight. The book is the rest of the fight.
-          </p>
-          <div className="row">
-            {sku.live && sku.url ? (
-              <>
-                <button type="button" className="btn btn-amber" onClick={() => nfm.addSku(sku.id)}>
-                  Add to pack
-                </button>
-                <a className="btn" href={sku.url} target="_blank" rel="noreferrer">
-                  Buy now
-                </a>
-              </>
-            ) : (
-              <span className="btn" aria-disabled="true">
-                Coming soon
-              </span>
-            )}
-          </div>
-        </div>
-      )}
 
       {mission.id === "family" ? <FamilyScript /> : null}
 
@@ -300,15 +316,54 @@ function Lane() {
           manual. That is the paper they hope you never request.
         </p>
       )}
+
+      {sku && (
+        <aside className="panel optional-manual" aria-labelledby="optional-manual-title">
+          <div className="eyebrow">Optional reading · {sku.id}</div>
+          <h3 id="optional-manual-title">{sku.title}</h3>
+          <div className="display" style={{ fontSize: 28, color: "var(--color-amber)" }}>
+            ${sku.price}
+          </div>
+          <p className="muted" style={{ marginBottom: 8 }}>
+            The tools above are free. This book offers additional reading; you do not need to buy it
+            to use them.
+          </p>
+          <div className="row">
+            {sku.live && sku.url ? (
+              <>
+                <button type="button" className="btn btn-amber" onClick={() => nfm.addSku(sku.id)}>
+                  Add to pack
+                </button>
+                <a className="btn" href={sku.url} target="_blank" rel="noreferrer">
+                  Buy now
+                </a>
+              </>
+            ) : (
+              <span className="btn" aria-disabled="true">
+                Coming soon
+              </span>
+            )}
+          </div>
+        </aside>
+      )}
     </section>
   );
 }
 
 function FamilyScript() {
   const steps = [
-    ["At the door", "Ask for the name, the agency ID, and a card. Write all three down before you say anything else."],
-    ["The talk", "Calm and short. You do not have to invite them in. You do not have to guess at their questions."],
-    ["On paper", "If they want something from you, ask for it in writing. A conversation on the porch is not a record."],
+    [
+      "At the door",
+      "Ask for the name, the agency ID, and a card. Write all three down before you say anything else.",
+    ],
+    [
+      "The talk",
+      "Calm and short. You do not have to invite them in. You do not have to guess at their questions.",
+    ],
+    [
+      "On paper",
+      "If they want something from you, ask for it in writing. A conversation on the porch is not a record.",
+    ],
   ];
   return (
     <div className="stack">
