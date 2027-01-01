@@ -1,4 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
+import { ReaderLinks } from "@/components/nfm/reader-links";
 import { ToolStage } from "@/components/nfm/tool-stage";
 import { MISSIONS, skuById } from "@/lib/nfm/catalog";
 import { fmtDate, mondayAfter20, todayIso } from "@/lib/nfm/dates";
@@ -72,7 +73,7 @@ function StartPage() {
             {inside?.title}. Paperback, mailed by the publisher to the jail or prison. Not from a
             relative.
           </p>
-          {inside && (
+          {inside?.live && inside.url ? (
             <button
               type="button"
               className="btn btn-amber btn-sm"
@@ -80,6 +81,10 @@ function StartPage() {
             >
               Add · ${inside.price}
             </button>
+          ) : (
+            <Link className="btn" to="/store">
+              See available books →
+            </Link>
           )}
         </article>
         <article className="panel edge-amber">
@@ -91,7 +96,7 @@ function StartPage() {
             {flagship?.title}. For the person who can still buy, run the clock, and order the inside
             copy.
           </p>
-          {flagship && (
+          {flagship?.live && flagship.url ? (
             <button
               type="button"
               className="btn btn-amber btn-sm"
@@ -99,6 +104,10 @@ function StartPage() {
             >
               Add · ${flagship.price}
             </button>
+          ) : (
+            <Link className="btn" to="/store">
+              See available books →
+            </Link>
           )}
         </article>
       </section>
@@ -146,6 +155,8 @@ function StartPage() {
           the law.
         </p>
       </section>
+
+      <ReaderLinks />
 
       <nav className="jump">
         <Link to="/inside">Prison, parole, revocation</Link>

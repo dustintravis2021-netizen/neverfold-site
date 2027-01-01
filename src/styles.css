@@ -778,3 +778,14 @@ tr.quar td { background: color-mix(in srgb, var(--color-crimson) 12%, var(--colo
 .book-quote-section > .btn { justify-self: start; }
 .book-quote-note { margin: 0; max-width: 76ch; font-size: 12px; line-height: 1.75; }
 @media (min-width: 760px) { .book-quote-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+
+.reader-links { display: grid; gap: 16px; border-top: 2px solid var(--color-amber); padding-top: 24px; }
+.reader-links h2 { font-size: 34px; margin: 0; }
+.reader-links p { margin: 0; max-width: 76ch; line-height: 1.75; }
+.reader-link-grid { display: grid; gap: 12px; }
+.reader-link-grid > a { display: grid; gap: 8px; padding: 20px 16px; border: 1px solid var(--color-line-strong); background: var(--color-surface); min-width: 0; }
+.reader-link-grid strong { font-size: 20px; }
+.reader-link-grid span { font-size: 12px; color: var(--color-muted); line-height: 1.7; }
+.reader-links input { width: 100%; min-width: 0; }
+@media (min-width: 760px) { .reader-link-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }

@@ -1,13 +1,9 @@
 import { Link, useRouterState } from "@tanstack/react-router";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { UserButton } from "@/lib/auth/gates";
 import { useCurrentUserState } from "@/lib/auth/use-current-user";
-import {
-  CIVIL_ROWS,
-  GUMROAD,
-  MISSIONS,
-  discountPct,
-} from "@/lib/nfm/catalog";
+import { CIVIL_ROWS, MISSIONS } from "@/lib/nfm/catalog";
+import { checkoutUrl } from "@/lib/nfm/checkout";
 import { pad, splitRemain } from "@/lib/nfm/dates";
 import { deadlineOf, useNfm } from "@/lib/nfm/state";
 
@@ -31,6 +27,8 @@ const NAV = [
 export function Shell({ children }: { children: React.ReactNode }) {
   const nfm = useNfm();
   const path = useRouterState({ select: (s) => s.location.pathname });
+  const sheetRef = useRef<HTMLElement>(null);
+  const { drawer, setDrawer } = nfm;
   const [now, setNow] = useState<number | null>(null);
 
   useEffect(() => {
@@ -38,6 +36,53 @@ export function Shell({ children }: { children: React.ReactNode }) {
     const id = window.setInterval(() => setNow(Date.now()), 1000);
     return () => window.clearInterval(id);
   }, []);
+
+  useEffect(() => {
+    if (!drawer) return;
+    const trigger = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+    const sheet = sheetRef.current;
+    sheet?.focus();
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        event.preventDefault();
+        setDrawer(null);
+      }
+      if (event.key !== "Tab" || !sheet) return;
+      const targets = Array.from(
+        sheet.querySelectorAll<HTMLElement>(
+          'a[href],button:not(:disabled),input:not(:disabled),select:not(:disabled),textarea:not(:disabled),[tabindex="0"]',
+        ),
+      ).filter((el) => !el.hidden && el.getClientRects().length > 0);
+      const first = targets[0],
+        last = targets[targets.length - 1];
+      if (!first) {
+        event.preventDefault();
+        sheet.focus();
+        return;
+      }
+      if (
+        event.shiftKey &&
+        (document.activeElement === first || document.activeElement === sheet)
+      ) {
+        event.preventDefault();
+        last.focus();
+      } else if (
+        !event.shiftKey &&
+        (document.activeElement === last || document.activeElement === sheet)
+      ) {
+        event.preventDefault();
+        first.focus();
+      }
+    };
+    document.addEventListener("keydown", onKey);
+    return () => {
+      document.removeEventListener("keydown", onKey);
+      document.body.style.overflow = previousOverflow;
+      if (trigger?.isConnected) trigger.focus();
+    };
+  }, [drawer, setDrawer]);
 
   const mission = MISSIONS.find((m) => m.id === nfm.fight.mission);
   const due = nfm.ready ? deadlineOf(nfm.fight) : null;
@@ -54,25 +99,36 @@ export function Shell({ children }: { children: React.ReactNode }) {
         </Link>
         <nav className="desk-nav" aria-label="Primary">
           {NAV.map((item) => (
-            <Link
-              key={item.to}
-              to={item.to}
-              className={path === item.to ? "active" : undefined}
-            >
+            <Link key={item.to} to={item.to} className={path === item.to ? "active" : undefined}>
               {item.label}
             </Link>
           ))}
         </nav>
         <div className="top-actions">
-          <button type="button" className="btn btn-sm" onClick={nfm.toggleTheme} aria-label="Toggle theme">
+          <button
+            type="button"
+            className="btn btn-sm"
+            onClick={nfm.toggleTheme}
+            aria-label="Toggle theme"
+          >
             {nfm.theme === "dark" ? "Day" : "Night"}
           </button>
-          <button type="button" className="btn btn-sm" onClick={() => nfm.setDrawer("comms")} aria-label="Open comms">
+          <button
+            type="button"
+            className="btn btn-sm"
+            onClick={() => nfm.setDrawer("comms")}
+            aria-label="Open comms"
+          >
             Comms
           </button>
           <AccountSlot />
-          <button type="button" className="btn btn-amber btn-sm" onClick={() => nfm.setDrawer("pack")}>
-            Pack {nfm.pack.length}
+          <button
+            type="button"
+            className="btn btn-amber btn-sm"
+            disabled={!nfm.ready}
+            onClick={() => nfm.setDrawer("pack")}
+          >
+            {nfm.pack.length ? `Cart (${nfm.pack.length})` : "Browse books"}
           </button>
         </div>
       </header>
@@ -99,12 +155,16 @@ export function Shell({ children }: { children: React.ReactNode }) {
         </div>
         <div>
           Educational manuals and public records. Not legal advice. No attorney-client relationship.
-          Not for tenant, job, credit, or insurance screening. Sex-offense names stay on the public roll.
-          This site does not write a defense for them.
+          Not for tenant, job, credit, or insurance screening. Sex-offense names stay on the public
+          roll. This site does not write a defense for them.
         </div>
         <div className="row">
           <Link to="/records">Ranges</Link>
-          <button type="button" className="btn btn-crimson btn-sm" onClick={() => nfm.setDrawer("takedown")}>
+          <button
+            type="button"
+            className="btn btn-crimson btn-sm"
+            onClick={() => nfm.setDrawer("takedown")}
+          >
             Correction
           </button>
           <button type="button" className="btn btn-sm" onClick={() => nfm.setDrawer("bug")}>
@@ -125,13 +185,29 @@ export function Shell({ children }: { children: React.ReactNode }) {
 
       {nfm.drawer && (
         <>
-          <button type="button" className="sheet-back" aria-label="Close" onClick={() => nfm.setDrawer(null)} />
-          <aside className="sheet" role="dialog" aria-modal="true">
+          <button
+            type="button"
+            className="sheet-back"
+            aria-label="Close"
+            onClick={() => nfm.setDrawer(null)}
+          />
+          <aside
+            ref={sheetRef}
+            tabIndex={-1}
+            className="sheet"
+            role="dialog"
+            aria-label={nfm.drawer === "pack" ? "Your book cart" : "Site panel"}
+            aria-modal="true"
+          >
             <DrawerBody />
           </aside>
         </>
       )}
-      {nfm.toast && <div className="toast">{nfm.toast}</div>}
+      {nfm.toast && (
+        <div className="toast" role="status">
+          {nfm.toast}
+        </div>
+      )}
       <pre id="pia-print" style={{ display: "none" }} />
     </div>
   );
@@ -174,64 +250,69 @@ function SheetHead({ title }: { title: string }) {
 
 function PackSheet() {
   const nfm = useNfm();
-  const { subtotal, pct, disc, total } = nfm.packMath;
-  const next =
-    nfm.pack.length >= 5 ? "25% locked" : nfm.pack.length >= 3 ? "Add 2 more for 25%" : nfm.pack.length >= 2 ? "Add 1 more for 15%" : nfm.pack.length === 1 ? "Add 1 more for 10%" : "Two manuals start the discount";
+  const { subtotal } = nfm.packMath;
+  const checkout = checkoutUrl(nfm.pack);
   return (
     <>
-      <SheetHead title="Litigation pack" />
+      <SheetHead title="Your book cart" />
       <p className="muted">
-        Automatic stack: 10% at 2, 15% at 3, 25% at 5. Checkout opens Gumroad. This preview does
-        not charge a card.
+        Only available titles can be added. Payment and delivery are handled by Gumroad. Check the
+        format, terms and final price there before paying.
       </p>
-      <div className="mono" style={{ marginBottom: 8 }}>
-        {next} · now {Math.round(pct * 100)}%
-      </div>
-      <div className="bar-track" style={{ marginBottom: 12 }}>
-        <div className="bar-amber" style={{ width: `${Math.min(100, (nfm.pack.length / 5) * 100)}%` }} />
-      </div>
-      <div className="stack">
-        {nfm.pack.length === 0 && <p className="mono muted">Pack is empty. The free clocks still run.</p>}
-        {nfm.pack.map((s) => (
-          <div key={s.id} className="between panel">
-            <div>
-              <div className="mono" style={{ color: "var(--color-amber)", fontSize: 11 }}>
-                {s.id}
+      {nfm.pack.length === 0 ? (
+        <div className="stack">
+          <p>Your cart is empty. Find a book for the questions you’re working through.</p>
+          <Link className="btn btn-amber" to="/store" onClick={() => nfm.setDrawer(null)}>
+            Browse available books →
+          </Link>
+        </div>
+      ) : (
+        <>
+          <div className="stack">
+            {nfm.pack.map((sku) => (
+              <div key={sku.id} className="panel stack">
+                <div className="mono muted">{sku.id}</div>
+                <strong>{sku.title}</strong>
+                <div className="between">
+                  <span>${sku.price.toFixed(2)}</span>
+                  <button
+                    type="button"
+                    className="btn btn-sm"
+                    aria-label={`Remove ${sku.title}`}
+                    onClick={() => nfm.removeSku(sku.id)}
+                  >
+                    Remove
+                  </button>
+                </div>
               </div>
-              <strong>{s.title}</strong>
-            </div>
-            <div className="row">
-              <span className="mono">${s.price}</span>
-              <button type="button" className="btn btn-sm" onClick={() => nfm.removeSku(s.id)}>
-                ×
-              </button>
-            </div>
+            ))}
           </div>
-        ))}
-      </div>
-      <div className="stack" style={{ marginTop: 12 }}>
-        <div className="between mono">
-          <span>Subtotal</span>
-          <span>${subtotal.toFixed(2)}</span>
-        </div>
-        <div className="between mono">
-          <span>Discount</span>
-          <span>
-            -${disc.toFixed(2)} ({Math.round(discountPct(nfm.pack.length) * 100)}%)
-          </span>
-        </div>
-        <div className="between">
-          <span className="display" style={{ fontSize: 28 }}>
-            Due
-          </span>
-          <span className="display" style={{ fontSize: 28, color: "var(--color-amber)" }}>
-            ${total.toFixed(2)}
-          </span>
-        </div>
-        <a className="btn btn-amber" href={GUMROAD} target="_blank" rel="noreferrer">
-          Checkout on Gumroad
-        </a>
-      </div>
+          <div className="stack" style={{ marginTop: 16 }}>
+            <div className="between">
+              <strong>Listed subtotal</strong>
+              <strong>${subtotal.toFixed(2)}</strong>
+            </div>
+            <p className="muted">
+              Taxes, currency conversion and any valid offer are confirmed by Gumroad. No automatic
+              multi-book discount is applied here. Existing items in your Gumroad cart may also
+              appear.
+            </p>
+            {checkout && (
+              <a
+                className="btn btn-amber"
+                href={checkout}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Continue to Gumroad ({nfm.pack.length} {nfm.pack.length === 1 ? "book" : "books"}) ↗
+              </a>
+            )}
+            <Link className="btn" to="/store" onClick={() => nfm.setDrawer(null)}>
+              Keep browsing
+            </Link>
+          </div>
+        </>
+      )}
     </>
   );
 }
@@ -242,7 +323,9 @@ function CommsSheet() {
   return (
     <>
       <SheetHead title="Comms rail" />
-      <p className="muted">Local channel. Emails and phone numbers are scrubbed before they stick.</p>
+      <p className="muted">
+        Local channel. Emails and phone numbers are scrubbed before they stick.
+      </p>
       <div className="stack" style={{ marginBottom: 10 }}>
         {nfm.comms.map((c) => (
           <div key={c.id} className="panel">
@@ -302,14 +385,23 @@ function TakedownSheet() {
           e.currentTarget.reset();
         }}
       >
-        <input name="website" tabIndex={-1} autoComplete="off" aria-hidden style={{ position: "absolute", left: -9999 }} />
-        <label className="field-label">Case / record
+        <input
+          name="website"
+          tabIndex={-1}
+          autoComplete="off"
+          aria-hidden
+          style={{ position: "absolute", left: -9999 }}
+        />
+        <label className="field-label">
+          Case / record
           <input name="case" required placeholder="Cause number" />
         </label>
-        <label className="field-label">County
+        <label className="field-label">
+          County
           <input name="county" placeholder="Ector" />
         </label>
-        <label className="field-label">Reason
+        <label className="field-label">
+          Reason
           <select name="reason" defaultValue="expunction">
             <option value="expunction">Expunction</option>
             <option value="sealed">Sealed / nondisclosure</option>
@@ -374,8 +466,8 @@ function SponsorSheet() {
     <>
       <SheetHead title="County sponsor" />
       <p className="muted">
-        $250–$500/mo pinned slots for bondsmen, PIs, process servers, and defense counsel. No sponsor
-        slot sits on a sex-offense row. The name still prints.
+        $250–$500/mo pinned slots for bondsmen, PIs, process servers, and defense counsel. No
+        sponsor slot sits on a sex-offense row. The name still prints.
       </p>
       <form
         className="stack"
@@ -387,13 +479,15 @@ function SponsorSheet() {
           nfm.ping("Inquiry copied. Paste it into email.");
         }}
       >
-        <label className="field-label">County
+        <label className="field-label">
+          County
           <select name="county" defaultValue="Ector">
             <option>Ector</option>
             <option>Midland</option>
           </select>
         </label>
-        <label className="field-label">Trade
+        <label className="field-label">
+          Trade
           <select name="biz" defaultValue="Bail">
             <option>Bail</option>
             <option>Private investigator</option>
@@ -401,7 +495,8 @@ function SponsorSheet() {
             <option>Defense counsel</option>
           </select>
         </label>
-        <label className="field-label">Name
+        <label className="field-label">
+          Name
           <input name="name" required />
         </label>
         <button className="btn btn-amber" type="submit">
@@ -432,7 +527,8 @@ function BugSheet() {
           nfm.setDrawer(null);
         }}
       >
-        <label className="field-label">What broke
+        <label className="field-label">
+          What broke
           <textarea name="note" required placeholder="Screen, button, wrong date..." />
         </label>
         <button className="btn btn-amber" type="submit">
