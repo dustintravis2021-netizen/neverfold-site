@@ -38,7 +38,7 @@ export function StreetWire() {
         {channel === "THE NUMBERS" && (
           <div className="wire-split">
             <div>
-              <div className="eyebrow">Count the entries. Not the rumors.</div>
+              <div className="eyebrow">Curious about what’s happening locally?</div>
               <h3>Inside the felony archive.</h3>
               <p>
                 Explore the Ector County publication entries loaded on this site, grouped by
@@ -95,8 +95,8 @@ export function StreetWire() {
         {channel === "SCANNER DESK" && (
           <div className="wire-split">
             <div>
-              <div className="eyebrow">Listen carefully. Verify separately.</div>
-              <h3>Radio isn’t the record.</h3>
+              <div className="eyebrow">If you’re here to listen</div>
+              <h3>Listen with some context.</h3>
               <p>
                 Open a public county feed directory on Broadcastify. Check the feed name, area and
                 current availability before listening.
@@ -129,11 +129,12 @@ export function StreetWire() {
         {channel === "SOURCE CHECK" && (
           <div className="wire-split">
             <div>
-              <div className="eyebrow">Receipts over rumors.</div>
-              <h3>Keep the categories straight.</h3>
+              <div className="eyebrow">Before you share it</div>
+              <h3>There’s more to the story.</h3>
               <p>
-                A radio call, a blotter entry, an indictment and a court outcome are different
-                things. Follow the source before drawing a conclusion.
+                It’s easy for a radio call or a headline to travel without the full story. A blotter
+                entry, an accusation and a court outcome mean different things. Check the original
+                source, and remember there are people and families behind the record.
               </p>
               <p className="wire-caveat">
                 Official crime reports and dashboards can differ by reporting period, agency

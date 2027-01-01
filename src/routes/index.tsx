@@ -47,27 +47,29 @@ function StartPage() {
         <div className="lead home-intro">
           <div className="eyebrow">Never Fold Media · Texas · not a law firm</div>
           <div className="home-edition">
-            Independent. Unfiltered. <span aria-hidden="true">/</span> West Texas roots.
+            Independent. West Texas. <span aria-hidden="true">/</span> For people on both sides of
+            the wall.
           </div>
           <h1 className="hero-title display" id="home-heading">
-            THE STREETS TALK.
+            MORE THAN A CASE.
             <br />
-            <em>READ THE RECORD.</em>
+            <em>THIS IS YOUR LIFE.</em>
           </h1>
           <p>
-            A ticket. A case. Someone inside. Get past the noise with Texas reference tools, felony
-            records and a closer look at the paperwork.
+            Maybe you just got pulled over. Maybe someone you love called from jail. Or you’re
+            trying to understand what comes next. Start with what brought you here—you don’t have to
+            sort through everything at once.
           </p>
           <div className="home-actions">
             <a className="btn btn-amber" href="#choose-fight">
-              Open your dossier <span aria-hidden="true">↓</span>
+              Find where to start <span aria-hidden="true">↓</span>
             </a>
             <Link className="btn" to="/tools" search={{ tool: "rights-card" }}>
-              Enter the reading room
+              Look through the free tools
             </Link>
           </div>
           <p className="home-reassurance muted">
-            No fake leaks. No made-up live alerts. Public sources. Free tools.
+            No account needed for the free tools. Books are optional. Take what’s useful.
           </p>
         </div>
         <ResearchFile />
@@ -77,22 +79,22 @@ function StartPage() {
         <Link to="/tools" search={{ tool: "traffic" }}>
           <span className="street-entry-code">01 / THE TICKET</span>
           <strong>GOT A TICKET.</strong>
-          <span>Speeding & traffic reference ↗</span>
+          <span>Make sense of the ticket you were handed ↗</span>
         </Link>
         <a href="#choose-fight">
           <span className="street-entry-code">02 / THE CASE</span>
           <strong>GOT A CASE.</strong>
-          <span>Open the working dossier ↓</span>
+          <span>Put the papers and your questions together ↓</span>
         </a>
         <Link to="/family">
           <span className="street-entry-code">03 / COUNTY JAIL</span>
           <strong>SOMEONE IN JAIL.</strong>
-          <span>Booking & family resources ↗</span>
+          <span>Find a starting point for helping them ↗</span>
         </Link>
         <Link to="/inside">
           <span className="street-entry-code">04 / THE INSIDE</span>
           <strong>SOMEONE IN PRISON.</strong>
-          <span>Prison, appeal & parole resources ↗</span>
+          <span>Understand the letters, contacts and next steps ↗</span>
         </Link>
       </nav>
 
@@ -101,12 +103,12 @@ function StartPage() {
       <section className="stack mission-section" aria-labelledby="choose-fight">
         <div className="section-heading">
           <div>
-            <div className="eyebrow">The subject index / Seven entry points</div>
+            <div className="eyebrow">Let’s start with your situation</div>
             <h2 className="display" id="choose-fight" tabIndex={-1}>
-              Choose your dossier
+              What are you dealing with?
             </h2>
           </div>
-          <p className="muted">Pick the matter. Open the working file. Know what to look for.</p>
+          <p className="muted">Choose the closest match. You can always change it.</p>
         </div>
         <div className="missions" id="fights">
           {MISSIONS.map((m, i) => {
@@ -163,7 +165,7 @@ function StartPage() {
           <div>
             <div className="eyebrow">The reference shelf / Optional reading</div>
             <h2 className="display" id="reading-heading">
-              Stay with the details.
+              More help, if you want it.
             </h2>
           </div>
           <Link to="/store">Browse all books →</Link>
@@ -194,8 +196,8 @@ function StartPage() {
               For the person helping at home
             </h2>
             <p className="muted">
-              {flagship?.title}. For the person who can still buy, run the clock, and order the
-              inside copy.
+              {flagship?.title}. For the person at home keeping track of the papers, the calls and
+              the questions.
             </p>
             {flagship && (
               <button
@@ -267,7 +269,7 @@ function Lane({ onChangeSituation }: { onChangeSituation: () => void }) {
     <section id="mission-tools" className={`panel ${mission.edge} stack`}>
       <div className="between">
         <div>
-          <div className="eyebrow">Working dossier · {mission.kicker}</div>
+          <div className="eyebrow">Your situation · {mission.kicker}</div>
           <h2
             id="mission-heading"
             tabIndex={-1}
@@ -369,8 +371,8 @@ function Lane({ onChangeSituation }: { onChangeSituation: () => void }) {
 
       {mission.id === "criminal" && (
         <p className="muted">
-          After the bond number: the offense report, the video, and the names are in the discovery
-          manual. That is the paper they hope you never request.
+          If you’re helping someone on bond or in custody, keep a list of the papers you have and
+          what’s still missing. Bring those questions to their lawyer.
         </p>
       )}
 

@@ -4,9 +4,10 @@ import { Link } from "@tanstack/react-router";
 const FILES = [
   {
     code: "01 / THE PAPER",
-    title: "Start with what’s missing.",
-    summary: "The notice is a starting point. The underlying paperwork is another place to look.",
-    annotation: "Research note / Separate what the document says from what you still need to ask.",
+    title: "Not sure what to ask for?",
+    summary:
+      "You may only have a notice and a lot of questions. Start there, then look at what other paperwork may be available.",
+    annotation: "A useful first step / Write down what the paper tells you—and what it doesn’t.",
     items: [
       "Incident reports & supplements",
       "Dispatch logs & available recordings",
@@ -18,9 +19,9 @@ const FILES = [
   },
   {
     code: "02 / THE CLOCK",
-    title: "Read the date. Then the rule.",
+    title: "Worried about a date?",
     summary:
-      "A date by itself is not the whole story. Start with the actual notice and the court named on it.",
+      "Keep the notice close by. The court, the dates and how you received it all matter when you’re working out what to ask next.",
     annotation: "Research note / A calculator is a working aid, not confirmation of your deadline.",
     items: [
       "The original citation or notice",
@@ -34,9 +35,9 @@ const FILES = [
   },
   {
     code: "03 / THE FILE",
-    title: "Build a record of your own.",
+    title: "Keep it all in one place.",
     summary:
-      "Before the next conversation, put the cause number, setting notice and filed papers in one place.",
+      "A folder can make the next call a little easier. Start with the cause number, any hearing notice and copies of papers you’ve filed.",
     annotation: "Research note / Keep original sources separate from your notes and assumptions.",
     items: [
       "Court & cause number",
@@ -56,8 +57,8 @@ export function ResearchFile() {
   return (
     <aside className="research-file" aria-label="Research archive preview">
       <div className="research-file-masthead">
-        <span>NF / RESEARCH ARCHIVE</span>
-        <span>OPEN INDEX</span>
+        <span>NF / THE PAPERWORK DESK</span>
+        <span>PULL UP A CHAIR</span>
       </div>
       <div className="research-file-choices" role="group" aria-label="Research files">
         {FILES.map((item, index) => (
@@ -88,7 +89,7 @@ export function ResearchFile() {
         <p className="research-file-limit">{file.limit}</p>
       </div>
       <div className="research-file-footer">
-        <span>PUBLIC MATERIAL. CLOSER READING.</span>
+        <span>ONE QUESTION AT A TIME.</span>
         <span aria-hidden="true">NF</span>
       </div>
     </aside>
