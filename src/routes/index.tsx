@@ -1,6 +1,7 @@
 import { useEffect, useRef } from "react";
 import { pageSeo } from "@/lib/nfm/seo";
 import { createFileRoute, Link } from "@tanstack/react-router";
+import { PreparationDesk } from "@/components/nfm/preparation-desk";
 import { ToolStage } from "@/components/nfm/tool-stage";
 import { MISSIONS, skuById } from "@/lib/nfm/catalog";
 import { fmtDate, mondayAfter20, todayIso } from "@/lib/nfm/dates";
@@ -39,34 +40,82 @@ function StartPage() {
   const inside = skuById("TX-07");
 
   return (
-    <div className="stack">
-      <header className="lead home-intro">
-        <div className="eyebrow">Never Fold Media · Texas · not a law firm</div>
-        <h1 className="hero-title display">Let’s work out the next step.</h1>
-        <p>
-          Make sense of your Texas court papers. Choose your situation for free tools to organize
-          dates, documents and questions for a lawyer.
-        </p>
-        <div className="home-actions">
-          <a className="btn btn-amber" href="#choose-fight">
-            Find my next step <span aria-hidden="true">↓</span>
-          </a>
-          <Link className="btn" to="/tools" search={{ tool: "rights-card" }}>
-            Browse all free tools
-          </Link>
+    <div className="stack home-workspace">
+      <header className="home-experience" aria-labelledby="home-heading">
+        <div className="lead home-intro">
+          <div className="eyebrow">Never Fold Media · Texas · not a law firm</div>
+          <div className="home-edition">
+            The preparation desk <span aria-hidden="true">/</span> No. 01
+          </div>
+          <h1 className="hero-title display" id="home-heading">
+            Keep your footing.
+            <br />
+            <em>Find your next step.</em>
+          </h1>
+          <p>
+            You don’t have to sort it all at once. Choose your situation. Gather the papers. Leave
+            with a clearer list of questions to ask.
+          </p>
+          <div className="home-actions">
+            <a className="btn btn-amber" href="#choose-fight">
+              Find my next step <span aria-hidden="true">↓</span>
+            </a>
+            <Link className="btn" to="/tools" search={{ tool: "rights-card" }}>
+              Browse all free tools
+            </Link>
+          </div>
+          <p className="home-reassurance muted">
+            Texas resources. Free tools first. Books are optional.
+          </p>
         </div>
-        <p className="home-reassurance muted">Free tools first. Books are always optional.</p>
+        <aside className="desk-paper" aria-label="How the preparation desk works">
+          <div className="paper-meta">
+            <span>NEVER FOLD / FIELD NOTES</span>
+            <span aria-hidden="true">↗</span>
+          </div>
+          <div className="paper-title">
+            A little order.
+            <br />A little breathing room.
+          </div>
+          <ol className="paper-method">
+            <li>
+              <span>01</span>
+              <div>
+                <strong>Name the situation.</strong>
+                <small>Start with what brought you here.</small>
+              </div>
+            </li>
+            <li>
+              <span>02</span>
+              <div>
+                <strong>Gather what matters.</strong>
+                <small>A short list. No document uploads.</small>
+              </div>
+            </li>
+            <li>
+              <span>03</span>
+              <div>
+                <strong>Take the next step.</strong>
+                <small>Explore tools. Save your preparation card.</small>
+              </div>
+            </li>
+          </ol>
+          <div className="paper-footer">
+            <span>{mission ? `Your desk / ${mission.title}` : "Your situation. Your pace."}</span>
+            <span className="paper-stamp">NF</span>
+          </div>
+        </aside>
       </header>
 
       <section className="stack mission-section" aria-labelledby="choose-fight">
         <div className="section-heading">
           <div>
-            <div className="eyebrow">01 · Start here</div>
+            <div className="eyebrow">Open a working folder</div>
             <h2 className="display" id="choose-fight" tabIndex={-1}>
               Choose your situation
             </h2>
           </div>
-          <p className="muted">Choose a card to go straight to its free tools.</p>
+          <p className="muted">Pick what brought you here. Start with a short preparation list.</p>
         </div>
         <div className="missions" id="fights">
           {MISSIONS.map((m, i) => {
@@ -84,7 +133,9 @@ function StartPage() {
                   nfm.armMission(m.id, todayIso());
                 }}
               >
-                <span className="code">{String(i + 1).padStart(2, "0")}</span>
+                <span className="code" aria-hidden="true">
+                  {String(i + 1).padStart(2, "0")}
+                </span>
                 <span>
                   <span className="display" style={{ fontSize: 34, display: "block" }}>
                     {m.title}
@@ -92,6 +143,9 @@ function StartPage() {
                   <span className="muted" style={{ fontSize: 13 }}>
                     {m.line}
                   </span>
+                </span>
+                <span className="mission-open" aria-hidden="true">
+                  {on ? "✓" : "↗"}
                 </span>
               </button>
             );
@@ -222,7 +276,7 @@ function Lane({ onChangeSituation }: { onChangeSituation: () => void }) {
     <section id="mission-tools" className={`panel ${mission.edge} stack`}>
       <div className="between">
         <div>
-          <div className="eyebrow">02 · Your tools · {mission.kicker}</div>
+          <div className="eyebrow">Your preparation desk · {mission.kicker}</div>
           <h2
             id="mission-heading"
             tabIndex={-1}
@@ -237,6 +291,17 @@ function Lane({ onChangeSituation }: { onChangeSituation: () => void }) {
         </button>
       </div>
       <p style={{ margin: 0 }}>{mission.line}</p>
+      <PreparationDesk key={mission.id} missionId={mission.id} title={mission.title} />
+      <div className="free-tools-heading">
+        <div className="eyebrow">Keep going / Free resources</div>
+        <h3 id="free-tools-heading" tabIndex={-1}>
+          Tools & guidance for {mission.title}
+        </h3>
+        <p className="muted">
+          Use your original papers. These resources help you prepare questions, not decide your
+          case.
+        </p>
+      </div>
 
       {mission.id === "family" ? <FamilyScript /> : null}
 
