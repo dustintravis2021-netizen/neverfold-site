@@ -1,12 +1,18 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
+import { RecentArrests } from "@/components/nfm/recent-arrests";
 import { ToolStage } from "@/components/nfm/tool-stage";
+import { getRecentArrests } from "@/lib/nfm/arrests-fn";
 import { MISSIONS, skuById } from "@/lib/nfm/catalog";
 import { fmtDate, mondayAfter20, todayIso } from "@/lib/nfm/dates";
 import { deadlineOf, useNfm } from "@/lib/nfm/state";
 
-export const Route = createFileRoute("/")({ component: StartPage });
+export const Route = createFileRoute("/")({
+  loader: () => getRecentArrests(),
+  component: StartPage,
+});
 
 function StartPage() {
+  const arrests = Route.useLoaderData();
   const nfm = useNfm();
   const mission = MISSIONS.find((m) => m.id === nfm.fight.mission);
   const flagship = skuById("TX-01");
@@ -50,6 +56,8 @@ function StartPage() {
       </div>
 
       {nfm.ready && mission ? <Lane /> : null}
+
+      <RecentArrests feed={arrests} />
 
       <section className="deck-2">
         <article className="panel edge-crimson">
