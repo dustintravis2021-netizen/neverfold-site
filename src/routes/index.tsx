@@ -24,8 +24,7 @@ function StartPage() {
             this.” that’s not random.”
           </blockquote>
           <figcaption>
-            — Dustin Anthony Travis, <cite>The Manual No One Wanted You to Read</cite> · Chapter 1,
-            §15
+            <cite>The Manual No One Wanted You to Read</cite> · Chapter 1, §15
           </figcaption>
         </figure>
         <p className="excerpt-context">
@@ -75,7 +74,7 @@ function StartPage() {
         <div className="eyebrow">From the book / Introduction</div>
         <blockquote>“read it like contraband. use it like a weapon.”</blockquote>
         <figcaption>
-          — Dustin Anthony Travis, <cite>The Manual No One Wanted You to Read</cite> · Introduction
+          <cite>The Manual No One Wanted You to Read</cite> · Introduction
         </figcaption>
         <Link className="btn" to="/store">
           Explore the books →
@@ -132,15 +131,13 @@ function StartPage() {
           <figure className="manuscript-quote">
             <blockquote>“the punishment is the not-knowing.”</blockquote>
             <figcaption>
-              — Dustin Anthony Travis, <cite>The Manual No One Wanted You to Read</cite> · Chapter
-              1, §3
+              <cite>The Manual No One Wanted You to Read</cite> · Chapter 1, §3
             </figcaption>
           </figure>
           <figure className="manuscript-quote">
             <blockquote>“track patterns, not posters.”</blockquote>
             <figcaption>
-              — Dustin Anthony Travis, <cite>The Manual No One Wanted You to Read</cite> · Chapter
-              1, §17
+              <cite>The Manual No One Wanted You to Read</cite> · Chapter 1, §17
             </figcaption>
           </figure>
           <figure className="manuscript-quote">
@@ -149,15 +146,13 @@ function StartPage() {
               you.”
             </blockquote>
             <figcaption>
-              — Dustin Anthony Travis, <cite>The Manual No One Wanted You to Read</cite> · Chapter
-              1, §23
+              <cite>The Manual No One Wanted You to Read</cite> · Chapter 1, §23
             </figcaption>
           </figure>
           <figure className="manuscript-quote">
             <blockquote>“you won’t walk out untouched, but you can walk out sharper.”</blockquote>
             <figcaption>
-              — Dustin Anthony Travis, <cite>The Manual No One Wanted You to Read</cite> · Chapter
-              1, §27
+              <cite>The Manual No One Wanted You to Read</cite> · Chapter 1, §27
             </figcaption>
           </figure>
         </div>
