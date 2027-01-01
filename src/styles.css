@@ -5,21 +5,20 @@
   --font-sans: "DM Sans", Arial, sans-serif;
   --font-display: Georgia, "Times New Roman", serif;
   --font-mono: "IBM Plex Mono", ui-monospace, monospace;
-  --color-bg: #ede9e1;
-  --color-surface: #f6f3ed;
-  --color-surface-2: #e4ddd3;
-  --color-ink: #292321;
-  --color-muted: #6b605b;
-  --color-amber: #713b42;
-  --color-amber-ink: #fff8ee;
+  --color-bg: #211d1d;
+  --color-surface: #2b2525;
+  --color-surface-2: #382e2e;
+  --color-ink: #eee5da;
+  --color-muted: #bfb0a7;
+  --color-amber: #e5b9bd;
+  --color-amber-ink: #2e2022;
   --color-crimson: #94424f;
   --color-olive: #446252;
   --color-slate: #465b6a;
-  --color-line: #d1c7bb;
-  --color-line-strong: #8c7a70;
+  --color-line: #51433f;
+  --color-line-strong: #a28d82;
 }
 
-:root,
 [data-theme="light"] {
   color-scheme: light;
   --color-bg: #ede9e1;
@@ -36,6 +35,7 @@
   --color-line-strong: #8c7a70;
 }
 
+:root,
 [data-theme="dark"] {
   color-scheme: dark;
   --color-bg: #211d1d;

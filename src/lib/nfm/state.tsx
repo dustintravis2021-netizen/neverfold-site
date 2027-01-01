@@ -146,7 +146,7 @@ function cleanMission(id: unknown): MissionId | null {
 
 export function NfmProvider({ children }: { children: ReactNode }) {
   const [ready, setReady] = useState(false);
-  const [theme, setThemeState] = useState<"dark" | "light">("light");
+  const [theme, setThemeState] = useState<"dark" | "light">("dark");
   const [fight, setFight] = useState<Fight>(EMPTY);
   const [pack, setPack] = useState<Sku[]>([]);
   const [cases, setCases] = useState<CaseItem[]>([]);
