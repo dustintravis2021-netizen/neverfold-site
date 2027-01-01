@@ -104,13 +104,13 @@ export function Shell({ children }: { children: React.ReactNode }) {
       <div className="index-bar">
         <nav className="quick-nav" aria-label="Featured sections">
           <Link to="/store">
-            Books &amp; Manuals <span aria-hidden="true">↗︎</span>
+            Books &amp; Manuals <span aria-hidden="true">→</span>
           </Link>
           <Link to="/records">
-            Public Records <span aria-hidden="true">↗︎</span>
+            Public Records <span aria-hidden="true">→</span>
           </Link>
           <Link to="/tools" search={{ tool: "rights-card" }}>
-            Legal Tools <span aria-hidden="true">↗︎</span>
+            Legal Tools <span aria-hidden="true">→</span>
           </Link>
         </nav>
         <details className="site-index" ref={indexRef} onKeyDown={(event) => {

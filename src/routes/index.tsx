@@ -96,7 +96,7 @@ function StartPage() {
                 </span>
                 <span className="mission-end">
                   <span className="badge">{sku ? `$${sku.price}` : ""}</span>
-                  <span aria-hidden="true">↗︎</span>
+                  <span aria-hidden="true">→</span>
                 </span>
               </button>
             );
