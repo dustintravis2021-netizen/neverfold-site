@@ -1,3 +1,4 @@
+import { SentenceSummary } from "@/components/nfm/sentence-summary";
 import { Link, createFileRoute } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { ECTOR_PORTAL, JUDGES, JUDGE_RESEARCH_DATE } from "@/lib/nfm/judges";
@@ -65,6 +66,7 @@ function JudgesPage() {
         </a>
       </div>
 
+      <SentenceSummary />
       <div className="court-workspace">
         <aside className="court-finder" aria-label="Find a judge">
           <label htmlFor="judge-search">Name, court number or keyword</label>

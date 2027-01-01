@@ -1,3 +1,4 @@
+import { SentenceSummary } from "@/components/nfm/sentence-summary";
 import { RecordContext } from "@/components/nfm/record-context";
 import { Link, createFileRoute } from "@tanstack/react-router";
 import { useMemo, useState } from "react";
@@ -58,6 +59,7 @@ function NamesPage() {
         ) : null}
       </div>
 
+      <SentenceSummary />
       <div className="panel">
         <p style={{ marginTop: 0 }}>Every felony-roll entry below is from Ector County, Texas. The published archive does not establish the presiding judge for each case. We will not substitute today’s court roster for a signed judgment or case-specific docket.</p>
         <Link to="/judges" className="btn">Ector County judge data sheets →</Link>
