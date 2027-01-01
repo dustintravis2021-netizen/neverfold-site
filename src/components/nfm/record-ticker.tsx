@@ -16,7 +16,7 @@ export function RecordTicker() {
       <div className="wire-heading">
         <Link to="/records">
           <span className="wire-dot" aria-hidden="true" /> On the record{" "}
-          <span aria-hidden="true">↗</span>
+          <span aria-hidden="true">↗︎</span>
         </Link>
         <span>Latest on file · not a live feed</span>
         <button
@@ -37,7 +37,7 @@ export function RecordTicker() {
                   <span className={`wire-kind ${entry.kind.toLowerCase()}`}>{entry.kind}</span>
                   <span className="wire-name">{entry.name}</span>
                   <span>{entry.detail}</span>
-                  <span className="wire-date">Published {entry.edition} / Odessa American ↗</span>
+                  <span className="wire-date">Published {entry.edition} / Odessa American ↗︎</span>
                 </a>
               </li>
             ))}
@@ -48,7 +48,7 @@ export function RecordTicker() {
                 <span className={`wire-kind ${entry.kind.toLowerCase()}`}>{entry.kind}</span>
                 <span className="wire-name">{entry.name}</span>
                 <span>{entry.detail}</span>
-                <span className="wire-date">Published {entry.edition} / Odessa American ↗</span>
+                <span className="wire-date">Published {entry.edition} / Odessa American ↗︎</span>
               </span>
             ))}
           </div>
