@@ -66,7 +66,7 @@ function JudgesPage() {
         <aside className="court-finder" aria-label="Find a judge">
           <label htmlFor="judge-search">Name, court number or keyword</label>
           <div className="court-search">
-            <span aria-hidden="true">⌕</span>
+            <span aria-hidden="true" />
             <input
               id="judge-search"
               type="search"
