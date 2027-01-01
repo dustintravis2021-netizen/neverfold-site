@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>FI decoder and set-off clock</title>
+<style>
+  :root {
+    --bg:#12110e; --panel:#1c1a16; --line:#3a342c; --ink:#f3eadc; --muted:#b3a894;
+    --amber:#e0a15a; --bad:#d46a55; --ok:#8fbf7a; --warn:#d7c36a;
+  }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink); font:16px/1.45 Georgia, "Times New Roman", serif; }
+  main { max-width:1100px; margin:0 auto; padding:28px 18px 64px; }
+  h1 { font-size:28px; font-weight:700; margin:0 0 8px; letter-spacing:-0.02em; }
+  h2 { font-size:13px; letter-spacing:.14em; text-transform:uppercase; color:var(--amber); margin:0 0 10px; font-family:ui-monospace, Consolas, monospace; }
+  p { margin:0 0 10px; }
+  .fail { border-left:3px solid var(--bad); padding:8px 12px; color:#f0d2cb; margin:0 0 18px; }
+  .grid { display:grid; grid-template-columns:1.1fr .9fr; gap:14px; }
+  .panel { background:var(--panel); border:1px solid var(--line); padding:16px; }
+  label { display:block; font-family:ui-monospace, Consolas, monospace; font-size:12px; color:var(--muted); margin:10px 0 4px; }
+  input, select { width:100%; background:#0e0d0b; color:var(--ink); border:1px solid var(--line); padding:8px 10px; font:15px ui-monospace, Consolas, monospace; }
+  .chips { display:flex; flex-wrap:wrap; gap:6px; margin-top:10px; }
+  button.chip { background:transparent; color:var(--ink); border:1px solid var(--line); padding:5px 8px; font:12px ui-monospace, Consolas, monospace; cursor:pointer; }
+  button.chip.on { border-color:var(--amber); color:var(--amber); }
+  .read { margin-top:12px; border-top:1px solid var(--line); padding-top:12px; }
+  .k { font-family:ui-monospace, Consolas, monospace; font-size:12px; color:var(--amber); }
+  .big { font-size:22px; margin:4px 0 8px; }
+  .mono { font-family:ui-monospace, Consolas, monospace; font-size:13px; color:var(--muted); }
+  .bad { color:var(--bad); }
+  .ok { color:var(--ok); }
+  .warn { color:var(--warn); }
+  table { width:100%; border-collapse:collapse; font-size:14px; }
+  th, td { text-align:left; vertical-align:top; border-bottom:1px solid var(--line); padding:7px 6px; }
+  th { font-family:ui-monospace, Consolas, monospace; font-size:11px; color:var(--muted); font-weight:500; }
+  .tl { margin-top:8px; }
+  .ev { display:grid; grid-template-columns:118px 1fr; gap:8px; padding:7px 0; border-bottom:1px solid var(--line); }
+  .when { font-family:ui-monospace, Consolas, monospace; font-size:12px; color:var(--amber); }
+  .src { font-size:13px; color:var(--muted); }
+  a { color:var(--amber); }
+  @media (max-width:800px) { .grid { grid-template-columns:1fr; } }
+</style>
+</head>
+<body>
+<main>
+  <h1>FI decoder and set-off clock</h1>
+  <p class="fail">An FI vote is not a release date. The Board can withdraw an approval if new information hits the file. The public vote-options page still describes the old annual-review rule. That page is stale. The controlling set-off text used here is 37 TAC §145.12 as adopted in the November 6, 2026 Texas Register, read against Government Code §508.141(g-1).</p>
+  <div class="grid">
+    <section class="panel">
+      <h2>Code on the letter</h2>
+      <label for="code">Vote code</label>
+      <input id="code" value="FI-6R" autocomplete="off" />
+      <div class="chips" id="codechips"></div>
+      <div id="decode" class="read"></div>
+      <label for="named">Month and year named on an FI-2, FI-4R, FI-6R, FI-7R, FI-9R, FI-18R, or CU/FI</label>
+      <input id="named" type="month" />
+      <label for="done">Program completion date, if it already happened</label>
+      <input id="done" type="date" />
+      <div id="fiMath" class="read"></div>
+    </section>
+    <section class="panel">
+      <h2>Set-off clock</h2>
+      <label for="decision">Date of the panel decision on the letter</label>
+      <input id="decision" type="date" />
+      <label for="bucket">Which rule applies</label>
+      <select id="bucket">
+        <option value="ordinary">NR · ordinary · after year 1, before year 5</option>
+        <option value="drug">NR · listed drug offense · as soon as practicable after year 1</option>
+        <option value="ten">NR · Penal Code 22.021 or capital life · statute says before year 10</option>
+        <option value="sa">SA · no ordinary later parole review</option>
+        <option value="dms">DMS · mandatory supervision denied</option>
+      </select>
+      <label for="letterMonth">Next-review month printed on the letter, if any</label>
+      <input id="letterMonth" type="month" />
+      <label for="proj">Projected release or max expiration, for an SA legality check</label>
+      <input id="proj" type="date" />
+      <div id="clock" class="read"></div>
+    </section>
+  </div>
+  <section class="panel" style="margin-top:14px">
+    <h2>Timeline</h2>
+    <div id="timeline" class="tl mono">Enter a decision date.</div>
+  </section>
+  <section class="panel" style="margin-top:14px">
+    <h2>Vote table</h2>
+    <table>
+      <thead><tr><th>Code</th><th>What it actually does</th><th>Floor</th></tr></thead>
+      <tbody id="rows"></tbody>
+    </table>
+    <p class="src" style="margin-top:10px">Programs: Board parole-voted programs page. FI-6R program lists do not match cleanly between that page and the vote-options page. Use the program named on the vote, not a family guess. The Board says a similar completed program can satisfy the requirement. That is discretion, not a right.</p>
+  </section>
+  <section class="panel" style="margin-top:14px">
+    <h2>Denial reason on the same letter</h2>
+    <div class="chips" id="reasonchips"></div>
+    <div id="reason" class="read mono">The number is the factor. D is the denial finding. A is the approval finding. 9D is not one code. A discretionary mandatory-supervision denial needs both 9D1 and 9D2.</div>
+  </section>
+  <p class="src">Sources: <a href="https://www.tdcj.texas.gov/bpp/what_is_parole/vote-options.htm">Board vote options</a>, <a href="https://www.tdcj.texas.gov/bpp/what_is_parole/parole-voted_programs.htm">parole-voted programs</a>, <a href="https://www.tdcj.texas.gov/bpp/what_is_parole/reasons.htm">reasons 1–11</a>, <a href="https://www.sos.texas.gov/sites/default/files/register/issue-ef9a6f2f-2026-11-06/html/November62026/Adopted%20Rules/37.PUBLIC%20SAFETY%20AND%20CORRECTIONS.html">37 TAC §145.12, Texas Register, Nov. 6, 2026</a>, <a href="https://statutes.capitol.texas.gov/Docs/GV/htm/GV.508.htm">Government Code §508.141</a>. This is a statute-and-rule clock. It is not the Board’s file, and it is not legal advice. The month printed on the letter controls if the math and the letter disagree. Extraordinary-vote set-off options in the §145.15 figure were not in the rule text retrieved here. [verify: low-confidence] on any 3/5/7/10 menu a firm quotes from that figure.</p>
+</main>
+<script>
+const CODES = [
+  {code:"FI-1", kind:"approval", plain:"Release when eligible.", not:"Eligibility still controls. Processing speed is not the vote.", floor:0, programs:"None in the code."},
+  {code:"FI-2", kind:"approval", plain:"Release in the month and year the panel named.", not:"Not an immediate walk, and not before parole eligibility.", floor:0, programs:"No program in the code."},
+  {code:"FI-3R", kind:"approval", plain:"Transfer to a rehab program. Parole only after completion.", not:"There is no current FI-3. A certificate already in the file is not an automatic credit.", floor:0, programs:"CHANGES, Life Skills, CIP, STRIVE, or THRIVE."},
+  {code:"FI-4R", kind:"approval", plain:"Sex Offender Education Program. Not earlier than four months from the specified date.", not:"Not a general cognitive class.", floor:4, programs:"SOEP."},
+  {code:"FI-5", kind:"approval", plain:"In-Prison Therapeutic Community, then the aftercare component.", not:"Not the DWI vote.", floor:0, programs:"IPTC, then aftercare."},
+  {code:"FI-6", kind:"approval", plain:"DWI program, then a continuum of care.", not:"Not FI-6R. Not PRTC.", floor:0, programs:"In-Prison DWI Recovery Program."},
+  {code:"FI-6R", kind:"approval", plain:"Rehab tier. Not earlier than six months from the specified date.", not:"Not the DWI vote.", floor:6, programs:"Vote page: PRTC, PRSAP, IPTC, or another approved tier. Programs page also lists Female Cognitive Pre-Release and SUEP."},
+  {code:"FI-7R", kind:"approval", plain:"Serious and Violent Offender Reentry Initiative. Not earlier than seven months from the specified date.", not:"Not a general education class.", floor:7, programs:"SVORI."},
+  {code:"FI-9R", kind:"approval", plain:"Nine-month Sex Offender Treatment Program. Not earlier than nine months from the specified date.", not:"Not FI-18R and not SOEP.", floor:9, programs:"SOTP-9."},
+  {code:"FI-18R", kind:"approval", plain:"Eighteen-month Sex Offender Treatment Program. Not earlier than 18 months from the specified date.", not:"Not the nine-month program.", floor:18, programs:"SOTP-18."},
+  {code:"CU/FI", kind:"approval", plain:"Consecutive sentences. The panel designates the date the person would have been eligible if it had been one sentence.", not:"That date has to fall inside the three-year period after the panel decision. It is not a release this month.", floor:0, programs:"Cause number required."},
+  {code:"RMS", kind:"approval", plain:"Release to mandatory supervision.", not:"An approval. Not a denial. Not DMS.", floor:0, programs:"None."},
+  {code:"NR", kind:"denial", plain:"Deny parole. Next parole review is the month and year on the letter.", not:"Not automatically one year. See the clock.", floor:0, programs:"None."},
+  {code:"CU/NR", kind:"denial", plain:"Consecutive-sentence denial. Next review is the date on the letter.", not:"Same statutory outer limits as NR. The November 2026 rule text no longer splits this by the old 508.149(a) list.", floor:0, programs:"Cause number required."},
+  {code:"SA", kind:"denial", plain:"No regular later parole review. Serve the balance unless mandatory supervision is still available before the projected release date.", not:"Illegal to use if the projected release date is too far out. See the clock.", floor:0, programs:"None."},
+  {code:"CU/SA", kind:"denial", plain:"Consecutive-sentence serve-all.", not:"Same distance limits as SA. The public vote page still recites the older 508.149(a) split. The November 2026 rule does not.", floor:0, programs:"Cause number required."},
+  {code:"DMS", kind:"denial", plain:"Mandatory supervision denied. Next mandatory-supervision review is one year from the panel decision.", not:"Does not move the parole review date. A parole NR and a DMS are separate votes.", floor:12, programs:"None."}
+];
+const REASONS = {
+  "1D":"Criminal history. Repeated criminal episodes, predisposition to commit crimes if released.",
+  "1A":"Criminal history. No documented pattern of violent or assaultive arrests or convictions.",
+  "2D":"Nature of the offense. Brutality, violence, assaultive behavior, or selection of a vulnerable victim. Continuing threat.",
+  "2A":"Nature of the offense. Non-violent, limited potential for future assaultive offenses.",
+  "3D":"Drug or alcohol. Excessive substance use involvement.",
+  "3A":"Drug or alcohol. Limited or no substance involvement.",
+  "4D":"Institutional adjustment. Unsatisfactory.",
+  "4A":"Institutional adjustment. Satisfactory.",
+  "5D":"Prior supervision. Probation, parole, or mandatory supervision failed and ended in incarceration, including parole-in-absentia.",
+  "5A":"Prior supervision. Successful periods.",
+  "6D":"Programs. Refused or intentionally failed the individual treatment plan.",
+  "6A":"Programs. Completed TDCJ-CID programs tied to stable employment.",
+  "7D":"Time served. Not congruent with offense severity and criminal history.",
+  "7A":"Time served. Congruent with offense severity and criminal history.",
+  "8D":"Felony offense. Charged, indicted, or convicted of a felony committed while incarcerated. No 8A on the Board page.",
+  "9D1":"Discretionary mandatory supervision. Good-conduct time is not an accurate reflection of rehabilitation potential. A no-release vote needs 9D1 and 9D2.",
+  "9D2":"Discretionary mandatory supervision. Release would endanger the public. A no-release vote needs 9D1 and 9D2.",
+  "9A":"Release to discretionary mandatory supervision.",
+  "10D":"Confirmed member of a TDCJ-CID security threat group.",
+  "10A":"Not a confirmed member of a designated security threat group.",
+  "11D":"Other. The panel is supposed to write the explanation. If the letter has no sentence, the reason is incomplete.",
+  "11A":"Other, written as an approval factor."
+};
+const $ = (id) => document.getElementById(id);
+function parseDate(v){ if(!v) return null; const p=v.split("-").map(Number); if(p.length<2) return null; return new Date(p[0], p[1]-1, p[2]||1); }
+function addMonths(d,n){ return new Date(d.getFullYear(), d.getMonth()+n, d.getDate()); }
+function addYears(d,n){ return new Date(d.getFullYear()+n, d.getMonth(), d.getDate()); }
+function monthStart(d){ return new Date(d.getFullYear(), d.getMonth(), 1); }
+function monthEnd(d){ return new Date(d.getFullYear(), d.getMonth()+1, 0); }
+function fmt(d){ return d.toLocaleDateString("en-US",{year:"numeric",month:"short",day:"numeric"}); }
+function fmtMonth(d){ return d.toLocaleDateString("en-US",{year:"numeric",month:"long"}); }
+function ymd(d){ return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0"); }
+function findCode(raw){
+  const n = raw.trim().toUpperCase().replace(/\s+/g,"");
+  if(!n) return [];
+  const exact = CODES.filter(c => c.code === n || c.code.replace("/","") === n.replace("/",""));
+  if(exact.length) return exact;
+  if(n === "FI-3" || n === "FI3") return [];
+  return CODES.filter(c => c.code.includes(n));
+}
+function windowFor(decision, years){
+  const ann = addYears(decision, 1);
+  let earliest = monthStart(ann);
+  if(earliest.getTime() <= ann.getTime()) earliest = new Date(ann.getFullYear(), ann.getMonth()+1, 1);
+  const cap = addYears(decision, years);
+  let latest = monthStart(cap);
+  if(monthEnd(latest).getTime() >= cap.getTime()) latest = new Date(latest.getFullYear(), latest.getMonth()-1, 1);
+  return {ann, earliest, latest, cap};
+}
+function renderCodes(){
+  const box = $("codechips");
+  ["FI-1","FI-2","FI-3R","FI-4R","FI-6","FI-6R","FI-9R","FI-18R","NR","SA","DMS","RMS"].forEach(code=>{
+    const b=document.createElement("button");
+    b.type="button"; b.className="chip"; b.textContent=code;
+    b.onclick=()=>{ $("code").value=code; draw(); };
+    box.appendChild(b);
+  });
+  const rbox=$("reasonchips");
+  Object.keys(REASONS).forEach(code=>{
+    const b=document.createElement("button");
+    b.type="button"; b.className="chip"; b.textContent=code;
+    b.onclick=()=>{ rbox.querySelectorAll("button").forEach(x=>x.classList.remove("on")); b.classList.add("on"); $("reason").textContent = code+" — "+REASONS[code]; };
+    rbox.appendChild(b);
+  });
+  const tb=$("rows");
+  CODES.forEach(c=>{
+    const tr=document.createElement("tr");
+    tr.innerHTML=`<td class="mono">${c.code}</td><td>${c.plain} ${c.programs}</td><td class="mono">${c.floor? c.floor+" months from the specified date":"—"}</td>`;
+    tb.appendChild(tr);
+  });
+}
+function draw(){
+  const raw=$("code").value;
+  document.querySelectorAll("#codechips button").forEach(b=>b.classList.toggle("on", b.textContent===raw.trim().toUpperCase()));
+  const hits=findCode(raw);
+  const dec=$("decode");
+  if(!raw.trim()) dec.innerHTML="";
+  else if(!hits.length) dec.innerHTML=`<p class="bad">No current Board code. FI-3 is not a current code. FI-3R is.</p>`;
+  else dec.innerHTML = hits.map(c=>`<div class="k">${c.kind==="approval"?"Approval · further investigation":"Denial"}</div><div class="big">${c.code}</div><p>${c.plain}</p><p class="mono">${c.not}</p><p class="mono">${c.programs}</p>`).join("");
+  const decision=parseDate($("decision").value);
+  const named=parseDate($("named").value);
+  const done=parseDate($("done").value);
+  const letter=parseDate($("letterMonth").value);
+  const proj=parseDate($("proj").value);
+  const bucket=$("bucket").value;
+  const code=hits.length===1?hits[0]:null;
+  const events=[];
+  let fiHtml="";
+  if(code && code.kind==="approval"){
+    if(code.code==="CU/FI" && decision){
+      const ceil=addYears(decision,3);
+      events.push([decision,"Panel decision"]);
+      events.push([ceil,"Last day of the three-year CU/FI window"]);
+      let legal="";
+      if(named){
+        const ok = named.getTime()>=decision.getTime() && named.getTime()<=ceil.getTime();
+        legal = ok? `<p class="ok">${fmtMonth(named)} is inside the three-year window.</p>` : `<p class="bad">${fmtMonth(named)} is outside the three-year window after the panel decision. The vote-options page says the designated date shall be inside that period.</p>`;
+        events.push([named,"Date named on the CU/FI vote"]);
+      }
+      fiHtml=`<div class="k">Consecutive-sentence date</div><p>Ceiling ${fmt(ceil)}. This is an eligibility designation, not a release order.</p>${legal}`;
+    } else if(code.floor && named){
+      const floor=addMonths(named, code.floor);
+      events.push([named,"Specified date on the vote"]);
+      events.push([floor,"Earliest release month under the vote floor"]);
+      let later="";
+      if(done && done.getTime()>floor.getTime()){
+        events.push([done,"Program completion, which is later than the floor"]);
+        later=`<p class="warn">Completion ${fmt(done)} is later than the floor. The later date controls. Release is still not automatic.</p>`;
+      } else if(done){
+        events.push([done,"Program completion"]);
+        later=`<p>Completion ${fmt(done)} is not later than the floor. The floor still controls.</p>`;
+      }
+      fiHtml=`<div class="k">Program floor</div><div class="big">${fmtMonth(floor)}</div><p>Count ${code.floor} months from the specified date on the vote, not from the day the family opened the mail, and not from the decision date unless that is the specified date.</p>${later}<p class="mono">Eligibility can still sit past this floor. FI-1 and FI-2 do not jump the statutory eligibility date.</p>`;
+    } else if(code.floor){
+      fiHtml=`<p class="warn">Enter the specified month. ${code.code} is ${code.floor} months from that date. Counting from today invents a release date.</p>`;
+    } else if(code.code==="FI-2" && named){
+      events.push([named,"FI-2 release month"]);
+      fiHtml=`<div class="k">Named release month</div><div class="big">${fmtMonth(named)}</div><p>That month is the vote. It is not a promise the certificate will be in hand on the first of the month, and it cannot precede eligibility.</p>`;
+    } else if(code.code==="FI-1"){
+      fiHtml=`<p>FI-1 releases when eligible. This clock cannot invent that date without the sentence-begin date, the statutory fraction, and whether good time counts.</p>`;
+    } else if(code.code==="FI-3R" || code.code==="FI-5" || code.code==="FI-6"){
+      fiHtml=`<p>No month-floor in the code. Release is after the program, and aftercare where the vote requires it. A completion date only marks that the program hurdle is done. It is not a release order.</p>`;
+      if(done){ events.push([done,"Program completion"]); }
+    }
+  }
+  $("fiMath").innerHTML=fiHtml;
+  const clock=$("clock");
+  if(!decision){ clock.innerHTML=`<p class="mono">The date on the denial controls. The date the letter was opened does not.</p>`; $("timeline").textContent="Enter a decision date."; return; }
+  events.push([decision,"Panel decision"]);
+  if(bucket==="sa"){
+    const drugNote = "November 6, 2026 §145.12(3): serve-all cannot be used if the projected release date is more than five years out, or more than one year out on the listed drug offenses (Health & Safety Code 481.115 Penalty Group 1, 481.1151, 481.116, 481.1161, 481.117, 481.118, 481.121).";
+    let check="";
+    if(proj){
+      const five=addYears(decision,5);
+      const one=addYears(decision,1);
+      events.push([proj,"Projected release or max expiration"]);
+      check=`<p>Projected date ${fmt(proj)}. Five-year mark ${fmt(five)}. One-year mark ${fmt(one)}.</p>`;
+      if(proj.getTime()>five.getTime()) check+=`<p class="bad">More than five years out. Serve-all is outside the November 2026 rule on the text retrieved.</p>`;
+      else check+=`<p class="mono">Inside five years. On a listed drug case, one year is the limit, not five. Pick the drug rule if that is the offense. The public vote page still recites the older split. [verify: low-confidence] if the file predates the rule change and the panel used the old text.</p>`;
+    }
+    clock.innerHTML=`<div class="k">No ordinary parole review</div><div class="big">No next NR date</div><p>SA is not a one-year set-off and not a five-year set-off. Mandatory supervision, if it still exists before the projected release date, is a separate track.</p><p class="mono">${drugNote}</p>${check}`;
+  } else if(bucket==="dms"){
+    const next=addYears(decision,1);
+    events.push([next,"DMS review resets"]);
+    clock.innerHTML=`<div class="k">Mandatory supervision denial</div><div class="big">${fmt(next)}</div><p>One year from the panel decision, per the vote-options page. This does not set the parole NR date. A 9D vote needs both 9D1 and 9D2.</p>`;
+  } else if(bucket==="drug"){
+    const w=windowFor(decision,5);
+    events.push([w.ann,"First anniversary"]);
+    events.push([w.earliest,"As soon as practicable after this month begins"]);
+    clock.innerHTML=`<div class="k">Listed drug offense</div><div class="big">${fmtMonth(w.earliest)}</div><p>§145.12(2)(B), November 6, 2026: the next review shall begin as soon as practicable after the first anniversary, ${fmt(w.ann)}. That clause does not authorize a two-to-five-year set-off.</p><p class="mono">Listed offenses: Health & Safety Code §481.115 involving Penalty Group 1, and §§481.1151, 481.116, 481.1161, 481.117, 481.118, 481.121. Government Code §508.141(g-1)(2) uses the same “as soon as practicable” language.</p>${letterCheck(letter,w.earliest,w.earliest,true)}`;
+    if(letter) events.push([letter,"Month printed on the letter"]);
+  } else if(bucket==="ten"){
+    const w=windowFor(decision,10);
+    events.push([w.ann,"First anniversary"]);
+    events.push([w.earliest,"Earliest month that begins after the first anniversary"]);
+    events.push([w.latest,"Last month that ends before the 10th anniversary"]);
+    clock.innerHTML=`<div class="k">Statute, not the November §145.12 text</div><div class="big">${fmtMonth(w.earliest)} to ${fmtMonth(w.latest)}</div><p class="warn">Government Code §508.141(g-1)(3) still says a reconsideration month for Penal Code §22.021, or a life sentence for a capital felony, begins after the first anniversary and ends before the 10th anniversary. The November 6, 2026 §145.12 text retrieved here does not restate that 10-year clause. §145.15 extraordinary-vote options sit in a figure that was not in the text. The letter controls. Do not treat a firm’s 3/5/7/10 menu as verified from this page. [verify: low-confidence]</p>${letterCheck(letter,w.earliest,w.latest,false)}`;
+    if(letter) events.push([letter,"Month printed on the letter"]);
+  } else {
+    const w=windowFor(decision,5);
+    events.push([w.ann,"First anniversary"]);
+    events.push([w.earliest,"Earliest month that begins after the first anniversary"]);
+    events.push([w.latest,"Last month that ends before the fifth anniversary"]);
+    clock.innerHTML=`<div class="k">Ordinary NR · §145.12(2)(A)</div><div class="big">${fmtMonth(w.earliest)} to ${fmtMonth(w.latest)}</div><p>The next review may be set at any date after the first anniversary, ${fmt(w.ann)}, and before the fifth anniversary, ${fmt(w.cap)}. “After the first anniversary” means the reconsideration month must begin after that date. “Before the fifth anniversary” means that month must end before that date. A one-year set-off is the floor, not the rule.</p><p class="mono">The Board’s public vote-options page still says annual review unless the offense is in §508.149(a) or a second- or third-degree injury under Penal Code §22.04. That description does not match the November 6, 2026 adopted rule. Use the letter, then the rule, not the stale webpage.</p>${letterCheck(letter,w.earliest,w.latest,false)}`;
+    if(letter) events.push([letter,"Month printed on the letter"]);
+  }
+  events.sort((a,b)=>a[0]-b[0]);
+  const seen=new Set();
+  $("timeline").innerHTML = events.filter(e=>{ const k=ymd(e[0])+"|"+e[1]; if(seen.has(k)) return false; seen.add(k); return true; }).map(e=>`<div class="ev"><div class="when">${fmt(e[0])}</div><div>${e[1]}</div></div>`).join("");
+}
+function letterCheck(letter, earliest, latest, drug){
+  if(!letter) return `<p class="mono">Enter the month on the letter to test it against the window.</p>`;
+  const start=monthStart(letter);
+  if(drug){
+    if(start.getTime()<earliest.getTime()) return `<p class="bad">${fmtMonth(letter)} begins before the first lawful month. A listed-drug set-off is not supposed to start before the anniversary window.</p>`;
+    if(start.getTime()>earliest.getTime()) return `<p class="warn">${fmtMonth(letter)} is later than “as soon as practicable after the first anniversary.” The rule does not define that phrase in days. The letter still controls until a special review actually moves it.</p>`;
+    return `<p class="ok">${fmtMonth(letter)} is the first month after the anniversary. That matches the drug clause.</p>`;
+  }
+  if(start.getTime()<earliest.getTime() || start.getTime()>latest.getTime()) return `<p class="bad">${fmtMonth(letter)} is outside the calculated window, ${fmtMonth(earliest)} through ${fmtMonth(latest)}. That is a rule problem, not a calendar trick. Special review under §145.17 is the narrow path, and it is not a family appeal.</p>`;
+  return `<p class="ok">${fmtMonth(letter)} sits inside the calculated window.</p>`;
+}
+renderCodes();
+["code","named","done","decision","bucket","letterMonth","proj"].forEach(id=>$(id).addEventListener("input",draw));
+$("bucket").addEventListener("change",draw);
+draw();
+</script>
+</body>
+</html>
