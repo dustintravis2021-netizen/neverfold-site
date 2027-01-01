@@ -3,6 +3,7 @@ import { useState } from "react";
 import { ToolStage } from "@/components/nfm/tool-stage";
 import { ParoleCalculators } from "@/components/nfm/parole-calculators";
 import { ParoleDecoder } from "@/components/nfm/parole-decoder";
+import { SetoffClock } from "@/components/nfm/setoff-clock";
 import { TOOLS } from "@/lib/nfm/catalog";
 import { HEARING_SCRIPTS, PAROLE_CODES, TRAFFIC } from "@/lib/nfm/shelf";
 import { PAROLE_FY } from "@/lib/nfm/parole-rate";
@@ -71,7 +72,7 @@ function ToolsPage() {
         </div>
       </div>
 
-      <ToolStage key={open} toolId={open} />
+      {open === "setoff" ? <SetoffClock /> : <ToolStage key={open} toolId={open} />}
 
       {open === "parole" && (
         <>
