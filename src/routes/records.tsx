@@ -25,8 +25,12 @@ export const Route = createFileRoute("/records")({
 const REGISTRY = "https://publicsite.dps.texas.gov/SexOffenderRegistry";
 
 function NamesPage() {
-  const { view: initialView } = Route.useSearch();
-  const [view, setView] = useState<View>(initialView ?? "ROLL");
+  const { view: searchView } = Route.useSearch();
+  const navigate = Route.useNavigate();
+  const view = searchView ?? "ROLL";
+  const setView = (next: View) => {
+    void navigate({ search: { view: next } });
+  };
   const sexCount = ROLL.filter((r) => isQuarantined(r.detail)).length;
 
   return (

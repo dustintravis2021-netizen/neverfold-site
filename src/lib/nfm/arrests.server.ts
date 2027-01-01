@@ -11,6 +11,7 @@ import {
 import { ARREST_SNAPSHOT } from "./arrests-snapshot";
 
 const REVALIDATE_MS = 3 * 60 * 60 * 1000;
+const LIVE_BUDGET_MS = 2000;
 
 let cache: { at: number; feed: ArrestFeed } | null = null;
 let inflight: Promise<ArrestFeed> | null = null;
@@ -48,9 +49,7 @@ async function fetchLiveFeed(): Promise<ArrestFeed> {
   };
 }
 
-export async function loadRecentArrests(): Promise<ArrestFeed> {
-  const now = Date.now();
-  if (cache && now - cache.at < REVALIDATE_MS) return cache.feed;
+function refreshLive(): Promise<ArrestFeed> {
   if (inflight) return inflight;
 
   inflight = (async () => {
@@ -59,7 +58,7 @@ export async function loadRecentArrests(): Promise<ArrestFeed> {
       cache = { at: Date.now(), feed };
       return feed;
     } catch {
-      const feed = snapshotFeed();
+      const feed = cache?.feed ?? snapshotFeed();
       cache = { at: Date.now(), feed };
       return feed;
     } finally {
@@ -68,4 +67,24 @@ export async function loadRecentArrests(): Promise<ArrestFeed> {
   })();
 
   return inflight;
+}
+
+export async function loadRecentArrests(): Promise<ArrestFeed> {
+  const now = Date.now();
+  if (cache && now - cache.at < REVALIDATE_MS) return cache.feed;
+
+  // A stale cache can be shown immediately while the feed refreshes.
+  if (cache) {
+    void refreshLive();
+    return cache.feed;
+  }
+
+  // Cold start: do not hold the homepage for the full RSS timeout.
+  const live = refreshLive();
+  return await Promise.race([
+    live,
+    new Promise<ArrestFeed>((resolve) => {
+      setTimeout(() => resolve(snapshotFeed()), LIVE_BUDGET_MS);
+    }),
+  ]);
 }
