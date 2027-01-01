@@ -1057,3 +1057,17 @@ body { background-image: radial-gradient(ellipse at 10% 10%, #49647d0a, transpar
 .plea-stat-grid p, .plea-statistics > p { font-size: 12px; line-height: 1.8; color: var(--color-muted); }
 .plea-statistics > a { font-size: 11px; }
 @media (max-width: 650px) { .plea-stat-grid { grid-template-columns: 1fr; gap: 20px; } }
+
+.quick-tools { padding: 24px; border: 1px solid var(--color-line); border-radius: 16px; background: color-mix(in srgb, var(--color-surface) 85%, transparent); }
+.quick-tools-title { display: flex; gap: 20px; align-items: baseline; flex-wrap: wrap; margin-bottom: 20px; }
+.quick-tools-title > span { font: 9px var(--font-mono); color: var(--color-amber); letter-spacing: .1em; }
+.quick-tools-title > strong { font: 500 22px var(--font-display); letter-spacing: -.03em; }
+.quick-tools-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.quick-tools-grid > a { display: grid; gap: 10px; align-content: start; min-height: 100px; padding: 18px; background: #ffffff03; border: 1px solid var(--color-line); border-radius: 10px; color: var(--color-ink); }
+.quick-tools-grid > a:hover { background: #91b5d20d; border-color: var(--color-amber); text-decoration: none; }
+.quick-tools-grid strong { display: flex; justify-content: space-between; gap: 12px; font-size: 14px; font-weight: 500; }
+.quick-tools-grid strong > span { color: var(--color-amber); }
+.quick-tools-grid a > span, .quick-tools > p { font-size: 11px; line-height: 1.7; color: var(--color-muted); }
+.quick-tools > p { margin-bottom: 0; }
+@media (max-width: 850px) { .quick-tools-grid { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 520px) { .quick-tools-grid { grid-template-columns: 1fr; } }

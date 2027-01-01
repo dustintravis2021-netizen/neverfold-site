@@ -1,3 +1,4 @@
+import { QuickTools } from "@/components/nfm/quick-tools";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ToolStage } from "@/components/nfm/tool-stage";
 import { MISSIONS, skuById } from "@/lib/nfm/catalog";
@@ -63,6 +64,8 @@ function StartPage() {
           </div>
         </div>
       </header>
+
+      <QuickTools />
 
       <section className="plea-statistics" aria-labelledby="plea-stats-title">
         <div className="eyebrow">THE BIGGER PICTURE / FEDERAL SENTENCING · FY 2024</div>

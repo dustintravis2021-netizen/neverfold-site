@@ -1,3 +1,4 @@
+import { QuickTools } from "@/components/nfm/quick-tools";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useState } from "react";
 import { ToolStage } from "@/components/nfm/tool-stage";
@@ -36,6 +37,7 @@ function ToolsPage() {
           Find a deadline, prepare a letter, or understand a parole decision. Choose a tool below.
         </p>
       </header>
+      <QuickTools />
       <div className="tools-feature">
         <div>
           <span className="eyebrow">PAROLE / FI CODES &amp; REVIEW DATES</span>
