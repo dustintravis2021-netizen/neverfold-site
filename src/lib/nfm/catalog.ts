@@ -75,6 +75,7 @@ export const TOOLS: ToolDef[] = [
   { id: "etiquette", group: "05 · The courtroom", label: "When your name is called", sku: "TX-01", cta: "Texas Flagship → TX-01 ($29)" },
   { id: "checklist", group: "05 · The courtroom", label: "What is in the folder", sku: "TX-01", cta: "Texas Flagship → TX-01 ($29)" },
   { id: "parole", group: "06 · After the sentence", label: "Parole eligibility sketch", sku: "TX-07", cta: "Inside Edition — parole, back-time, writs → TX-07 ($29)" },
+  { id: "traffic", group: "01 · The stop", label: "Speeding & traffic tickets", sku: "TX-02", cta: "Texas Criminal & Traffic → TX-02 ($29)" },
 ];
 
 export function skuById(id: string) {

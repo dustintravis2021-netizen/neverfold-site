@@ -2,7 +2,7 @@ import { pageSeo } from "@/lib/nfm/seo";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ToolStage } from "@/components/nfm/tool-stage";
 import { TOOLS } from "@/lib/nfm/catalog";
-import { HEARING_SCRIPTS, PAROLE_CODES, TRAFFIC } from "@/lib/nfm/shelf";
+import { HEARING_SCRIPTS, PAROLE_CODES } from "@/lib/nfm/shelf";
 
 export const Route = createFileRoute("/tools")({
   head: () => pageSeo("/tools"),
@@ -31,9 +31,9 @@ function ToolsPage() {
           A little help with the paperwork.
         </h1>
         <p className="muted">
-          Choose a subject, then a tool. Have your notice or court order nearby so you can enter
-          the dates as written. These are starting points for organizing questions, not a
-          substitute for checking the rules that apply to your case.
+          Choose a subject, then a tool. Have your notice or court order nearby so you can enter the
+          dates as written. These are starting points for organizing questions, not a substitute for
+          checking the rules that apply to your case.
         </p>
       </div>
 
@@ -74,19 +74,9 @@ function ToolsPage() {
       <ToolStage key={open} toolId={open} />
 
       {active.group.startsWith("02") && (
-        <section className="stack">
-          <div className="eyebrow">If the paper is only a ticket</div>
-          {TRAFFIC.map((t) => (
-            <article key={t.id} className="panel">
-              <div className="between">
-                <strong>{t.label}</strong>
-                <span className="badge badge-amber">{t.fine}</span>
-              </div>
-              <div className="muted">Insurance: {t.insurance}</div>
-              <p style={{ margin: "6px 0 0" }}>{t.move}</p>
-            </article>
-          ))}
-        </section>
+        <Link className="btn" to="/tools" search={{ tool: "traffic" }}>
+          Only a traffic ticket? Open the ticket reference →
+        </Link>
       )}
 
       {active.group.startsWith("05") && (
@@ -113,7 +103,8 @@ function ToolsPage() {
             ))}
           </div>
           <p className="muted" style={{ marginBottom: 0 }}>
-            Reasons, warrants, and the appeal clock are on the <Link to="/inside">inside desk</Link>.
+            Reasons, warrants, and the appeal clock are on the <Link to="/inside">inside desk</Link>
+            .
           </p>
         </section>
       )}

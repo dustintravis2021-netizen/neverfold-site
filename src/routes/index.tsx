@@ -1,6 +1,7 @@
 import { useEffect, useRef } from "react";
 import { pageSeo } from "@/lib/nfm/seo";
 import { createFileRoute, Link } from "@tanstack/react-router";
+import { StreetWire } from "@/components/nfm/street-wire";
 import { ResearchFile } from "@/components/nfm/research-file";
 import { PreparationDesk } from "@/components/nfm/preparation-desk";
 import { ToolStage } from "@/components/nfm/tool-stage";
@@ -46,18 +47,16 @@ function StartPage() {
         <div className="lead home-intro">
           <div className="eyebrow">Never Fold Media · Texas · not a law firm</div>
           <div className="home-edition">
-            Independent perspective <span aria-hidden="true">/</span> Texas research desk
+            Independent. Unfiltered. <span aria-hidden="true">/</span> West Texas roots.
           </div>
           <h1 className="hero-title display" id="home-heading">
-            Read between
+            THE STREETS TALK.
             <br />
-            the filings.
-            <br />
-            <em>Follow the paper.</em>
+            <em>READ THE RECORD.</em>
           </h1>
           <p>
-            The notice. The rule. The record behind it. Look past the headline and into the
-            paperwork—with Texas reference tools, working notes and questions worth asking.
+            A ticket. A case. Someone inside. Get past the noise with Texas reference tools, felony
+            records and a closer look at the paperwork.
           </p>
           <div className="home-actions">
             <a className="btn btn-amber" href="#choose-fight">
@@ -68,11 +67,36 @@ function StartPage() {
             </Link>
           </div>
           <p className="home-reassurance muted">
-            Public material. Independent perspective. Free research tools.
+            No fake leaks. No made-up live alerts. Public sources. Free tools.
           </p>
         </div>
         <ResearchFile />
       </header>
+
+      <nav className="street-entries" aria-label="Find your starting point">
+        <Link to="/tools" search={{ tool: "traffic" }}>
+          <span className="street-entry-code">01 / THE TICKET</span>
+          <strong>GOT A TICKET.</strong>
+          <span>Speeding & traffic reference ↗</span>
+        </Link>
+        <a href="#choose-fight">
+          <span className="street-entry-code">02 / THE CASE</span>
+          <strong>GOT A CASE.</strong>
+          <span>Open the working dossier ↓</span>
+        </a>
+        <Link to="/family">
+          <span className="street-entry-code">03 / COUNTY JAIL</span>
+          <strong>SOMEONE IN JAIL.</strong>
+          <span>Booking & family resources ↗</span>
+        </Link>
+        <Link to="/inside">
+          <span className="street-entry-code">04 / THE INSIDE</span>
+          <strong>SOMEONE IN PRISON.</strong>
+          <span>Prison, appeal & parole resources ↗</span>
+        </Link>
+      </nav>
+
+      <StreetWire />
 
       <section className="stack mission-section" aria-labelledby="choose-fight">
         <div className="section-heading">

@@ -1095,3 +1095,58 @@ tr.quar td { background: color-mix(in srgb, var(--color-crimson) 12%, var(--colo
   .research-file-content { padding-inline: 16px; }
   .home-workspace .home-experience .hero-title { font-size: clamp(36px, 9vw, 54px) !important; }
 }
+
+
+/* Independent street-paper edition: hard rules, oversized ink and open records. */
+.home-workspace .home-experience .hero-title {
+  font-family: var(--font-display);
+  font-size: clamp(64px, 8.4vw, 106px);
+  font-weight: 400;
+  letter-spacing: -.025em;
+  line-height: .92;
+  max-width: 12ch;
+  text-wrap: initial;
+}
+.home-workspace .home-experience .hero-title em { display: inline; color: var(--color-amber); font-style: normal; }
+.home-edition { border-left: 3px solid #b53b3e; padding-left: 10px; font-size: 10px; line-height: 1.8; }
+.street-entries { display: grid; gap: 1px; border: 1px solid var(--color-line-strong); background: var(--color-line-strong); }
+.street-entries > a { display: flex; flex-direction: column; gap: 12px; padding: 22px 16px; min-width: 0; background: var(--color-surface); color: var(--color-ink); }
+.street-entries > a:hover { background: var(--color-surface-2); text-decoration: none; }
+.street-entry-code { font: 10px var(--font-mono); color: var(--color-muted); letter-spacing: .05em; }
+.street-entries strong { font: 30px/.98 var(--font-display); letter-spacing: .025em; }
+.street-entries > a > :last-child { font-size: 12px; color: var(--color-amber); }
+.street-wire { border: 1px solid var(--color-line-strong); border-top: 4px solid #a83236; background: var(--color-surface); }
+.wire-header { display: flex; flex-wrap: wrap; gap: 16px; align-items: center; justify-content: space-between; padding: 24px 20px; }
+.page .wire-header h2 { font: 42px/.98 var(--font-display); text-transform: uppercase; letter-spacing: .015em; margin: 10px 0 0; }
+.wire-status { padding: 8px 10px; border: 1px solid var(--color-line-strong); font: 9px/1.6 var(--font-mono); color: var(--color-muted); }
+.wire-channels { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-block: 1px solid var(--color-line-strong); }
+.wire-channels button { min-height: 52px; background: var(--color-bg); color: var(--color-muted); border: 0; border-right: 1px solid var(--color-line); border-bottom: 3px solid transparent; padding: 12px 6px; font: 10px/1.6 var(--font-mono); }
+.wire-channels button:last-child { border-right: 0; }
+.wire-channels button[aria-pressed="true"] { background: var(--color-surface-2); color: var(--color-ink); border-bottom-color: #b53b3e; }
+.wire-content { padding: 24px 20px; }
+.wire-split { display: grid; gap: 24px; }
+.page .wire-content h3 { font: 30px/1.1 Georgia, serif; margin: 12px 0; }
+.wire-content p { font-size: 14px; line-height: 1.75; max-width: 60ch; margin: 0 0 16px; }
+.wire-filter { display: grid; gap: 8px; font: 11px var(--font-mono); margin: 20px 0 12px; }
+.wire-filter select { width: 100%; min-height: 44px; font: 13px var(--font-sans); }
+.wire-counts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin: 0 0 16px; border-block: 1px solid var(--color-line-strong); }
+.wire-counts > div { display: flex; flex-direction: column-reverse; justify-content: end; gap: 10px; padding: 18px 8px; border-right: 1px solid var(--color-line); }
+.wire-counts > div:last-child { border-right: 0; }
+.wire-counts dd { font: 50px/1 var(--font-display); color: var(--color-amber); margin: 0; }
+.wire-counts dt { font: 10px/1.7 var(--font-mono); color: var(--color-muted); }
+.wire-content .wire-caveat { font-size: 11px; color: var(--color-muted); line-height: 1.75; }
+.wire-text-link { display: inline-flex; align-items: center; min-height: 44px; font-size: 13px; padding-block: 8px; }
+.scanner-links { display: grid; align-content: start; }
+.scanner-links > a { display: flex; gap: 16px; justify-content: space-between; align-items: center; min-height: 76px; padding: 16px 0; border-top: 1px solid var(--color-line-strong); font-size: 16px; }
+.scanner-links > a:last-child { border-bottom: 1px solid var(--color-line-strong); margin-bottom: 14px; }
+.scanner-links small { display: block; margin-top: 5px; font: 10px/1.8 var(--font-mono); color: var(--color-muted); }
+@media (min-width: 760px) {
+  .street-entries { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .wire-split { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 40px; }
+  .wire-content { padding: 28px; }
+}
+@media (min-width: 1080px) { .street-entries { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+@media (max-width: 759px) {
+  .home-workspace .home-experience .hero-title { font-size: clamp(56px, 13.7vw, 86px) !important; }
+  .wire-content, .wire-header { padding-inline: 14px; }
+}
