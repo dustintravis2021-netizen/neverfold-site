@@ -23,6 +23,17 @@ function StartPage() {
         </p>
       </header>
 
+      <figure className="book-quote book-quote-lead">
+        <div className="eyebrow">From the book / Not a pep talk</div>
+        <blockquote>“you don’t need permission to be competent.”</blockquote>
+        <figcaption>
+          — Dustin Anthony Travis, <cite>The Manual No One Wanted You to Read</cite> · Introduction
+        </figcaption>
+        <Link className="btn btn-amber" to="/store">
+          Explore the books →
+        </Link>
+      </figure>
+
       <div className="missions" id="fights">
         {MISSIONS.map((m, i) => {
           const sku = skuById(m.sku);
@@ -54,39 +65,85 @@ function StartPage() {
       <section className="deck-2">
         <article className="panel edge-crimson">
           <div className="t-lbl">Inside</div>
-          <h2 className="display" style={{ fontSize: 30, margin: "4px 0" }}>In the bunk.</h2>
+          <h2 className="display" style={{ fontSize: 30, margin: "4px 0" }}>
+            In the bunk.
+          </h2>
           <p className="muted">
-            {inside?.title}. Paperback, mailed by the publisher to the jail or prison. Not from a relative.
+            {inside?.title}. Paperback, mailed by the publisher to the jail or prison. Not from a
+            relative.
           </p>
           {inside && (
-            <button type="button" className="btn btn-amber btn-sm" onClick={() => nfm.addSku(inside.id)}>
+            <button
+              type="button"
+              className="btn btn-amber btn-sm"
+              onClick={() => nfm.addSku(inside.id)}
+            >
               Add · ${inside.price}
             </button>
           )}
         </article>
         <article className="panel edge-amber">
           <div className="t-lbl">Outside</div>
-          <h2 className="display" style={{ fontSize: 30, margin: "4px 0" }}>Tonight, on a phone.</h2>
+          <h2 className="display" style={{ fontSize: 30, margin: "4px 0" }}>
+            Tonight, on a phone.
+          </h2>
           <p className="muted">
-            {flagship?.title}. For the person who can still buy, run the clock, and order the inside copy.
+            {flagship?.title}. For the person who can still buy, run the clock, and order the inside
+            copy.
           </p>
           {flagship && (
-            <button type="button" className="btn btn-amber btn-sm" onClick={() => nfm.addSku(flagship.id)}>
+            <button
+              type="button"
+              className="btn btn-amber btn-sm"
+              onClick={() => nfm.addSku(flagship.id)}
+            >
               Add · ${flagship.price}
             </button>
           )}
         </article>
       </section>
 
+      <section className="book-quote-section" aria-labelledby="book-voices-heading">
+        <div className="eyebrow">In the author’s words</div>
+        <h2 id="book-voices-heading" className="display">
+          Paper. Discipline. A record that stays.
+        </h2>
+        <div className="book-quote-grid">
+          <figure className="book-quote">
+            <blockquote>“You’re not powerless. You’re outnumbered. That’s different.”</blockquote>
+            <figcaption>
+              — Dustin Anthony Travis, <cite>The Manual No One Wanted You to Read</cite> · The paper
+              war
+            </figcaption>
+          </figure>
+          <figure className="book-quote">
+            <blockquote>“they can hold a body. they cannot hold a record forever.”</blockquote>
+            <figcaption>
+              — Dustin Anthony Travis, <cite>The Manual No One Wanted You to Read</cite> · Final
+              strike
+            </figcaption>
+          </figure>
+        </div>
+        <p className="muted book-quote-note">
+          The author’s perspective on knowledge, discipline and documentation. Educational
+          commentary, not a promise about any case outcome.
+        </p>
+        <Link className="btn" to="/store">
+          Read more from Never Fold →
+        </Link>
+      </section>
+
       <section className="panel">
         <div className="eyebrow">Why the books exist</div>
         <p>
-          Justice is not the product. Speed is. Pleas in, fees out. The other side already has the paper.
-          These manuals hand it back so you can fight the case, beat the date, and make the hearing.
+          Justice is not the product. Speed is. Pleas in, fees out. The other side already has the
+          paper. These manuals hand it back so you can fight the case, beat the date, and make the
+          hearing.
         </p>
         <p className="muted" style={{ marginBottom: 0 }}>
-          If a lawyer will actually fight, hand them the book. If the one you were given is walking you to
-          a plea, the book is how you go in yourself. Nothing here says hide, lie, or break the law.
+          If a lawyer will actually fight, hand them the book. If the one you were given is walking
+          you to a plea, the book is how you go in yourself. Nothing here says hide, lie, or break
+          the law.
         </p>
       </section>
 
@@ -94,7 +151,9 @@ function StartPage() {
         <Link to="/inside">Prison, parole, revocation</Link>
         <Link to="/family">Family desk</Link>
         <Link to="/intel">Courthouses</Link>
-        <Link to="/tools" search={{ tool: "art17151" }}>Clocks and tickets</Link>
+        <Link to="/tools" search={{ tool: "art17151" }}>
+          Clocks and tickets
+        </Link>
         <Link to="/portal">Run your paper · $49</Link>
         <Link to="/records">Ranges</Link>
       </nav>
@@ -135,11 +194,20 @@ function Lane() {
             The clock below is free so you don't miss tonight. The book is the rest of the fight.
           </p>
           <div className="row">
-            {sku.live && sku.url ? (<><button type="button" className="btn btn-amber" onClick={() => nfm.addSku(sku.id)}>
-              Add to pack
-            </button>
-            <a className="btn" href={sku.url} target="_blank" rel="noreferrer">
-              Buy now</a></>) : (<span className="btn" aria-disabled="true">Coming soon</span>)}
+            {sku.live && sku.url ? (
+              <>
+                <button type="button" className="btn btn-amber" onClick={() => nfm.addSku(sku.id)}>
+                  Add to pack
+                </button>
+                <a className="btn" href={sku.url} target="_blank" rel="noreferrer">
+                  Buy now
+                </a>
+              </>
+            ) : (
+              <span className="btn" aria-disabled="true">
+                Coming soon
+              </span>
+            )}
           </div>
         </div>
       )}
@@ -202,12 +270,16 @@ function Lane() {
         </div>
       )}
 
-      {mission.id !== "debt" && mission.id !== "family" && mission.id !== "eviction" && mission.id !== "probate" && due && (
-        <div className="readout">
-          <span className="t-lbl">{mission.clock}</span>
-          <strong>{fmtDate(due)}</strong>
-        </div>
-      )}
+      {mission.id !== "debt" &&
+        mission.id !== "family" &&
+        mission.id !== "eviction" &&
+        mission.id !== "probate" &&
+        due && (
+          <div className="readout">
+            <span className="t-lbl">{mission.clock}</span>
+            <strong>{fmtDate(due)}</strong>
+          </div>
+        )}
 
       {mission.tools.map((id) => (
         <ToolStage key={id} toolId={id} />
@@ -225,9 +297,18 @@ function Lane() {
 
 function FamilyScript() {
   const steps = [
-    ["At the door", "Ask for the name, the agency ID, and a card. Write all three down before you say anything else."],
-    ["The talk", "Calm and short. You do not have to invite them in. You do not have to guess at their questions."],
-    ["On paper", "If they want something from you, ask for it in writing. A conversation on the porch is not a record."],
+    [
+      "At the door",
+      "Ask for the name, the agency ID, and a card. Write all three down before you say anything else.",
+    ],
+    [
+      "The talk",
+      "Calm and short. You do not have to invite them in. You do not have to guess at their questions.",
+    ],
+    [
+      "On paper",
+      "If they want something from you, ask for it in writing. A conversation on the porch is not a record.",
+    ],
   ];
   return (
     <div className="stack">
