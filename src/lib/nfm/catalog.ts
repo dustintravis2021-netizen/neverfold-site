@@ -51,7 +51,7 @@ export const SKUS: Sku[] = [
   {
     id: "PORTAL-01",
     type: "SINGLE",
-    title: "Case Portal — one matter, full workup",
+    title: "Case Portal \u2014 one matter, full workup",
     price: 49,
     tag: "PORTAL",
     url: "",
@@ -61,20 +61,21 @@ export const SKUS: Sku[] = [
 ];
 
 export const TOOLS: ToolDef[] = [
-  { id: "rights-card", group: "01 · The stop", label: "What to say, and how to record", sku: "TX-02", cta: "Texas Criminal & Traffic → TX-02 ($29)" },
-  { id: "alr15", group: "02 · The clock", label: "ALR 15-day DWI clock", sku: "TX-02", cta: "Texas Criminal & Traffic → TX-02 ($29)" },
-  { id: "art17151", group: "02 · The clock", label: "Art. 17.151 bond clock", sku: "TX-02", cta: "Texas Criminal & Traffic → TX-02 ($29)" },
-  { id: "trcp99b", group: "02 · The clock", label: "TRCP 99(b) answer", sku: "TX-04", cta: "Texas Civil & Debt → TX-04 ($29)" },
-  { id: "pia10", group: "02 · The clock", label: "Texas PIA 10-day clock", sku: "TX-01", cta: "Texas Flagship → TX-01 ($29)" },
-  { id: "bond-cost", group: "03 · The money", label: "Bond cost", sku: "TX-02", cta: "Texas Criminal & Traffic → TX-02 ($29)" },
-  { id: "enhancement", group: "03 · The money", label: "§ 12.42 enhancement", sku: "TX-02", cta: "Texas Criminal & Traffic → TX-02 ($29)" },
-  { id: "sol", group: "03 · The money", label: "Limitations", sku: "BND-TX", cta: "Full Texas Docket Arsenal → BND-TX ($149)" },
-  { id: "case-locker", group: "04 · The paper", label: "Case locker", sku: "VLT-01", cta: "Motion Vault: Criminal & Bond → VLT-01 ($39)" },
-  { id: "pia-letter", group: "04 · The paper", label: "PIA letter", sku: "TX-01", cta: "Texas Flagship → TX-01 ($29)" },
-  { id: "templates", group: "04 · The paper", label: "Blank filings", sku: "VLT-03", cta: "Motion Vault: Civil & Discovery → VLT-03 ($39)" },
-  { id: "etiquette", group: "05 · The courtroom", label: "When your name is called", sku: "TX-01", cta: "Texas Flagship → TX-01 ($29)" },
-  { id: "checklist", group: "05 · The courtroom", label: "What is in the folder", sku: "TX-01", cta: "Texas Flagship → TX-01 ($29)" },
-  { id: "parole", group: "06 · After the sentence", label: "Parole eligibility sketch", sku: "TX-07", cta: "Inside Edition — parole, back-time, writs → TX-07 ($29)" },
+  { id: "rights-card", group: "01 \u00b7 The stop", label: "What to say, and how to record", sku: "TX-02", cta: "Texas Criminal & Traffic \u2192 TX-02 ($29)" },
+  { id: "alr15", group: "02 \u00b7 The clock", label: "ALR 15-day DWI clock", sku: "TX-02", cta: "Texas Criminal & Traffic \u2192 TX-02 ($29)" },
+  { id: "art17151", group: "02 \u00b7 The clock", label: "Art. 17.151 bond clock", sku: "TX-02", cta: "Texas Criminal & Traffic \u2192 TX-02 ($29)" },
+  { id: "trcp99b", group: "02 \u00b7 The clock", label: "TRCP 99(b) answer", sku: "TX-04", cta: "Texas Civil & Debt \u2192 TX-04 ($29)" },
+  { id: "pia10", group: "02 \u00b7 The clock", label: "Texas PIA 10-day clock", sku: "TX-01", cta: "Texas Flagship \u2192 TX-01 ($29)" },
+  { id: "bond-cost", group: "03 \u00b7 The money", label: "Bond cost", sku: "TX-02", cta: "Texas Criminal & Traffic \u2192 TX-02 ($29)" },
+  { id: "enhancement", group: "03 \u00b7 The money", label: "\u00a7 12.42 enhancement", sku: "TX-02", cta: "Texas Criminal & Traffic \u2192 TX-02 ($29)" },
+  { id: "sol", group: "03 \u00b7 The money", label: "Limitations", sku: "BND-TX", cta: "Full Texas Docket Arsenal \u2192 BND-TX ($149)" },
+  { id: "case-locker", group: "04 \u00b7 The paper", label: "Case locker", sku: "VLT-01", cta: "Motion Vault: Criminal & Bond \u2192 VLT-01 ($39)" },
+  { id: "pia-letter", group: "04 \u00b7 The paper", label: "PIA letter", sku: "TX-01", cta: "Texas Flagship \u2192 TX-01 ($29)" },
+  { id: "templates", group: "04 \u00b7 The paper", label: "Blank filings", sku: "VLT-03", cta: "Motion Vault: Civil & Discovery \u2192 VLT-03 ($39)" },
+  { id: "etiquette", group: "05 \u00b7 The courtroom", label: "When your name is called", sku: "TX-01", cta: "Texas Flagship \u2192 TX-01 ($29)" },
+  { id: "checklist", group: "05 \u00b7 The courtroom", label: "What is in the folder", sku: "TX-01", cta: "Texas Flagship \u2192 TX-01 ($29)" },
+  { id: "parole", group: "06 \u00b7 After the sentence", label: "Parole eligibility sketch", sku: "TX-07", cta: "Inside Edition \u2014 parole, back-time, writs \u2192 TX-07 ($29)" },
+  { id: "setoff", group: "06 \u00b7 After the sentence", label: "FI decoder and set-off clock", sku: "TX-07", cta: "Inside Edition \u2014 parole, back-time, writs \u2192 TX-07 ($29)" },
 ];
 
 export function skuById(id: string) {
@@ -176,7 +177,7 @@ export const MISSIONS: {
 ];
 
 export const RECORDS = [
-  { case_number: "26-1410-CR", court: "358th Dist.", charge: "Possession of Controlled Substance PG 1 (4g–200g)", charge_category: "DRUG_OFFENSE", disposition: "CONVICTED", years: 4.5, quarantined: false, sku: "TX-02" },
+  { case_number: "26-1410-CR", court: "358th Dist.", charge: "Possession of Controlled Substance PG 1 (4g\u2013200g)", charge_category: "DRUG_OFFENSE", disposition: "CONVICTED", years: 4.5, quarantined: false, sku: "TX-02" },
   { case_number: "26-1399-CR", court: "161st Dist.", charge: "Unlawful Possession of Firearm by Felon", charge_category: "WEAPONS_FIREARM", disposition: "PENDING", years: null, quarantined: false, sku: "TX-01" },
   { case_number: "26-1372-CR", court: "70th Dist.", charge: "Possession of Stolen Property / Theft", charge_category: "PROPERTY_THEFT", disposition: "ACQUITTED", years: 0, quarantined: false, sku: "TX-02" },
   { case_number: "26-1350-CR", court: "244th Dist.", charge: "Aggravated Sexual Assault (Ch. 22)", charge_category: "SEX_OFFENSE", disposition: "CONVICTED", years: 25, quarantined: true, sku: null },
@@ -191,33 +192,33 @@ export const RANGE_DATA = {
 } as const;
 
 export const CIVIL_ROWS = [
-  { type: "FORECLOSURE", county: "Ector County", id: "NT-2026-0412", summary: "Sample Trustee Sale Notice — Odessa TX", date: "2027-01-05", note: "Tex. Prop. Code § 51.002 (21-day notice / 1st Tue)", sku: "TX-05" },
-  { type: "BANKRUPTCY", county: "W.D. Tex. (Midland-Odessa)", id: "7:26-bk-70114", summary: "Sample Ch. 13 Voluntary Petition", date: "2026-12-21", note: "11 U.S.C. § 362 Automatic Stay", sku: "TX-04" },
+  { type: "FORECLOSURE", county: "Ector County", id: "NT-2026-0412", summary: "Sample Trustee Sale Notice \u2014 Odessa TX", date: "2027-01-05", note: "Tex. Prop. Code \u00a7 51.002 (21-day notice / 1st Tue)", sku: "TX-05" },
+  { type: "BANKRUPTCY", county: "W.D. Tex. (Midland-Odessa)", id: "7:26-bk-70114", summary: "Sample Ch. 13 Voluntary Petition", date: "2026-12-21", note: "11 U.S.C. \u00a7 362 Automatic Stay", sku: "TX-04" },
   { type: "EVICTION", county: "Ector JP Pct. 2", id: "JP2-26-0881", summary: "Sample Forcible Detainer Filing", date: "2026-12-19", note: "Tex. Prop. Code Ch. 24 / 5-day appeal", sku: "TX-04" },
   { type: "CH59", county: "Ector County", id: "26-CV-0912", summary: "Sample Ch. 59 Seized Currency Notice", date: "2026-12-15", note: "TRCP 99(b) Monday-after-20-days answer", sku: "TX-04" },
 ] as const;
 
 export const MOVES = [
-  { caseNo: "26-1410-CR", kind: "BOND CHANGE", detail: "Sample diff · bond figure moved. Not a live clerk feed.", at: "2026-12-22" },
-  { caseNo: "26-1315-CR", kind: "DISMISSAL", detail: "Sample diff · nolle / no-bill kept separate from acquittal.", at: "2026-12-18" },
-  { caseNo: "26-1372-CR", kind: "ACQUITTAL", detail: "Sample diff · not guilty is not a dismissal.", at: "2026-12-12" },
-  { caseNo: "NT-2026-0412", kind: "NOTICE", detail: "Sample civil distress · trustee sale notice dated.", at: "2026-12-26" },
+  { caseNo: "26-1410-CR", kind: "BOND CHANGE", detail: "Sample diff \u00b7 bond figure moved. Not a live clerk feed.", at: "2026-12-22" },
+  { caseNo: "26-1315-CR", kind: "DISMISSAL", detail: "Sample diff \u00b7 nolle / no-bill kept separate from acquittal.", at: "2026-12-18" },
+  { caseNo: "26-1372-CR", kind: "ACQUITTAL", detail: "Sample diff \u00b7 not guilty is not a dismissal.", at: "2026-12-12" },
+  { caseNo: "NT-2026-0412", kind: "NOTICE", detail: "Sample civil distress \u00b7 trustee sale notice dated.", at: "2026-12-26" },
 ] as const;
 
 export const ENHANCE: Record<string, string[]> = {
-  SJF: ["180d–2y", "2–10y (F3)", "2–20y (F2)"],
-  F3: ["2–10y", "2–20y (F2)", "25–99y / Life"],
-  F2: ["2–20y", "5–99y / Life (F1)", "25–99y / Life"],
-  F1: ["5–99y / Life", "15–99y / Life", "25–99y / Life"],
+  SJF: ["180d\u20132y", "2\u201310y (F3)", "2\u201320y (F2)"],
+  F3: ["2\u201310y", "2\u201320y (F2)", "25\u201399y / Life"],
+  F2: ["2\u201320y", "5\u201399y / Life (F1)", "25\u201399y / Life"],
+  F1: ["5\u201399y / Life", "15\u201399y / Life", "25\u201399y / Life"],
 };
 
 export const STATUTORY = [
-  { level: "Class B", range: "0–180 days · fine ≤ $2,000" },
-  { level: "Class A", range: "0–1 year · fine ≤ $4,000" },
-  { level: "State jail", range: "180 days–2 years · fine ≤ $10,000" },
-  { level: "3rd degree", range: "2–10 years · fine ≤ $10,000" },
-  { level: "2nd degree", range: "2–20 years · fine ≤ $10,000" },
-  { level: "1st degree", range: "5–99 years or life · fine ≤ $10,000" },
+  { level: "Class B", range: "0\u2013180 days \u00b7 fine \u2264 $2,000" },
+  { level: "Class A", range: "0\u20131 year \u00b7 fine \u2264 $4,000" },
+  { level: "State jail", range: "180 days\u20132 years \u00b7 fine \u2264 $10,000" },
+  { level: "3rd degree", range: "2\u201310 years \u00b7 fine \u2264 $10,000" },
+  { level: "2nd degree", range: "2\u201320 years \u00b7 fine \u2264 $10,000" },
+  { level: "1st degree", range: "5\u201399 years or life \u00b7 fine \u2264 $10,000" },
 ];
 
 export function discountPct(count: number) {
