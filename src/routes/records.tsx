@@ -3,14 +3,28 @@ import { useMemo, useState } from "react";
 import { BLOTTER, BLOTTER_PAGE, blotterIsSex, type BlotterDay } from "@/lib/nfm/blotter";
 import { FORFEITURES, ROLL, isQuarantined, type RollKind } from "@/lib/nfm/wire";
 
-export const Route = createFileRoute("/records")({ component: NamesPage });
-
 type View = "ROLL" | "SEX" | "BLOTTER" | "FORFEITURE";
+
+export const Route = createFileRoute("/records")({
+  validateSearch: (search: Record<string, unknown>): { view?: View } => {
+    if (
+      search.view === "ROLL" ||
+      search.view === "SEX" ||
+      search.view === "BLOTTER" ||
+      search.view === "FORFEITURE"
+    ) {
+      return { view: search.view };
+    }
+    return {};
+  },
+  component: NamesPage,
+});
 
 const REGISTRY = "https://publicsite.dps.texas.gov/SexOffenderRegistry";
 
 function NamesPage() {
-  const [view, setView] = useState<View>("ROLL");
+  const { view: initialView } = Route.useSearch();
+  const [view, setView] = useState<View>(initialView ?? "ROLL");
   const sexCount = ROLL.filter((r) => isQuarantined(r.detail)).length;
 
   return (

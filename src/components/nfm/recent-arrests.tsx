@@ -71,7 +71,7 @@ export function RecentArrests({ feed }: { feed: ArrestFeed }) {
             file loaded on this site. The city PDF prints no names.
           </p>
           <div className="row">
-            <Link className="btn btn-amber btn-sm" to="/records">
+            <Link className="btn btn-amber btn-sm" to="/records" search={{ view: "BLOTTER" }}>
               Open the blotter
             </Link>
             <a className="btn btn-sm" href={latest.source} target="_blank" rel="noreferrer">
