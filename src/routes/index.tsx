@@ -14,13 +14,33 @@ function StartPage() {
 
   return (
     <div className="stack">
-      <header className="lead">
+      <header className="lead excerpt-intro">
         <div className="eyebrow">Never Fold Media · Texas · not a law firm</div>
-        <h1 className="hero-title display">What happened?</h1>
-        <p>
-          Pick the fight. The date is free. The manual is how you walk in ready. A prepared person
-          with one case is more work than a court-appointed lawyer moving forty pleas.
+        <h1 className="hero-title display">Read past the plea.</h1>
+        <figure className="manuscript-quote manuscript-quote-lead">
+          <div className="eyebrow">From the book / Delay as strategy</div>
+          <blockquote>
+            “after months in county, a plea that once sounded insane starts sounding “better than
+            this.” that’s not random.”
+          </blockquote>
+          <figcaption>
+            — Dustin Anthony Travis, <cite>The Manual No One Wanted You to Read</cite> · Chapter 1,
+            §15
+          </figcaption>
+        </figure>
+        <p className="excerpt-context">
+          The book’s argument about pressure, delay and the cost of not knowing. Read the critique.
+          Examine the records. Use the free tools to organize your questions—not to predict a case
+          outcome.
         </p>
+        <div className="row" style={{ marginTop: 20 }}>
+          <Link className="btn btn-amber" to="/store">
+            Read the books →
+          </Link>
+          <a className="btn" href="#fights">
+            Find your situation ↓
+          </a>
+        </div>
       </header>
 
       <div className="missions" id="fights">
@@ -51,42 +71,117 @@ function StartPage() {
 
       {nfm.ready && mission ? <Lane /> : null}
 
+      <figure className="manuscript-quote manuscript-quote-banner">
+        <div className="eyebrow">From the book / Introduction</div>
+        <blockquote>“read it like contraband. use it like a weapon.”</blockquote>
+        <figcaption>
+          — Dustin Anthony Travis, <cite>The Manual No One Wanted You to Read</cite> · Introduction
+        </figcaption>
+        <Link className="btn" to="/store">
+          Explore the books →
+        </Link>
+      </figure>
+
       <section className="deck-2">
         <article className="panel edge-crimson">
           <div className="t-lbl">Inside</div>
-          <h2 className="display" style={{ fontSize: 30, margin: "4px 0" }}>In the bunk.</h2>
+          <h2 className="display" style={{ fontSize: 30, margin: "4px 0" }}>
+            In the bunk.
+          </h2>
           <p className="muted">
-            {inside?.title}. Paperback, mailed by the publisher to the jail or prison. Not from a relative.
+            {inside?.title}. Paperback, mailed by the publisher to the jail or prison. Not from a
+            relative.
           </p>
           {inside && (
-            <button type="button" className="btn btn-amber btn-sm" onClick={() => nfm.addSku(inside.id)}>
+            <button
+              type="button"
+              className="btn btn-amber btn-sm"
+              onClick={() => nfm.addSku(inside.id)}
+            >
               Add · ${inside.price}
             </button>
           )}
         </article>
         <article className="panel edge-amber">
           <div className="t-lbl">Outside</div>
-          <h2 className="display" style={{ fontSize: 30, margin: "4px 0" }}>Tonight, on a phone.</h2>
+          <h2 className="display" style={{ fontSize: 30, margin: "4px 0" }}>
+            Tonight, on a phone.
+          </h2>
           <p className="muted">
-            {flagship?.title}. For the person who can still buy, run the clock, and order the inside copy.
+            {flagship?.title}. For the person who can still buy, run the clock, and order the inside
+            copy.
           </p>
           {flagship && (
-            <button type="button" className="btn btn-amber btn-sm" onClick={() => nfm.addSku(flagship.id)}>
+            <button
+              type="button"
+              className="btn btn-amber btn-sm"
+              onClick={() => nfm.addSku(flagship.id)}
+            >
               Add · ${flagship.price}
             </button>
           )}
         </article>
       </section>
 
+      <section className="manuscript-excerpts" aria-labelledby="excerpts-heading">
+        <div className="eyebrow">In the author’s words</div>
+        <h2 id="excerpts-heading" className="display">
+          The pressure. The paper. The person.
+        </h2>
+        <div className="manuscript-quote-grid">
+          <figure className="manuscript-quote">
+            <blockquote>“the punishment is the not-knowing.”</blockquote>
+            <figcaption>
+              — Dustin Anthony Travis, <cite>The Manual No One Wanted You to Read</cite> · Chapter
+              1, §3
+            </figcaption>
+          </figure>
+          <figure className="manuscript-quote">
+            <blockquote>“track patterns, not posters.”</blockquote>
+            <figcaption>
+              — Dustin Anthony Travis, <cite>The Manual No One Wanted You to Read</cite> · Chapter
+              1, §17
+            </figcaption>
+          </figure>
+          <figure className="manuscript-quote">
+            <blockquote>
+              “time isn’t something that happens. time is a tool. use it, or it’ll be used against
+              you.”
+            </blockquote>
+            <figcaption>
+              — Dustin Anthony Travis, <cite>The Manual No One Wanted You to Read</cite> · Chapter
+              1, §23
+            </figcaption>
+          </figure>
+          <figure className="manuscript-quote">
+            <blockquote>“you won’t walk out untouched, but you can walk out sharper.”</blockquote>
+            <figcaption>
+              — Dustin Anthony Travis, <cite>The Manual No One Wanted You to Read</cite> · Chapter
+              1, §27
+            </figcaption>
+          </figure>
+        </div>
+        <p className="muted excerpt-note">
+          Excerpts present the author’s perspective, not independently verified findings about a
+          particular court, facility or person. Educational commentary—not case-specific legal
+          advice or a guarantee of a result.
+        </p>
+        <Link className="btn" to="/store">
+          Read more from Never Fold →
+        </Link>
+      </section>
+
       <section className="panel">
         <div className="eyebrow">Why the books exist</div>
         <p>
-          Justice is not the product. Speed is. Pleas in, fees out. The other side already has the paper.
-          These manuals hand it back so you can fight the case, beat the date, and make the hearing.
+          Justice is not the product. Speed is. Pleas in, fees out. The other side already has the
+          paper. These manuals hand it back so you can fight the case, beat the date, and make the
+          hearing.
         </p>
         <p className="muted" style={{ marginBottom: 0 }}>
-          If a lawyer will actually fight, hand them the book. If the one you were given is walking you to
-          a plea, the book is how you go in yourself. Nothing here says hide, lie, or break the law.
+          If a lawyer will actually fight, hand them the book. If the one you were given is walking
+          you to a plea, the book is how you go in yourself. Nothing here says hide, lie, or break
+          the law.
         </p>
       </section>
 
@@ -94,7 +189,9 @@ function StartPage() {
         <Link to="/inside">Prison, parole, revocation</Link>
         <Link to="/family">Family desk</Link>
         <Link to="/intel">Courthouses</Link>
-        <Link to="/tools" search={{ tool: "art17151" }}>Clocks and tickets</Link>
+        <Link to="/tools" search={{ tool: "art17151" }}>
+          Clocks and tickets
+        </Link>
         <Link to="/portal">Run your paper · $49</Link>
         <Link to="/records">Ranges</Link>
       </nav>
@@ -135,11 +232,20 @@ function Lane() {
             The clock below is free so you don't miss tonight. The book is the rest of the fight.
           </p>
           <div className="row">
-            {sku.live && sku.url ? (<><button type="button" className="btn btn-amber" onClick={() => nfm.addSku(sku.id)}>
-              Add to pack
-            </button>
-            <a className="btn" href={sku.url} target="_blank" rel="noreferrer">
-              Buy now</a></>) : (<span className="btn" aria-disabled="true">Coming soon</span>)}
+            {sku.live && sku.url ? (
+              <>
+                <button type="button" className="btn btn-amber" onClick={() => nfm.addSku(sku.id)}>
+                  Add to pack
+                </button>
+                <a className="btn" href={sku.url} target="_blank" rel="noreferrer">
+                  Buy now
+                </a>
+              </>
+            ) : (
+              <span className="btn" aria-disabled="true">
+                Coming soon
+              </span>
+            )}
           </div>
         </div>
       )}
@@ -202,12 +308,16 @@ function Lane() {
         </div>
       )}
 
-      {mission.id !== "debt" && mission.id !== "family" && mission.id !== "eviction" && mission.id !== "probate" && due && (
-        <div className="readout">
-          <span className="t-lbl">{mission.clock}</span>
-          <strong>{fmtDate(due)}</strong>
-        </div>
-      )}
+      {mission.id !== "debt" &&
+        mission.id !== "family" &&
+        mission.id !== "eviction" &&
+        mission.id !== "probate" &&
+        due && (
+          <div className="readout">
+            <span className="t-lbl">{mission.clock}</span>
+            <strong>{fmtDate(due)}</strong>
+          </div>
+        )}
 
       {mission.tools.map((id) => (
         <ToolStage key={id} toolId={id} />
@@ -225,9 +335,18 @@ function Lane() {
 
 function FamilyScript() {
   const steps = [
-    ["At the door", "Ask for the name, the agency ID, and a card. Write all three down before you say anything else."],
-    ["The talk", "Calm and short. You do not have to invite them in. You do not have to guess at their questions."],
-    ["On paper", "If they want something from you, ask for it in writing. A conversation on the porch is not a record."],
+    [
+      "At the door",
+      "Ask for the name, the agency ID, and a card. Write all three down before you say anything else.",
+    ],
+    [
+      "The talk",
+      "Calm and short. You do not have to invite them in. You do not have to guess at their questions.",
+    ],
+    [
+      "On paper",
+      "If they want something from you, ask for it in writing. A conversation on the porch is not a record.",
+    ],
   ];
   return (
     <div className="stack">
