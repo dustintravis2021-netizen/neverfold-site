@@ -8,20 +8,20 @@ import { pad, splitRemain } from "@/lib/nfm/dates";
 import { deadlineOf, useNfm } from "@/lib/nfm/state";
 
 const NAV = [
-  { to: "/", label: "Fight" },
-  { to: "/family", label: "Family" },
-  { to: "/inside", label: "Inside" },
-  { to: "/store", label: "Books" },
-  { to: "/records", label: "Names" },
-  { to: "/tools", label: "Tools" },
-  { to: "/portal", label: "Portal" },
+  { to: "/", label: "Start Here" },
+  { to: "/family", label: "Family Court" },
+  { to: "/inside", label: "Prison / TDCJ" },
+  { to: "/store", label: "Book Store" },
+  { to: "/records", label: "Case Search" },
+  { to: "/tools", label: "Free Tools" },
+  { to: "/portal", label: "My Case" },
 ] as const;
 
 const DOCK = [
-  { to: "/", label: "Fight" },
+  { to: "/", label: "Home" },
   { to: "/store", label: "Books" },
   { to: "/tools", label: "Tools" },
-  { to: "/portal", label: "Portal" },
+  { to: "/portal", label: "My Case" },
 ] as const;
 
 export function Shell({ children }: { children: React.ReactNode }) {
@@ -44,10 +44,10 @@ export function Shell({ children }: { children: React.ReactNode }) {
       <header className="topbar">
         <Link to="/" className="brand"><b>NEVER FOLD</b><span>UNREPRESENTED</span></Link>
         <div className="top-actions">
-          <button type="button" className="btn btn-sm" onClick={nfm.toggleTheme}>{nfm.theme === "dark" ? "Day" : "Night"}</button>
-          <button type="button" className="btn btn-sm" onClick={() => nfm.setDrawer("comms")}>Comms</button>
+          <button type="button" className="btn btn-sm" onClick={nfm.toggleTheme}>{nfm.theme === "dark" ? "Light mode" : "Dark mode"}</button>
+          <button type="button" className="btn btn-sm" onClick={() => nfm.setDrawer("comms")}>Messages</button>
           <AccountSlot />
-          <button type="button" className="btn btn-amber btn-sm" onClick={() => nfm.setDrawer("pack")}>Pack {nfm.pack.length}</button>
+          <button type="button" className="btn btn-amber btn-sm" onClick={() => nfm.setDrawer("pack")}>Cart ({nfm.pack.length})</button>
         </div>
         <nav className="desk-nav" aria-label="Primary">
           {NAV.map((item) => (
@@ -67,15 +67,15 @@ export function Shell({ children }: { children: React.ReactNode }) {
         <nav aria-label="Texas pro se resources" className="row" style={{flexWrap:"wrap",gap:12}}>{[["/tools","Free Texas pro se tools"],["/seized","Seized asset clock"],["/bodycam","Bodycam delete clock"],["/jaildays","Jail days counter"],["/cost","Court cost estimator"],["/plea","Plea offer board"],["/family","Texas family court desk"],["/inside","TDCJ family help"],["/store","Texas pro se manuals"]].map(([to,label])=><Link key={to} to={to as never}>{label}</Link>)}</nav>
         <div>Educational manuals and public records. Not legal advice. Not a law firm.</div>
         <div className="row">
-          <button type="button" className="btn btn-crimson btn-sm" onClick={() => nfm.setDrawer("takedown")}>Correction</button>
-          <button type="button" className="btn btn-sm" onClick={() => nfm.setDrawer("bug")}>Bug</button>
+          <button type="button" className="btn btn-crimson btn-sm" onClick={() => nfm.setDrawer("takedown")}>Request correction</button>
+          <button type="button" className="btn btn-sm" onClick={() => nfm.setDrawer("bug")}>Report a bug</button>
         </div>
       </footer>
       <nav className="dock" aria-label="Mobile">
         {DOCK.map((item) => (
           <Link key={item.to} to={item.to} className={path === item.to ? "active" : undefined}>{item.label}</Link>
         ))}
-        <button type="button" className={nfm.drawer === "pack" ? "active" : undefined} onClick={() => nfm.setDrawer("pack")}>Pack</button>
+        <button type="button" className={nfm.drawer === "pack" ? "active" : undefined} onClick={() => nfm.setDrawer("pack")}>Cart</button>
       </nav>
       {nfm.drawer && (
         <>
@@ -122,10 +122,10 @@ function PackSheet() {
   const held = nfm.pack.filter((s) => !(s.live && s.url));
   return (
     <>
-      <SheetHead title="Litigation pack" />
+      <SheetHead title="Your cart" />
       <p className="muted">Each live title checks out on its own Gumroad page at the price shown. No bundle discount is applied.</p>
       <div className="stack">
-        {nfm.pack.length === 0 && <p className="mono muted">Pack is empty.</p>}
+        {nfm.pack.length === 0 && <p className="mono muted">Cart is empty.</p>}
         {nfm.pack.map((s) => (
           <div key={s.id} className="between panel">
             <div>
