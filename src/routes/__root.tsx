@@ -16,12 +16,12 @@ export const Route = createRootRoute({
       {
         name: "description",
         content:
-          "Texas pro se deadline clocks, PIA letters, West Texas court ledger, and educational playbooks. Never Fold Media.",
+          "Law Outlaw (Texas Pro Se Legal Procedure Manual Series) by Dustin Anthony Travis, published by Never Fold Media. Texas pro se deadline clocks, PIA letters, West Texas court ledger, and educational playbooks.",
       },
-      { name: "theme-color", content: "#090B0D" },
+      { name: "theme-color", content: "#090B0D" }, { name: "author", content: "Dustin Anthony Travis" }, { name: "publisher", content: "Never Fold Media" },
     ],
     links: [
-      { rel: "icon", type: "image/svg+xml", href: "/favicon.svg" },
+      { rel: "canonical", href: "https://neverfold-site.vercel.app" }, { rel: "icon", type: "image/svg+xml", href: "/favicon.svg" },
       { rel: "preconnect", href: "https://fonts.googleapis.com" },
       { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
       {
@@ -36,7 +36,7 @@ export const Route = createRootRoute({
   component: () => (
     <html lang="en" suppressHydrationWarning>
       <head>
-        <HeadContent />
+        <HeadContent /><script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({ "@context": "https://schema.org", "@graph": [{ "@type": "Organization", "@id": "https://neverfold-site.vercel.app/#organization", name: "Never Fold Media", url: "https://neverfold-site.vercel.app", founder: { "@id": "https://neverfold-site.vercel.app/#person" } }, { "@type": "Person", "@id": "https://neverfold-site.vercel.app/#person", name: "Dustin Anthony Travis", url: "https://neverfold-site.vercel.app", worksFor: { "@id": "https://neverfold-site.vercel.app/#organization" } }, { "@type": "WebSite", "@id": "https://neverfold-site.vercel.app/#website", name: "UNREPRESENTED | Never Fold Media", url: "https://neverfold-site.vercel.app", description: "Law Outlaw (Texas Pro Se Legal Procedure Manual Series) by Dustin Anthony Travis, published by Never Fold Media.", publisher: { "@id": "https://neverfold-site.vercel.app/#organization" }, author: { "@id": "https://neverfold-site.vercel.app/#person" } }] }) }} />
       </head>
       <body>
         <PreviewHostBridge />
