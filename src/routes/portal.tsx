@@ -11,7 +11,7 @@ const SAMPLE = `Offense report, Ector County. Arrest date March 2, 2026. Charged
 function PortalPage() {
   const nfm = useNfm();
   const sku = skuById("PORTAL-01");
-  const open = nfm.pack.some((p) => p.id === "PORTAL-01");
+  const open = Boolean(sku?.url) && nfm.pack.some((p) => p.id === "PORTAL-01");
   const [text, setText] = useState("");
   const [note, setNote] = useState("");
   const [work, setWork] = useState<Workup | null>(null);
@@ -153,11 +153,11 @@ function Result({ work, open }: { work: Workup; open: boolean }) {
             Ways this file usually ends. Court-appointed against a lawyer you pay against pro se. The
             gameplan in order. The manual that matches the lane. One matter. Yours stays on this phone.
           </p>
-          <button type="button" className="btn btn-amber" onClick={() => sku && nfm.addSku(sku.id)}>
-            Unlock this workup · ${sku?.price}
+          <button type="button" className="btn btn-amber" disabled={!sku?.url} onClick={() => sku && nfm.addSku(sku.id)}>
+            {sku?.url ? "Unlock this workup" : "Coming soon"}
           </button>
           <p className="mono muted" style={{ marginBottom: 0 }}>
-            Adding it to the pack opens it here. Checkout is Gumroad, same as the books.
+            {sku?.url ? "Adding it to the pack opens it here. Checkout is Gumroad, same as the books." : "Not yet for sale. The free look above stays free."}
           </p>
         </section>
       )}

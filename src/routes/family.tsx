@@ -1,10 +1,11 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
+import { seo } from "@/lib/seo";
 import { useEffect, useState } from "react";
 import { skuById } from "@/lib/nfm/catalog";
 import { DIRECTORY } from "@/lib/nfm/shelf";
 import { useNfm } from "@/lib/nfm/state";
 
-export const Route = createFileRoute("/family")({ component: FamilyDesk });
+export const Route = createFileRoute("/family")({ head: () => seo('/family','Texas Family Court Pro Se Desk — UNREPRESENTED','Texas family court timelines, temporary orders, custody and support procedure for self-represented Texans.'), component: FamilyDesk });
 
 type Situation = "cps" | "booked" | "both";
 

@@ -1,0 +1,8 @@
+User-agent: *
+Allow: /
+Disallow: /name
+Disallow: /login
+Disallow: /portal
+Disallow: /api/
+
+Sitemap: https://neverfold-site.vercel.app/sitemap.xml

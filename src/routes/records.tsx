@@ -1,4 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { seo } from "@/lib/seo";
 import { useMemo, useState } from "react";
 import { SeizureFunds } from "@/components/nfm/seizure-funds";
 import { BLOTTER, BLOTTER_PAGE, blotterIsSex, type BlotterDay } from "@/lib/nfm/blotter";
@@ -7,6 +8,7 @@ import { FORFEITURES, ROLL, isQuarantined, type RollKind } from "@/lib/nfm/wire"
 type View = "ROLL" | "SEX" | "BLOTTER" | "FORFEITURE";
 
 export const Route = createFileRoute("/records")({
+  head: () => seo('/records','Texas Court Records Desk — UNREPRESENTED','Find and read Texas court records, dockets and public information requests.'),
   validateSearch: (search: Record<string, unknown>): { view?: View } => {
     if (
       search.view === "ROLL" ||

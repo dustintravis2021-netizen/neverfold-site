@@ -1,4 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
+import { seo } from "@/lib/seo";
 import { useState } from "react";
 import { GapStage } from "@/components/nfm/gap-tools";
 import { ToolStage } from "@/components/nfm/tool-stage";
@@ -11,7 +12,7 @@ import { PAROLE_FY } from "@/lib/nfm/parole-rate";
 
 const GAP = new Set(["evict5", "family-knock", "probate30"]);
 
-export const Route = createFileRoute("/tools")({
+export const Route = createFileRoute("/tools")({ head: () => seo('/tools','Free Texas Pro Se Tools — UNREPRESENTED','Free Texas deadline clocks: seized assets, bodycam deletion, jail days, court cost and plea comparison.'),
   validateSearch: (search: Record<string, unknown>) => {
     const tool = typeof search.tool === "string" ? search.tool : "rights-card";
     return { tool: TOOLS.some((t) => t.id === tool) ? tool : "rights-card" };
@@ -33,7 +34,7 @@ function ToolsPage() {
   return (
     <div className="stack">
       <div>
-        <div className="eyebrow">Tool box · six steps, in order</div>
+        <div className="eyebrow">Free tools · pick your step</div>
         <h1 className="display" style={{ fontSize: "clamp(40px, 10vw, 64px)", margin: 0 }}>
           Use the one that matches the paper.
         </h1>
@@ -54,14 +55,13 @@ function ToolsPage() {
               if (first) openTool(first.id);
             }}
           >
-            {g.split(" · ")[0]}
+            {g.replace(" · ", " — ")}
           </button>
         ))}
       </div>
 
       <div>
-        <div className="group-label">{active.group}</div>
-        <div className="chips">
+        <div className="chips" aria-label="Tools in this step">
           {TOOLS.filter((t) => t.group === active.group).map((t) => (
             <button
               key={t.id}

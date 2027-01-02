@@ -105,7 +105,7 @@
 .btn:hover { filter: brightness(1.08); text-decoration: none; }
 .btn-amber { background: var(--color-amber); color: var(--color-amber-ink); border-color: var(--color-amber); }
 .btn-crimson { background: var(--color-crimson); color: white; border-color: var(--color-crimson); }
-.btn-sm { min-height: 40px; padding: 0 10px; font-size: 10px; }
+.btn-sm { min-height: 44px; padding: 0 10px; font-size: 10px; }
 .btn-block { width: 100%; }
 .btn:disabled { opacity: 0.45; cursor: not-allowed; }
 .clock-strip { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 8px 12px; background: var(--color-surface); border-bottom: 2px solid var(--color-amber); text-decoration: none; color: var(--color-ink); }
@@ -137,7 +137,9 @@
 .badge-amber { color: var(--color-amber-ink); background: var(--color-amber); border-color: var(--color-amber); }
 .badge-crimson { color: #fff; background: var(--color-crimson); }
 .badge-olive { color: #fff; background: var(--color-olive); }
-.chips { display: flex; gap: 6px; overflow-x: auto; }
+.chips { display: flex; gap: 6px; flex-wrap: wrap; }
+.membership-grid { grid-template-columns: 1fr; }
+@media (min-width: 760px) { .membership-grid { grid-template-columns: 1fr 1fr; } }
 .table-wrap { border: 1px solid var(--color-line); overflow-x: auto; }
 table { border-collapse: collapse; width: 100%; min-width: 640px; font-size: 13px; }
 th, td { text-align: left; border-bottom: 1px solid var(--color-line); padding: 8px 10px; }
@@ -163,7 +165,7 @@ th, td { text-align: left; border-bottom: 1px solid var(--color-line); padding: 
 .checkline { display: flex; align-items: flex-start; gap: 10px; min-height: 44px; }
 .desk-nav { display: flex; flex: 1 0 100%; order: 3; gap: 4px; overflow-x: auto; scrollbar-width: none; }
 .desk-nav::-webkit-scrollbar { display: none; }
-.desk-nav a { color: var(--color-muted); text-decoration: none; font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.08em; padding: 8px; min-height: 36px; display: inline-flex; align-items: center; white-space: nowrap; }
+.desk-nav a { min-height: 44px; color: var(--color-muted); text-decoration: none; font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.08em; padding: 8px; min-height: 36px; display: inline-flex; align-items: center; white-space: nowrap; }
 .desk-nav a.active { color: var(--color-amber-ink); background: var(--color-amber); }
 .form-grid { display: grid; gap: 10px; }
 .jump { display: flex; flex-wrap: wrap; gap: 8px 14px; font-family: var(--font-mono); font-size: 12px; }
