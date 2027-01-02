@@ -22,8 +22,8 @@ function StorePage() {
         </h1>
         <p className="muted">
           Inside edition for the person in custody. Texas manuals for the fight. California, Florida,
-          and New York for the rest of the country. Vaults are the editable motions. Two books take
-          10% off, three take 15%, five take 25%.
+          and New York for the rest of the country. Vaults are the editable motions.
+          
         </p>
       </div>
       <div>
