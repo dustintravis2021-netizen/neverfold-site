@@ -1,13 +1,16 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://neverfold-site.vercel.app/</loc></url>
-  <url><loc>https://neverfold-site.vercel.app/store</loc></url>
-  <url><loc>https://neverfold-site.vercel.app/inside</loc></url>
-  <url><loc>https://neverfold-site.vercel.app/portal</loc></url>
-  <url><loc>https://neverfold-site.vercel.app/desks</loc></url>
-  <url><loc>https://neverfold-site.vercel.app/seized</loc></url>
-  <url><loc>https://neverfold-site.vercel.app/cost</loc></url>
-  <url><loc>https://neverfold-site.vercel.app/bodycam</loc></url>
-  <url><loc>https://neverfold-site.vercel.app/jaildays</loc></url>
-  <url><loc>https://neverfold-site.vercel.app/plea</loc></url>
+  <url><loc>https://neverfold-site.vercel.app/</loc><changefreq>weekly</changefreq><priority>1.0</priority></url>
+  <url><loc>https://neverfold-site.vercel.app/store</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://neverfold-site.vercel.app/tools</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://neverfold-site.vercel.app/desks</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://neverfold-site.vercel.app/family</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://neverfold-site.vercel.app/inside</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://neverfold-site.vercel.app/intel</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://neverfold-site.vercel.app/records</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://neverfold-site.vercel.app/seized</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://neverfold-site.vercel.app/cost</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://neverfold-site.vercel.app/bodycam</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://neverfold-site.vercel.app/jaildays</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://neverfold-site.vercel.app/plea</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
 </urlset>
