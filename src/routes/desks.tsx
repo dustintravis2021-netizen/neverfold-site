@@ -42,7 +42,7 @@ function DesksPage() {
         <h1 className="display" style={{ fontSize: "clamp(40px, 10vw, 72px)", margin: 0 }}>START WITH THE RECORD.</h1>
         <p className="lead">Every fight runs through a desk, and every desk runs on paper. Pick the desk that matches the front you are on, build the file first, and let the record carry the argument.</p>
         <div className="row">
-          <Link className="btn btn-amber" to="/tools">Start in Tools</Link>
+          <Link className="btn btn-amber" to="/tools" search={{ tool: "rights-card" }}>Start in Tools</Link>
           <Link className="btn" to="/store">Browse the Store</Link>
         </div>
         <p className="warn-rule">Guardrail: nothing leaves a desk until it can be tied to a page in the record. Unverified material stays in quarantine.</p>

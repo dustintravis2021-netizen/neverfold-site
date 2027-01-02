@@ -10,13 +10,17 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AuditsRouteImport } from './routes/audits'
 import { Route as BodycamRouteImport } from './routes/bodycam'
 import { Route as CostRouteImport } from './routes/cost'
 import { Route as DesksRouteImport } from './routes/desks'
+import { Route as DronesRouteImport } from './routes/drones'
 import { Route as FamilyRouteImport } from './routes/family'
 import { Route as InsideRouteImport } from './routes/inside'
 import { Route as IntelRouteImport } from './routes/intel'
+import { Route as JailHelpRouteImport } from './routes/jail-help'
 import { Route as JaildaysRouteImport } from './routes/jaildays'
+import { Route as JudgesRouteImport } from './routes/judges'
 import { Route as LoginRouteImport } from './routes/login'
 import { Route as NameRouteImport } from './routes/name'
 import { Route as PleaRouteImport } from './routes/plea'
@@ -30,6 +34,11 @@ import { Route as ApiAuthSplatRouteImport } from './routes/api/auth/$'
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AuditsRoute = AuditsRouteImport.update({
+  id: '/audits',
+  path: '/audits',
   getParentRoute: () => rootRouteImport,
 } as any)
 const BodycamRoute = BodycamRouteImport.update({
@@ -47,6 +56,11 @@ const DesksRoute = DesksRouteImport.update({
   path: '/desks',
   getParentRoute: () => rootRouteImport,
 } as any)
+const DronesRoute = DronesRouteImport.update({
+  id: '/drones',
+  path: '/drones',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const FamilyRoute = FamilyRouteImport.update({
   id: '/family',
   path: '/family',
@@ -62,9 +76,19 @@ const IntelRoute = IntelRouteImport.update({
   path: '/intel',
   getParentRoute: () => rootRouteImport,
 } as any)
+const JailHelpRoute = JailHelpRouteImport.update({
+  id: '/jail-help',
+  path: '/jail-help',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const JaildaysRoute = JaildaysRouteImport.update({
   id: '/jaildays',
   path: '/jaildays',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const JudgesRoute = JudgesRouteImport.update({
+  id: '/judges',
+  path: '/judges',
   getParentRoute: () => rootRouteImport,
 } as any)
 const LoginRoute = LoginRouteImport.update({
@@ -115,13 +139,17 @@ const ApiAuthSplatRoute = ApiAuthSplatRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/audits': typeof AuditsRoute
   '/bodycam': typeof BodycamRoute
   '/cost': typeof CostRoute
   '/desks': typeof DesksRoute
+  '/drones': typeof DronesRoute
   '/family': typeof FamilyRoute
   '/inside': typeof InsideRoute
   '/intel': typeof IntelRoute
+  '/jail-help': typeof JailHelpRoute
   '/jaildays': typeof JaildaysRoute
+  '/judges': typeof JudgesRoute
   '/login': typeof LoginRoute
   '/name': typeof NameRoute
   '/plea': typeof PleaRoute
@@ -134,13 +162,17 @@ export interface FileRoutesByFullPath {
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/audits': typeof AuditsRoute
   '/bodycam': typeof BodycamRoute
   '/cost': typeof CostRoute
   '/desks': typeof DesksRoute
+  '/drones': typeof DronesRoute
   '/family': typeof FamilyRoute
   '/inside': typeof InsideRoute
   '/intel': typeof IntelRoute
+  '/jail-help': typeof JailHelpRoute
   '/jaildays': typeof JaildaysRoute
+  '/judges': typeof JudgesRoute
   '/login': typeof LoginRoute
   '/name': typeof NameRoute
   '/plea': typeof PleaRoute
@@ -154,13 +186,17 @@ export interface FileRoutesByTo {
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/audits': typeof AuditsRoute
   '/bodycam': typeof BodycamRoute
   '/cost': typeof CostRoute
   '/desks': typeof DesksRoute
+  '/drones': typeof DronesRoute
   '/family': typeof FamilyRoute
   '/inside': typeof InsideRoute
   '/intel': typeof IntelRoute
+  '/jail-help': typeof JailHelpRoute
   '/jaildays': typeof JaildaysRoute
+  '/judges': typeof JudgesRoute
   '/login': typeof LoginRoute
   '/name': typeof NameRoute
   '/plea': typeof PleaRoute
@@ -175,13 +211,17 @@ export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
+    | '/audits'
     | '/bodycam'
     | '/cost'
     | '/desks'
+    | '/drones'
     | '/family'
     | '/inside'
     | '/intel'
+    | '/jail-help'
     | '/jaildays'
+    | '/judges'
     | '/login'
     | '/name'
     | '/plea'
@@ -194,13 +234,17 @@ export interface FileRouteTypes {
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
+    | '/audits'
     | '/bodycam'
     | '/cost'
     | '/desks'
+    | '/drones'
     | '/family'
     | '/inside'
     | '/intel'
+    | '/jail-help'
     | '/jaildays'
+    | '/judges'
     | '/login'
     | '/name'
     | '/plea'
@@ -213,13 +257,17 @@ export interface FileRouteTypes {
   id:
     | '__root__'
     | '/'
+    | '/audits'
     | '/bodycam'
     | '/cost'
     | '/desks'
+    | '/drones'
     | '/family'
     | '/inside'
     | '/intel'
+    | '/jail-help'
     | '/jaildays'
+    | '/judges'
     | '/login'
     | '/name'
     | '/plea'
@@ -233,13 +281,17 @@ export interface FileRouteTypes {
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AuditsRoute: typeof AuditsRoute
   BodycamRoute: typeof BodycamRoute
   CostRoute: typeof CostRoute
   DesksRoute: typeof DesksRoute
+  DronesRoute: typeof DronesRoute
   FamilyRoute: typeof FamilyRoute
   InsideRoute: typeof InsideRoute
   IntelRoute: typeof IntelRoute
+  JailHelpRoute: typeof JailHelpRoute
   JaildaysRoute: typeof JaildaysRoute
+  JudgesRoute: typeof JudgesRoute
   LoginRoute: typeof LoginRoute
   NameRoute: typeof NameRoute
   PleaRoute: typeof PleaRoute
@@ -258,6 +310,13 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof IndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/audits': {
+      id: '/audits'
+      path: '/audits'
+      fullPath: '/audits'
+      preLoaderRoute: typeof AuditsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/bodycam': {
@@ -281,6 +340,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof DesksRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/drones': {
+      id: '/drones'
+      path: '/drones'
+      fullPath: '/drones'
+      preLoaderRoute: typeof DronesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/family': {
       id: '/family'
       path: '/family'
@@ -302,11 +368,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IntelRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/jail-help': {
+      id: '/jail-help'
+      path: '/jail-help'
+      fullPath: '/jail-help'
+      preLoaderRoute: typeof JailHelpRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/jaildays': {
       id: '/jaildays'
       path: '/jaildays'
       fullPath: '/jaildays'
       preLoaderRoute: typeof JaildaysRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/judges': {
+      id: '/judges'
+      path: '/judges'
+      fullPath: '/judges'
+      preLoaderRoute: typeof JudgesRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/login': {
@@ -377,13 +457,17 @@ declare module '@tanstack/react-router' {
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AuditsRoute: AuditsRoute,
   BodycamRoute: BodycamRoute,
   CostRoute: CostRoute,
   DesksRoute: DesksRoute,
+  DronesRoute: DronesRoute,
   FamilyRoute: FamilyRoute,
   InsideRoute: InsideRoute,
   IntelRoute: IntelRoute,
+  JailHelpRoute: JailHelpRoute,
   JaildaysRoute: JaildaysRoute,
+  JudgesRoute: JudgesRoute,
   LoginRoute: LoginRoute,
   NameRoute: NameRoute,
   PleaRoute: PleaRoute,
