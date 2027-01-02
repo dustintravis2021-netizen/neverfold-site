@@ -1,4 +1,4 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
+import { createFileRoute } from "@tanstack/react-router";
 import { useState } from "react";
 import { CIVIL_ROWS, MOVES } from "@/lib/nfm/catalog";
 import { DIRECTORY, HUBS } from "@/lib/nfm/shelf";
@@ -11,7 +11,7 @@ const PORTALS = [
   ["Judicial Conduct", "https://www.scjc.texas.gov/"],
   ["Texas Ethics Commission", "https://www.ethics.state.tx.us/"],
   ["CourtListener / RECAP", "https://www.courtlistener.com/"],
-  ["Ector County", "https://www.co.ector.tx.us/"],
+  ["Ector County", "https://www.ectorcountytx.gov/243/District-Clerk"],
   ["Midland County", "https://www.co.midland.tx.us/"],
 ];
 
@@ -73,7 +73,7 @@ function IntelPage() {
         <div className="panel panel-accent">
           <div className="between">
             <h2 className="display" style={{ fontSize: 28, margin: 0 }}>
-              Watched timelines
+              Saved case references
             </h2>
             <span className="badge">Local</span>
           </div>
@@ -97,7 +97,7 @@ function IntelPage() {
               </div>
             ))}
           </div>
-          <p className="mono muted">CourtListener/RECAP + county public pages. No blind mass scrape.</p>
+          <p className="mono muted">References stay on this device. Use the official clerk portals to check for updates.</p>
         </div>
 
         <form
@@ -110,42 +110,18 @@ function IntelPage() {
             const caseNum = String(data.get("case") || "").trim();
             if (!caseNum) return;
             const court = String(data.get("court") || "");
-            const email = String(data.get("email") || "");
-            setStatus("Registering watch…");
-            void fetch("/api/public/docket-watch", {
-              method: "POST",
-              headers: { "Content-Type": "application/json" },
-              body: JSON.stringify({
-                website: "",
-                case_number: caseNum,
-                court,
-                email,
-              }),
-            })
-              .then(async (res) => {
-                const body = (await res.json().catch(() => ({}))) as { ok?: boolean; message?: string; error?: string; watch_id?: string };
-                if (!res.ok || body.ok === false) {
-                  nfm.addWatch({ caseNum, court, email });
-                  setStatus(body.error || "API offline. Watch pinned on this phone only.");
-                  return;
-                }
-                nfm.addWatch({ caseNum, court, email });
-                setStatus(`${body.watch_id ? body.watch_id + " · " : ""}${body.message || "Watch registered."}`);
-                form.reset();
-              })
-              .catch(() => {
-                nfm.addWatch({ caseNum, court, email });
-                setStatus("Network down. Watch pinned on this phone until the API answers.");
-              });
+            nfm.addWatch({ caseNum, court });
+            setStatus("Case saved on this device only. No monitoring or email alerts are active.");
+            form.reset();
           }}
         >
-          <div className="eyebrow">Case watch</div>
+          <div className="eyebrow">Local case bookmark</div>
           <h2 className="display" style={{ fontSize: 28, margin: 0 }}>
-            Register the number
+            Save a case reference
           </h2>
           <p className="muted">
-            Same desk as v6. A live deploy registers the watch on the docket-diff API. If that route
-            is down, the number stays on this phone and nothing is emailed.
+            Save a case number locally for reference. Automated docket monitoring and email alerts
+            are not available. Check the official clerk portal for updates.
           </p>
           <input name="website" tabIndex={-1} autoComplete="off" aria-hidden style={{ position: "absolute", left: -9999 }} />
           <label className="field-label">
@@ -160,38 +136,13 @@ function IntelPage() {
               <option>W.D. Tex. Bankruptcy (Midland-Odessa)</option>
             </select>
           </label>
-          <label className="field-label">
-            Alert email (optional)
-            <input name="email" type="email" placeholder="you@example.com" />
-          </label>
           <button className="btn btn-amber" type="submit">
-            Activate case watch
+            Save on this device
           </button>
           {status && <div className="mono">{status}</div>}
         </form>
       </section>
 
-      <section className="panel edge-crimson">
-        <div className="badge badge-crimson">Unverified dispatch chatter</div>
-        <h2 className="display" style={{ fontSize: 28, margin: "8px 0" }}>
-          Scanner firewall
-        </h2>
-        <p className="muted">Never treat radio audio as proof of arrest, guilt, or a filing.</p>
-        <div className="card-grid">
-          <a className="panel" href="https://www.broadcastify.com/listen/ctid/2591" target="_blank" rel="noreferrer">
-            <div className="t-lbl">Ector / Odessa</div>
-            <strong>Public safety stream</strong>
-          </a>
-          <a className="panel" href="https://www.broadcastify.com/listen/ctid/2688" target="_blank" rel="noreferrer">
-            <div className="t-lbl">Midland County</div>
-            <strong>Public safety stream</strong>
-          </a>
-          <Link to="/store" className="panel">
-            <div className="t-lbl">Press wire · $99–$199/mo</div>
-            <strong>Indictment alerts, not chatter</strong>
-          </Link>
-        </div>
-      </section>
 
       <section className="panel">
         <div className="between">
@@ -249,7 +200,7 @@ function IntelPage() {
           </table>
         </div>
         <div className="row" style={{ marginTop: 10 }}>
-          <a href="https://www.co.ector.tx.us/" target="_blank" rel="noreferrer">
+          <a href="https://www.ectorcountytx.gov/243/District-Clerk" target="_blank" rel="noreferrer">
             Ector clerk
           </a>
           <a href="https://www.co.midland.tx.us/" target="_blank" rel="noreferrer">
