@@ -1,15 +1,21 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { GapStage } from "@/components/nfm/gap-tools";
+import { RecentArrests } from "@/components/nfm/recent-arrests";
 import { ToolStage } from "@/components/nfm/tool-stage";
+import { getRecentArrests } from "@/lib/nfm/arrests-fn";
 import { MISSIONS, skuById } from "@/lib/nfm/catalog";
 import { fmtDate, mondayAfter20, todayIso } from "@/lib/nfm/dates";
 import { deadlineOf, useNfm } from "@/lib/nfm/state";
 
 const GAP = new Set(["evict5", "family-knock", "probate30"]);
 
-export const Route = createFileRoute("/")({ component: StartPage });
+export const Route = createFileRoute("/")({
+  loader: () => getRecentArrests(),
+  component: StartPage,
+});
 
 function StartPage() {
+  const arrests = Route.useLoaderData();
   const nfm = useNfm();
   const mission = MISSIONS.find((m) => m.id === nfm.fight.mission);
   const flagship = skuById("TX-01");
@@ -81,6 +87,8 @@ function StartPage() {
         </article>
       </section>
 
+      <RecentArrests feed={arrests} />
+
       <section className="panel">
         <div className="eyebrow">Why the books exist</div>
         <p>
@@ -100,6 +108,11 @@ function StartPage() {
         <Link to="/tools" search={{ tool: "art17151" }}>Clocks and tickets</Link>
         <Link to="/portal">Run your paper · $49</Link>
         <Link to="/records">Ranges</Link>
+        <Link to="/drones">Drone logs</Link>
+        <Link to="/records" search={{ view: "FORFEITURE" }}>
+          Seizures
+        </Link>
+        <Link to="/audits">Cop audits</Link>
       </nav>
     </div>
   );

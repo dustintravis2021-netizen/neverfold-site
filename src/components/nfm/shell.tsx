@@ -13,6 +13,9 @@ const NAV = [
   { to: "/inside", label: "Inside" },
   { to: "/store", label: "Books" },
   { to: "/records", label: "Names" },
+  { to: "/drones", label: "Drones" },
+  { to: "/records", label: "Seizures", search: { view: "FORFEITURE" as const } },
+  { to: "/audits", label: "Audits" },
   { to: "/tools", label: "Tools" },
   { to: "/portal", label: "Portal" },
 ] as const;
@@ -27,6 +30,9 @@ const DOCK = [
 export function Shell({ children }: { children: React.ReactNode }) {
   const nfm = useNfm();
   const path = useRouterState({ select: (s) => s.location.pathname });
+  const view = useRouterState({
+    select: (s) => (s.location.search as { view?: string }).view,
+  });
   const [now, setNow] = useState<number | null>(null);
   useEffect(() => {
     setNow(Date.now());
@@ -51,7 +57,19 @@ export function Shell({ children }: { children: React.ReactNode }) {
         </div>
         <nav className="desk-nav" aria-label="Primary">
           {NAV.map((item) => (
-            <Link key={item.to} to={item.to} className={path === item.to ? "active" : undefined}>{item.label}</Link>
+            <Link
+              key={item.label}
+              to={item.to}
+              search={"search" in item ? item.search : undefined}
+              className={
+                path === item.to &&
+                (item.label === "Seizures" ? view === "FORFEITURE" : item.label !== "Names" || view !== "FORFEITURE")
+                  ? "active"
+                  : undefined
+              }
+            >
+              {item.label}
+            </Link>
           ))}
         </nav>
       </header>
