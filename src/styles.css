@@ -137,7 +137,9 @@
 .badge-amber { color: var(--color-amber-ink); background: var(--color-amber); border-color: var(--color-amber); }
 .badge-crimson { color: #fff; background: var(--color-crimson); }
 .badge-olive { color: #fff; background: var(--color-olive); }
-.chips { display: flex; gap: 6px; overflow-x: auto; }
+.chips { display: flex; gap: 6px; flex-wrap: wrap; }
+.membership-grid { grid-template-columns: 1fr; }
+@media (min-width: 760px) { .membership-grid { grid-template-columns: 1fr 1fr; } }
 .table-wrap { border: 1px solid var(--color-line); overflow-x: auto; }
 table { border-collapse: collapse; width: 100%; min-width: 640px; font-size: 13px; }
 th, td { text-align: left; border-bottom: 1px solid var(--color-line); padding: 8px 10px; }
