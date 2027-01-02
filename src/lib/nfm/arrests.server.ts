@@ -1,5 +1,6 @@
 /** Server-only News Flash fetch. One upstream request per revalidation window. */
 
+import { waitUntil } from "@vercel/functions";
 import {
   ARREST_LIMIT,
   NEWSFLASH_RSS,
@@ -69,18 +70,27 @@ function refreshLive(): Promise<ArrestFeed> {
   return inflight;
 }
 
+function keepAlive(task: Promise<unknown>) {
+  try {
+    waitUntil(task);
+  } catch {
+    void task;
+  }
+}
+
 export async function loadRecentArrests(): Promise<ArrestFeed> {
   const now = Date.now();
   if (cache && now - cache.at < REVALIDATE_MS) return cache.feed;
 
   // A stale cache can be shown immediately while the feed refreshes.
   if (cache) {
-    void refreshLive();
+    keepAlive(refreshLive());
     return cache.feed;
   }
 
   // Cold start: do not hold the homepage for the full RSS timeout.
   const live = refreshLive();
+  keepAlive(live);
   return await Promise.race([
     live,
     new Promise<ArrestFeed>((resolve) => {
