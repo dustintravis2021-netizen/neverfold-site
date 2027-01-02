@@ -312,7 +312,12 @@ const parseColor = (() => {
     const cached = cache.get(key);
     if (cached) return cached;
     let rgb: Rgb = [61, 139, 255];
-    if (typeof document !== 'undefined') {
+    const hex = key.trim().replace(/^#/, '');
+    if (/^[0-9a-f]{6}$/i.test(hex)) {
+      rgb = [0, 2, 4].map((i) => parseInt(hex.slice(i, i + 2), 16)) as Rgb;
+    } else if (/^[0-9a-f]{3}$/i.test(hex)) {
+      rgb = [...hex].map((c) => parseInt(c + c, 16)) as Rgb;
+    } else if (typeof document !== 'undefined') {
       context ??= document.createElement('canvas').getContext('2d', { willReadFrequently: true });
       if (context) {
         context.clearRect(0, 0, 1, 1);
