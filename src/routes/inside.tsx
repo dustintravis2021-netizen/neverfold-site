@@ -1,4 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { seo } from "@/lib/seo";
 import { useMemo, useState } from "react";
 import { skuById } from "@/lib/nfm/catalog";
 import {
@@ -15,7 +16,7 @@ import {
 } from "@/lib/nfm/inside";
 import { useNfm } from "@/lib/nfm/state";
 
-export const Route = createFileRoute("/inside")({ component: InsideDesk });
+export const Route = createFileRoute("/inside")({ head: () => seo('/inside','TDCJ & Inside Edition Help for Families — UNREPRESENTED','Texas prison, parole packet, visitation and mail guidance for families, plus The Inside Edition manual.'), component: InsideDesk });
 
 function InsideDesk() {
   const nfm = useNfm();

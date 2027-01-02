@@ -1,17 +1,10 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { seo } from "@/lib/seo";
 import { useEffect, useMemo, useState } from "react";
 import { Guardrail, money } from "@/components/nfm/dropin-ui";
 
 export const Route = createFileRoute("/plea")({
-  head: () => ({
-    meta: [
-      { title: "Plea Offer Board — UNREPRESENTED" },
-      {
-        name: "description",
-        content: "Anonymous plea offers by charge and court. Local-only board; compare before you sign.",
-      },
-    ],
-  }),
+  head: () => seo('/plea','Plea Offer Board — UNREPRESENTED','Anonymous plea offers by charge and court. Local-only board; compare before you sign.'),
   component: PleaPage,
 });
 

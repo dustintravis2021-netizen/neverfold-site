@@ -1,4 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
+import { seo } from "@/lib/seo";
 import { useState } from "react";
 import { GapStage } from "@/components/nfm/gap-tools";
 import { ToolStage } from "@/components/nfm/tool-stage";
@@ -11,7 +12,7 @@ import { PAROLE_FY } from "@/lib/nfm/parole-rate";
 
 const GAP = new Set(["evict5", "family-knock", "probate30"]);
 
-export const Route = createFileRoute("/tools")({
+export const Route = createFileRoute("/tools")({ head: () => seo('/tools','Free Texas Pro Se Tools — UNREPRESENTED','Free Texas deadline clocks: seized assets, bodycam deletion, jail days, court cost and plea comparison.'),
   validateSearch: (search: Record<string, unknown>) => {
     const tool = typeof search.tool === "string" ? search.tool : "rights-card";
     return { tool: TOOLS.some((t) => t.id === tool) ? tool : "rights-card" };

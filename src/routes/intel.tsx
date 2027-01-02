@@ -1,10 +1,11 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
+import { seo } from "@/lib/seo";
 import { useState } from "react";
 import { CIVIL_ROWS, MOVES } from "@/lib/nfm/catalog";
 import { DIRECTORY, HUBS } from "@/lib/nfm/shelf";
 import { useNfm } from "@/lib/nfm/state";
 
-export const Route = createFileRoute("/intel")({ component: IntelPage });
+export const Route = createFileRoute("/intel")({ head: () => seo('/intel','Texas Court Intel & Docket Watch — UNREPRESENTED','West Texas court, docket and public-record intelligence for self-represented Texans.'), component: IntelPage });
 
 const PORTALS = [
   ["Texas AG open records", "https://www.texasattorneygeneral.gov/open-government"],

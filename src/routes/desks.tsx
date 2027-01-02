@@ -1,4 +1,5 @@
 import { Link, createFileRoute } from "@tanstack/react-router";
+import { seo } from "@/lib/seo";
 
 const DESKS: Array<{
   tag: string;
@@ -25,12 +26,7 @@ const GUARDRAILS = [
 ];
 
 export const Route = createFileRoute("/desks")({
-  head: () => ({
-    meta: [
-      { title: "Desks — Never Fold" },
-      { name: "description", content: "Seven Never Fold desks — criminal, parole, civil, war room, institutional, money, and the record spine. Start with the record." },
-    ],
-  }),
+  head: () => seo('/desks','Desks — Never Fold','Seven Never Fold desks — criminal, parole, civil, war room, institutional, money, and the record spine. Start with the record.'),
   component: DesksPage,
 });
 
@@ -42,7 +38,7 @@ function DesksPage() {
         <h1 className="display" style={{ fontSize: "clamp(40px, 10vw, 72px)", margin: 0 }}>START WITH THE RECORD.</h1>
         <p className="lead">Every fight runs through a desk, and every desk runs on paper. Pick the desk that matches the front you are on, build the file first, and let the record carry the argument.</p>
         <div className="row">
-          <Link className="btn btn-amber" to="/tools">Start in Tools</Link>
+          <Link className="btn btn-amber" to="/tools" search={{ tool: "art17151" }}>Start in Tools</Link>
           <Link className="btn" to="/store">Browse the Store</Link>
         </div>
         <p className="warn-rule">Guardrail: nothing leaves a desk until it can be tied to a page in the record. Unverified material stays in quarantine.</p>

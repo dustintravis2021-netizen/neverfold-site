@@ -1,18 +1,11 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { seo } from "@/lib/seo";
 import { useMemo, useState } from "react";
 import { CopyButton, Guardrail, daysBetween, useNow } from "@/components/nfm/dropin-ui";
 import { addDays, fmtDate, todayIso } from "@/lib/nfm/dates";
 
 export const Route = createFileRoute("/bodycam")({
-  head: () => ({
-    meta: [
-      { title: "Bodycam Delete Clock — UNREPRESENTED" },
-      {
-        name: "description",
-        content: "Bodycam and dashcam auto-delete. Compute the delete date and generate a preservation / public-information letter.",
-      },
-    ],
-  }),
+  head: () => seo('/bodycam','Bodycam Delete Clock — UNREPRESENTED','Bodycam and dashcam auto-delete. Compute the delete date and generate a preservation / public-information letter.'),
   component: BodycamPage,
 });
 
