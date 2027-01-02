@@ -4,11 +4,11 @@ import { existsSync, readFileSync } from "node:fs";
 import { SITE_DIRECTORY } from "./site-directory.ts";
 
 describe("shared folder directory", () => {
-  it("has six nonempty uniquely named categories with real local destinations", () => {
-    assert.equal(SITE_DIRECTORY.length, 6);
-    assert.equal(new Set(SITE_DIRECTORY.map((group) => group.id)).size, 6);
+  it("has eight nonempty uniquely named categories with real local destinations", () => {
+    assert.equal(SITE_DIRECTORY.length, 8);
+    assert.equal(new Set(SITE_DIRECTORY.map((group) => group.id)).size, 8);
     for (const group of SITE_DIRECTORY) {
-      assert.ok(group.children.length > 0);
+      assert.ok(group.children.length > 0 && group.children.length <= 6);
       assert.equal(new Set(group.children.map((link) => link.value)).size, group.children.length);
       for (const link of group.children) {
         const url = new URL(link.value, "https://example.org");

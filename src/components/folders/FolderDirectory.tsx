@@ -1,11 +1,11 @@
 import { useState } from "react";
 import { SITE_DIRECTORY } from "@/components/navigation/site-directory";
-import FolderFloat from "./FolderFloat";
+import Folder from "@/components/Folder";
 
 export function FolderDirectory() {
   const [opened, setOpened] = useState<string | null>(null);
   const [plain, setPlain] = useState(false);
-  const [physics, setPhysics] = useState(true);
+
   const [query, setQuery] = useState("");
   const needle = query.trim().toLowerCase();
   const groups = SITE_DIRECTORY.map((group) => ({
@@ -15,10 +15,14 @@ export function FolderDirectory() {
     ),
   })).filter((group) => group.children.length);
   return (
-    <section className="folder-directory" aria-labelledby="folder-directory-heading">
+    <section
+      id="site-folders"
+      className="folder-directory"
+      aria-labelledby="folder-directory-heading"
+    >
       <header className="folder-directory__heading">
         <div>
-          <span className="eyebrow">YOUR DIRECTORY / SIX FOLDERS</span>
+          <span className="eyebrow">YOUR DIRECTORY / PICK A CATEGORY</span>
           <h2 id="folder-directory-heading">Find the right folder.</h2>
           <p>One place for the tools, records and resources. Click a folder to open it.</p>
         </div>
@@ -30,14 +34,6 @@ export function FolderDirectory() {
             onClick={() => setPlain(!plain)}
           >
             {plain ? "Show folders" : "Show plain links"}
-          </button>
-          <button
-            className="btn btn-sm"
-            type="button"
-            aria-pressed={!physics}
-            onClick={() => setPhysics(!physics)}
-          >
-            {physics ? "Pause floating effects" : "Enable floating effects"}
           </button>
         </div>
       </header>
@@ -73,13 +69,35 @@ export function FolderDirectory() {
                 ))}
               </nav>
             ) : (
-              <FolderFloat
-                items={group.children}
-                label={group.label}
-                open={opened === group.id}
-                onOpenChange={(open) => setOpened(open ? group.id : null)}
-                physics={physics}
-              />
+              <>
+                <Folder
+                  items={group.children.map((link) => ({ title: link.label }))}
+                  label={group.label}
+                  open={opened === group.id}
+                  onOpenChange={(open) => setOpened(open ? group.id : null)}
+                  onItemClick={(_item, index) => {
+                    window.location.assign(group.children[index].value);
+                  }}
+                  color="#a62b35"
+                  variant="matte"
+                  mode="flap"
+                  layout="stack"
+                  zoomOnClick={false}
+                  draggable={false}
+                  intro={false}
+                  tilt={0}
+                  size={0.78}
+                />
+                {opened === group.id && (
+                  <nav className="open-folder-links" aria-label={`${group.label} links`}>
+                    {group.children.map((link) => (
+                      <a href={link.value} key={link.value}>
+                        {link.label} →
+                      </a>
+                    ))}
+                  </nav>
+                )}
+              </>
             )}
           </article>
         ))}

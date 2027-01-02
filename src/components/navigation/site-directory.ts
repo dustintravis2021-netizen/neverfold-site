@@ -13,8 +13,8 @@ export const SITE_DIRECTORY: DirectoryGroup[] = [
     label: "Parole & prison",
     description: "Eligibility, vote letters and packet preparation.",
     children: [
-      { label: "Parole calculator", value: "/tools?tool=parole" },
-      { label: "FI / set-off clock", value: "/tools?tool=setoff" },
+      { label: "Parole eligibility estimate", value: "/tools?tool=parole" },
+      { label: "FI decoder / set-off clock", value: "/tools?tool=setoff" },
       { label: "Parole packet maker", value: "/parole.html#packet" },
       { label: "Prison & appeals", value: "/inside" },
     ],
@@ -26,11 +26,10 @@ export const SITE_DIRECTORY: DirectoryGroup[] = [
     children: [
       { label: "Jail days counter", value: "/jaildays" },
       { label: "DWI / ALR clock", value: "/tools?tool=alr15" },
-      { label: "Bond release clock", value: "/tools?tool=art17151" },
+      { label: "Pretrial detention clock", value: "/tools?tool=art17151" },
       { label: "Civil answer date", value: "/tools?tool=trcp99b" },
       { label: "Eviction appeal", value: "/tools?tool=evict5" },
       { label: "Probate date flag", value: "/tools?tool=probate30" },
-      { label: "PIA request clock", value: "/tools?tool=pia10" },
     ],
   },
   {
@@ -40,8 +39,8 @@ export const SITE_DIRECTORY: DirectoryGroup[] = [
     children: [
       { label: "Charge-cost estimate", value: "/cost" },
       { label: "Bond cost", value: "/tools?tool=bond-cost" },
-      { label: "Charge enhancements", value: "/tools?tool=enhancement" },
-      { label: "Limitations", value: "/tools?tool=sol" },
+      { label: "Sentence enhancements", value: "/tools?tool=enhancement" },
+      { label: "Criminal filing time limits", value: "/tools?tool=sol" },
       { label: "Plea offer board", value: "/plea" },
     ],
   },
@@ -55,7 +54,6 @@ export const SITE_DIRECTORY: DirectoryGroup[] = [
       { label: "Courthouse directory", value: "/intel" },
       { label: "Bodycam preservation", value: "/bodycam" },
       { label: "Seized property", value: "/seized" },
-      { label: "Public-records letter", value: "/tools?tool=pia-letter" },
     ],
   },
   {
@@ -63,26 +61,42 @@ export const SITE_DIRECTORY: DirectoryGroup[] = [
     label: "Casework & court",
     description: "Keep the documents and prepare your next step.",
     children: [
-      { label: "Case worksheet", value: "/portal" },
+      { label: "Case worksheet (free preview)", value: "/portal" },
       { label: "Case locker", value: "/tools?tool=case-locker" },
       { label: "Blank filings", value: "/tools?tool=templates" },
       { label: "Courtroom preparation", value: "/tools?tool=etiquette" },
       { label: "Court folder checklist", value: "/tools?tool=checklist" },
       { label: "Police-stop rights", value: "/tools?tool=rights-card" },
-      { label: "All case desks", value: "/desks" },
     ],
   },
   {
     id: "family",
-    label: "Family & books",
-    description: "Family-court help, manuals and your account.",
+    label: "Family support",
+    description: "Family-court preparation and choosing the right case desk.",
     children: [
       { label: "Family court support", value: "/family" },
       { label: "First-knock checklist", value: "/tools?tool=family-knock" },
+      { label: "Choose a case desk", value: "/desks" },
+    ],
+  },
+  {
+    id: "books",
+    label: "Books & site",
+    description: "Browse manuals or return to the complete tool directory.",
+    children: [
       { label: "Books & manuals", value: "/store" },
       { label: "All free tools", value: "/tools?tool=rights-card" },
       { label: "Your account", value: "/login" },
       { label: "Homepage", value: "/" },
+    ],
+  },
+  {
+    id: "requests",
+    label: "Records requests",
+    description: "Public-information response clocks and letters.",
+    children: [
+      { label: "PIA request clock", value: "/tools?tool=pia10" },
+      { label: "Public-records letter", value: "/tools?tool=pia-letter" },
     ],
   },
 ];
