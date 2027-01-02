@@ -4,7 +4,7 @@ import { HeroEffects } from "@/components/effects/HeroEffects";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { seo } from "@/lib/seo";
 import { FolderDirectory } from "@/components/folders/FolderDirectory";
-import PaperCrumple from "@/components/PaperCrumple";
+import { CourtNotice } from "@/components/CourtNotice";
 import { GapStage } from "@/components/nfm/gap-tools";
 import { ToolStage } from "@/components/nfm/tool-stage";
 import { MISSIONS, skuById } from "@/lib/nfm/catalog";
@@ -91,22 +91,7 @@ function StartPage() {
         </p>
       </section>
 
-      <details className="paper-detail"><summary>Take a breath. Crumple the paperwork.</summary><p>A visual interaction, not a form or filing. Nothing is submitted.</p>      <section aria-label="Crumple the court notice" style={{ padding: "0 0 24px" }}>
-        <PaperCrumple
-          src="/court-paper.svg"
-          alt="UNREPRESENTED court notice — hold to crumple"
-          width={320}
-          height={400}
-          sceneHeight={420}
-          releaseBehavior="creased"
-          crumpleAmount={0.85}
-          paperColor="#f2efe9"
-          draggable
-          returnToOrigin
-        />
-      </section>
-
-</details>
+      <CourtNotice />
 
       <nav className="jump">
         <Link to="/inside">Prison, parole, revocation</Link>
