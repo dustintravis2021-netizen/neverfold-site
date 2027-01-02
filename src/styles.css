@@ -251,3 +251,7 @@ th, td { text-align: left; border-bottom: 1px solid var(--color-line); padding: 
 .site-hero__headline-effect { position: absolute; inset: 0; }
 .site-hero__headline:has(.tech-text[data-ready]) .site-hero__fallback { opacity: 0; }
 @media (max-width: 700px) { .site-hero__headline { min-height: 0; } }
+.folder-directory__grid { align-items: start; }
+.folder-category .folder-root[data-open] { margin-top: 144px; }
+.site-hero h1 > .site-hero__fallback { color: #eee8df; }
+.site-hero__headline-effect { color: #eee8df; }

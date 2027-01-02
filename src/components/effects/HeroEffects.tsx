@@ -16,7 +16,7 @@ export function HeroEffects() {
   const [capable, setCapable] = useState(false);
   useEffect(() => {
     const query = window.matchMedia(
-      "(min-width: 800px) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)",
+      "(min-width: 800px) and (prefers-reduced-motion: no-preference)",
     );
     const sync = () => {
       setCapable(query.matches);
