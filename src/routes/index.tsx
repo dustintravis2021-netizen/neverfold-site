@@ -1,7 +1,8 @@
 import { useRef } from "react";
-import { createFileRoute, Link } from "@tanstack/react-router";
+import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import Crosshair from "@/components/Crosshair";
 import FallingText from "@/components/FallingText";
+import Folder from "@/components/Folder";
 import { GapStage } from "@/components/nfm/gap-tools";
 import { ToolStage } from "@/components/nfm/tool-stage";
 import { MISSIONS, skuById } from "@/lib/nfm/catalog";
@@ -12,7 +13,17 @@ const GAP = new Set(["evict5", "family-knock", "probate30"]);
 
 export const Route = createFileRoute("/")({ component: StartPage });
 
+const INFO_TOOLS = [
+  { title: "Name Search", description: "/name", to: "/name" },
+  { title: "Seized Assets", description: "/seized", to: "/seized" },
+  { title: "Cost Calculator", description: "/cost", to: "/cost" },
+  { title: "Bodycam", description: "/bodycam", to: "/bodycam" },
+  { title: "Jail Days", description: "/jaildays", to: "/jaildays" },
+  { title: "Plea Board", description: "/plea", to: "/plea" },
+] as const;
+
 function StartPage() {
+  const navigate = useNavigate();
   const heroRef = useRef<HTMLDivElement>(null);
   const nfm = useNfm();
   const mission = MISSIONS.find((m) => m.id === nfm.fight.mission);
@@ -41,6 +52,18 @@ function StartPage() {
           with one case is more work than a court-appointed lawyer moving forty pleas.
         </p>
       </header>
+
+      <section aria-label="Pick your info" style={{ display: "flex", justifyContent: "center", padding: "48px 0 24px" }}>
+        <Folder
+          label="PICK YOUR INFO"
+          color="#B81D24"
+          variant="matte"
+          mode="flap"
+          zoomOnClick={false}
+          items={INFO_TOOLS.map(({ title, description }) => ({ title, description }))}
+          onItemClick={(_item, index) => navigate({ to: INFO_TOOLS[index].to })}
+        />
+      </section>
 
       <div className="missions" id="fights">
         {MISSIONS.map((m, i) => {
