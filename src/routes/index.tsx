@@ -6,14 +6,20 @@ import FallingText from "@/components/FallingText";
 import Folder from "@/components/Folder";
 import PaperCrumple from "@/components/PaperCrumple";
 import { GapStage } from "@/components/nfm/gap-tools";
+import { RecentArrests } from "@/components/nfm/recent-arrests";
 import { ToolStage } from "@/components/nfm/tool-stage";
+import { getRecentArrests } from "@/lib/nfm/arrests-fn";
 import { MISSIONS, skuById } from "@/lib/nfm/catalog";
 import { fmtDate, mondayAfter20, todayIso } from "@/lib/nfm/dates";
 import { deadlineOf, useNfm } from "@/lib/nfm/state";
 
 const GAP = new Set(["evict5", "family-knock", "probate30"]);
 
-export const Route = createFileRoute("/")({ head: () => seo('/','Texas Pro Se Court Tools & Manuals — UNREPRESENTED','Texas pro se deadline clocks, seized-asset and bodycam tools, jail-days counter, plea board, and Law Outlaw manuals by Dustin Anthony Travis, published by Never Fold Media.'), component: StartPage });
+export const Route = createFileRoute("/")({
+  head: () => seo('/','Texas Pro Se Court Tools & Manuals — UNREPRESENTED','Texas pro se deadline clocks, seized-asset and bodycam tools, jail-days counter, plea board, and Law Outlaw manuals by Dustin Anthony Travis, published by Never Fold Media.'),
+  loader: () => getRecentArrests(),
+  component: StartPage,
+});
 
 const INFO_TOOLS = [
   { title: "Name Search", short: "Name", description: "Find a case", to: "/name" },
@@ -25,6 +31,7 @@ const INFO_TOOLS = [
 ] as const;
 
 function StartPage() {
+  const arrests = Route.useLoaderData();
   const navigate = useNavigate();
   const heroRef = useRef<HTMLDivElement>(null);
   const nfm = useNfm();
@@ -141,6 +148,8 @@ function StartPage() {
         </article>
       </section>
 
+      <RecentArrests feed={arrests} />
+
       <section className="panel">
         <div className="eyebrow">Why the books exist</div>
         <p>
@@ -160,6 +169,11 @@ function StartPage() {
         <Link to="/tools" search={{ tool: "art17151" }}>Clocks and tickets</Link>
         <Link to="/portal">Run your paper</Link>
         <Link to="/records">Ranges</Link>
+        <Link to="/drones">Drone logs</Link>
+        <Link to="/records" search={{ view: "FORFEITURE" }}>
+          Seizures
+        </Link>
+        <Link to="/audits">Cop audits</Link>
       </nav>
     </div>
   );

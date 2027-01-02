@@ -1,17 +1,37 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { seo } from "@/lib/seo";
 import { useMemo, useState } from "react";
+import { SeizureFunds } from "@/components/nfm/seizure-funds";
 import { BLOTTER, BLOTTER_PAGE, blotterIsSex, type BlotterDay } from "@/lib/nfm/blotter";
 import { FORFEITURES, ROLL, isQuarantined, type RollKind } from "@/lib/nfm/wire";
 
-export const Route = createFileRoute("/records")({ head: () => seo('/records','Texas Court Records Desk — UNREPRESENTED','Find and read Texas court records, dockets and public information requests.'), component: NamesPage });
-
 type View = "ROLL" | "SEX" | "BLOTTER" | "FORFEITURE";
+
+export const Route = createFileRoute("/records")({
+  head: () => seo('/records','Texas Court Records Desk — UNREPRESENTED','Find and read Texas court records, dockets and public information requests.'),
+  validateSearch: (search: Record<string, unknown>): { view?: View } => {
+    if (
+      search.view === "ROLL" ||
+      search.view === "SEX" ||
+      search.view === "BLOTTER" ||
+      search.view === "FORFEITURE"
+    ) {
+      return { view: search.view };
+    }
+    return {};
+  },
+  component: NamesPage,
+});
 
 const REGISTRY = "https://publicsite.dps.texas.gov/SexOffenderRegistry";
 
 function NamesPage() {
-  const [view, setView] = useState<View>("ROLL");
+  const { view: searchView } = Route.useSearch();
+  const navigate = Route.useNavigate();
+  const view = searchView ?? "ROLL";
+  const setView = (next: View) => {
+    void navigate({ search: { view: next } });
+  };
   const sexCount = ROLL.filter((r) => isQuarantined(r.detail)).length;
 
   return (
@@ -92,7 +112,12 @@ function NamesPage() {
       {view === "ROLL" ? <RollView /> : null}
       {view === "SEX" ? <SexView /> : null}
       {view === "BLOTTER" ? <BlotterView /> : null}
-      {view === "FORFEITURE" ? <ForfeitureView /> : null}
+      {view === "FORFEITURE" ? (
+        <>
+          <ForfeitureView />
+          <SeizureFunds />
+        </>
+      ) : null}
     </div>
   );
 }
