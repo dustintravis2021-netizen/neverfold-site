@@ -31,7 +31,7 @@ export const SHELF: ShelfBook[] = [
   { sku: "TX-08", room: "TEXAS", title: "UNREPRESENTED: TX-08 Debt", desc: "Live on Gumroad.", price: 29, slug: "tx-08-debt", live: true },
   { sku: "TX-09", room: "TEXAS", title: "UNREPRESENTED: TX-09 Probate", desc: "Live on Gumroad.", price: 29, slug: "tx-09-probate", live: true },
   { sku: "LAW-TX", room: "TEXAS", title: "Law Outlaw: Texas", desc: "Live on Gumroad.", price: 29, slug: "law-outlaw-texas", live: true },
-  { sku: "OSD-01", room: "VAULT", title: "Open Source Dopamine", desc: "Live on Gumroad.", price: 39.99, slug: "open-source-dopamine", live: true },
+  { sku: "OSD-01", room: "VAULT", title: "Open Source Dopamine", desc: "Live on Gumroad.", price: 39.99, slug: "alsusj", live: true },
 ];
 
 export const ROOMS: { id: ShelfRoom | "ALL"; label: string }[] = [
