@@ -14,7 +14,7 @@
 .falling-text[data-trigger='click']:not([data-phase]) { cursor: pointer; }
 .falling-text__text {
   max-width: 100%;
-  padding: 1em;
+  padding: 0.35em 0.5em;
   box-sizing: border-box;
   line-height: 1.4;
   text-align: center;

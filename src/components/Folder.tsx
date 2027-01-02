@@ -397,7 +397,7 @@ const measureFolder = (
       : tabPosition === 'center'
         ? (w - tabW) / 2
         : w - corners[1] - 5 * scale - shoulder - tabW;
-  const docW = book ? w * 0.8 : w * 0.54;
+  const docW = book ? w * 0.8 : w * 0.62;
   return {
     book,
     scale,
@@ -960,11 +960,8 @@ const DocumentCard = ({ title, description }: { title?: string; description?: st
   <div className="folder-doc">
     {title ? <span className="folder-doc-title">{title}</span> : <span className="folder-doc-heading" />}
     {description && <span className="folder-doc-text">{description}</span>}
-    <span className="folder-doc-line" style={{ width: '92%' }} />
-    <span className="folder-doc-line" style={{ width: '84%' }} />
     <span className="folder-doc-line" style={{ width: '88%' }} />
     <span className="folder-doc-block" />
-    <span className="folder-doc-line" style={{ width: '80%' }} />
     <span className="folder-doc-line" style={{ width: '62%' }} />
   </div>
 );
