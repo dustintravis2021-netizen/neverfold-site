@@ -1,4 +1,6 @@
+import { useRef } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
+import Crosshair from "@/components/Crosshair";
 import FallingText from "@/components/FallingText";
 import { GapStage } from "@/components/nfm/gap-tools";
 import { ToolStage } from "@/components/nfm/tool-stage";
@@ -11,6 +13,7 @@ const GAP = new Set(["evict5", "family-knock", "probate30"]);
 export const Route = createFileRoute("/")({ component: StartPage });
 
 function StartPage() {
+  const heroRef = useRef<HTMLDivElement>(null);
   const nfm = useNfm();
   const mission = MISSIONS.find((m) => m.id === nfm.fight.mission);
   const flagship = skuById("TX-01");
@@ -21,7 +24,8 @@ function StartPage() {
       <header className="lead">
         <div className="eyebrow">Never Fold Media · Texas · not a law firm</div>
         <h1 className="hero-title display">What happened?</h1>
-        <div style={{ height: 240, position: "relative" }} aria-label="The system counts on you being confused. Read the playbook before your court date.">
+        <div ref={heroRef} style={{ height: 240, position: "relative" }} aria-label="The system counts on you being confused. Read the playbook before your court date.">
+          <Crosshair containerRef={heroRef} color="#B81D24" targetEffect="lock" thickness={1} opacity={0.85} smoothing={0.35} showCoordinates />
           <FallingText
             text="The system counts on you being confused. Read the playbook before your court date."
             highlightWords={["confused", "playbook"]}
