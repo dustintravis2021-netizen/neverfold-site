@@ -1,6 +1,7 @@
+import { GapStage } from "@/components/nfm/gap-tools";
+import { QuickTools } from "@/components/nfm/quick-tools";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useState } from "react";
-import { GapStage } from "@/components/nfm/gap-tools";
 import { ToolStage } from "@/components/nfm/tool-stage";
 import { ParoleCalculators } from "@/components/nfm/parole-calculators";
 import { ParoleDecoder } from "@/components/nfm/parole-decoder";
@@ -8,8 +9,6 @@ import { SetoffClock } from "@/components/nfm/setoff-clock";
 import { TOOLS } from "@/lib/nfm/catalog";
 import { HEARING_SCRIPTS, PAROLE_CODES, TRAFFIC } from "@/lib/nfm/shelf";
 import { PAROLE_FY } from "@/lib/nfm/parole-rate";
-
-const GAP = new Set(["evict5", "family-knock", "probate30"]);
 
 export const Route = createFileRoute("/tools")({
   validateSearch: (search: Record<string, unknown>) => {
@@ -22,62 +21,97 @@ export const Route = createFileRoute("/tools")({
 function ToolsPage() {
   const { tool } = Route.useSearch();
   const navigate = Route.useNavigate();
-  const [open, setOpen] = useState(tool);
+  const open = tool;
+  const [query, setQuery] = useState("");
   const groups = [...new Set(TOOLS.map((t) => t.group))];
   const active = TOOLS.find((t) => t.id === open) ?? TOOLS[0];
   const openTool = (id: string) => {
-    setOpen(id);
     void navigate({ search: { tool: id } });
   };
 
   return (
-    <div className="stack">
-      <div>
-        <div className="eyebrow">Tool box · six steps, in order</div>
-        <h1 className="display" style={{ fontSize: "clamp(40px, 10vw, 64px)", margin: 0 }}>
-          Use the one that matches the paper.
-        </h1>
-        <p className="muted">
-          Stop, then the clock, then the money, then the paper, then the courtroom. Parole is last
-          because the sentence has to exist first.
+    <div className="stack tools-directory">
+      <header className="tools-heading">
+        <div className="eyebrow">FREE WORKING TOOLS / TEXAS</div>
+        <h1>What do you need to do?</h1>
+        <p>
+          Find a deadline, prepare a letter, or understand a parole decision. Choose a tool below.
         </p>
-      </div>
-
-      <div className="chips" role="tablist" aria-label="Steps">
-        {groups.map((g) => (
-          <button
-            key={g}
-            type="button"
-            className={active.group === g ? "btn btn-amber btn-sm" : "btn btn-sm"}
-            onClick={() => {
-              const first = TOOLS.find((t) => t.group === g);
-              if (first) openTool(first.id);
-            }}
-          >
-            {g.split(" · ")[0]}
-          </button>
-        ))}
-      </div>
-
-      <div>
-        <div className="group-label">{active.group}</div>
-        <div className="chips">
-          {TOOLS.filter((t) => t.group === active.group).map((t) => (
-            <button
-              key={t.id}
-              type="button"
-              className={open === t.id ? "btn btn-amber btn-sm" : "btn btn-sm"}
-              onClick={() => openTool(t.id)}
-            >
-              {t.label}
-            </button>
-          ))}
+      </header>
+      <QuickTools />
+      <div className="tools-feature">
+        <div>
+          <span className="eyebrow">PAROLE / FI CODES &amp; REVIEW DATES</span>
+          <h2>Your FI decoder &amp; set-off clock</h2>
+          <p>
+            Decode the vote letter, check program timing and work through the next-review clock.
+          </p>
         </div>
+        <button type="button" className="btn btn-amber" onClick={() => openTool("setoff")}>
+          Open parole dashboard →
+        </button>
       </div>
-
+      <label className="tools-search">
+        Find a tool
+        <input
+          type="search"
+          value={query}
+          onChange={(event) => setQuery(event.target.value)}
+          placeholder="Try parole, bond, DWI, letter…"
+        />
+      </label>
+      <nav className="tools-category-grid" aria-label="Tools by purpose">
+        {groups.map((group) => {
+          const names: Record<string, string> = {
+            "01": "Police stops & rights",
+            "02": "Deadlines & response dates",
+            "03": "Costs & charge rules",
+            "04": "Letters & case documents",
+            "05": "Prepare for court",
+            "06": "Parole & after sentencing",
+          };
+          const title = names[group.slice(0, 2)] ?? group;
+          const list = TOOLS.filter(
+            (item) =>
+              item.group === group &&
+              `${item.label} ${title}`.toLowerCase().includes(query.toLowerCase().trim()),
+          );
+          return list.length ? (
+            <section className="tool-category" key={group}>
+              <h2>{title}</h2>
+              {list.map((item) => (
+                <button
+                  key={item.id}
+                  type="button"
+                  className={open === item.id ? "tool-choice selected" : "tool-choice"}
+                  aria-pressed={open === item.id}
+                  onClick={() => openTool(item.id)}
+                >
+                  {item.label}
+                  <span aria-hidden="true">→</span>
+                </button>
+              ))}
+            </section>
+          ) : null;
+        })}
+      </nav>
+      {query && (
+        <button className="btn" type="button" onClick={() => setQuery("")}>
+          Clear search / show all tools
+        </button>
+      )}
+      <div className="selected-tool-heading">
+        <div>
+          <span className="eyebrow">SELECTED TOOL</span>
+          <h2>{active.label}</h2>
+        </div>
+        <Link to="/tools" search={{ tool: open }}>
+          Link to this tool →
+        </Link>
+      </div>
       {open === "setoff" ? (
         <SetoffClock />
-      ) : GAP.has(open) ? (
+      ) : ["evict5", "family-knock", "probate30"].includes(open) ? (
         <GapStage key={open} toolId={open} />
       ) : (
         <ToolStage key={open} toolId={open} />
@@ -122,21 +156,27 @@ function ToolsPage() {
         <section className="stack">
           <article className="panel edge-amber">
             <div className="eyebrow">Board approval rate · {PAROLE_FY.year}</div>
-            <h2 className="display" style={{ fontSize: 48, margin: "4px 0" }}>{PAROLE_FY.rate}</h2>
+            <h2 className="display" style={{ fontSize: 48, margin: "4px 0" }}>
+              {PAROLE_FY.rate}
+            </h2>
             <p style={{ marginTop: 0 }}>
-              {PAROLE_FY.approved.toLocaleString("en-US")} approved out of {PAROLE_FY.considered.toLocaleString("en-US")} guideline-scored cases. A score is not a promise. Level 1 was approved {PAROLE_FY.levels[0].rate} of the time. Level 7 was approved {PAROLE_FY.levels[6].rate}.
+              {PAROLE_FY.approved.toLocaleString("en-US")} approved out of{" "}
+              {PAROLE_FY.considered.toLocaleString("en-US")} guideline-scored cases. A score is not
+              a promise. Level 1 was approved {PAROLE_FY.levels[0].rate} of the time. Level 7 was
+              approved {PAROLE_FY.levels[6].rate}.
             </p>
             <div className="stack">
               {PAROLE_FY.levels.map((row) => (
                 <div key={row.level} className="between">
                   <span className="mono">Level {row.level}</span>
-                  <span>{row.rate} <span className="muted">board band {row.band}</span></span>
+                  <span>
+                    {row.rate} <span className="muted">board band {row.band}</span>
+                  </span>
                 </div>
               ))}
             </div>
             <p className="muted" style={{ marginBottom: 0 }}>
-              {PAROLE_FY.note} Source:{" "}
-              <a href={PAROLE_FY.source}>{PAROLE_FY.sourceLabel}</a>.
+              {PAROLE_FY.note} Source: <a href={PAROLE_FY.source}>{PAROLE_FY.sourceLabel}</a>.
             </p>
           </article>
           <article className="panel">
@@ -150,7 +190,8 @@ function ToolsPage() {
               ))}
             </div>
             <p className="muted" style={{ marginBottom: 0 }}>
-              Reasons, warrants, and the appeal clock are on the <Link to="/inside">inside desk</Link>.
+              Reasons, warrants, and the appeal clock are on the{" "}
+              <Link to="/inside">inside desk</Link>.
             </p>
           </article>
         </section>

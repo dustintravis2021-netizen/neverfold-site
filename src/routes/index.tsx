@@ -1,103 +1,218 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
+import { CourtroomLobby } from "@/components/nfm/courtroom-lobby";
 import { GapStage } from "@/components/nfm/gap-tools";
+import { PublicRecordScrollers } from "@/components/nfm/public-record-scrollers";
+import { getRecentArrests } from "@/lib/nfm/arrests-fn";
+import { QuickTools } from "@/components/nfm/quick-tools";
+import { createFileRoute, Link } from "@tanstack/react-router";
 import { ToolStage } from "@/components/nfm/tool-stage";
 import { MISSIONS, skuById } from "@/lib/nfm/catalog";
 import { fmtDate, mondayAfter20, todayIso } from "@/lib/nfm/dates";
 import { deadlineOf, useNfm } from "@/lib/nfm/state";
 
-const GAP = new Set(["evict5", "family-knock", "probate30"]);
-
-export const Route = createFileRoute("/")({ component: StartPage });
+export const Route = createFileRoute("/")({
+  loader: () => getRecentArrests(),
+  component: StartPage,
+});
 
 function StartPage() {
+  const arrests = Route.useLoaderData();
   const nfm = useNfm();
   const mission = MISSIONS.find((m) => m.id === nfm.fight.mission);
   const flagship = skuById("TX-01");
   const inside = skuById("TX-07");
 
   return (
-    <div className="stack">
-      <header className="lead">
-        <div className="eyebrow">Never Fold Media · Texas · not a law firm</div>
-        <h1 className="hero-title display">What happened?</h1>
-        <p>
-          Pick the fight. The date is free. The manual is how you walk in ready. A prepared person
-          with one case is more work than a court-appointed lawyer moving forty pleas.
+    <div className="stack home-editorial">
+      <CourtroomLobby />
+
+      <QuickTools />
+      <PublicRecordScrollers feed={arrests} />
+
+      <section className="book-voice" aria-label="From your books">
+        <div className="eyebrow">THE MANUAL NO ONE WANTED YOU TO READ / CHAPTER 1</div>
+        <div className="book-voice-grid">
+          <figure>
+            <blockquote>“the punishment is the not-knowing.”</blockquote>
+            <figcaption>§3</figcaption>
+          </figure>
+          <figure>
+            <blockquote>“track patterns, not posters.”</blockquote>
+            <figcaption>§17</figcaption>
+          </figure>
+          <figure>
+            <blockquote>
+              “time isn’t something that happens. time is a tool. use it, or it’ll be used against
+              you.”
+            </blockquote>
+            <figcaption>§23</figcaption>
+          </figure>
+        </div>
+        <p className="muted">
+          Excerpts express the author’s perspective. Educational commentary—not case-specific legal
+          advice.
         </p>
-      </header>
+      </section>
 
-      <div className="missions" id="fights">
-        {MISSIONS.map((m, i) => {
-          const sku = skuById(m.sku);
-          const on = mission?.id === m.id;
-          return (
-            <button
-              key={m.id}
-              type="button"
-              className={on ? `mission on ${m.edge}` : `mission ${m.edge}`}
-              onClick={() => nfm.armMission(m.id, todayIso())}
-            >
-              <span className="code">{String(i + 1).padStart(2, "0")}</span>
-              <span>
-                <span className="display" style={{ fontSize: 34, display: "block" }}>
-                  {m.title}
+      <section className="situation-section" aria-labelledby="situation-heading">
+        <div className="section-heading">
+          <div>
+            <div className="eyebrow">01 / Find your footing</div>
+            <h2 id="situation-heading">What brought you here?</h2>
+          </div>
+          <p>
+            Pick the situation.
+            <br />
+            Start with the paper in your hand.
+          </p>
+        </div>
+        <div className="missions" id="fights">
+          {MISSIONS.map((m, i) => {
+            const sku = skuById(m.sku);
+            const on = mission?.id === m.id;
+            return (
+              <button
+                key={m.id}
+                type="button"
+                className={on ? `mission on ${m.edge}` : `mission ${m.edge}`}
+                onClick={() => nfm.armMission(m.id, todayIso())}
+              >
+                <span className="code">{String(i + 1).padStart(2, "0")}</span>
+                <span>
+                  <span className="display mission-title">{m.title}</span>
+                  <span className="muted" style={{ fontSize: 13 }}>
+                    {m.line}
+                  </span>
                 </span>
-                <span className="muted" style={{ fontSize: 13 }}>
-                  {m.line}
+                <span className="mission-end">
+                  <span className="badge">{sku ? `$${sku.price}` : ""}</span>
+                  <span aria-hidden="true">→</span>
                 </span>
-              </span>
-              <span className="badge">{sku ? `$${sku.price}` : ""}</span>
-            </button>
-          );
-        })}
-      </div>
+              </button>
+            );
+          })}
+        </div>
 
-      {nfm.ready && mission ? <Lane /> : null}
+        {nfm.ready && mission ? <Lane /> : null}
+      </section>
+
+      <figure className="manuscript-quote manuscript-quote-banner">
+        <div className="eyebrow">From the book / Introduction</div>
+        <blockquote>“read it like contraband. use it like a weapon.”</blockquote>
+        <figcaption>
+          <cite>The Manual No One Wanted You to Read</cite> · Introduction
+        </figcaption>
+        <Link className="btn" to="/store">
+          Explore the books →
+        </Link>
+      </figure>
 
       <section className="deck-2">
         <article className="panel edge-crimson">
           <div className="t-lbl">Inside</div>
-          <h2 className="display" style={{ fontSize: 30, margin: "4px 0" }}>In the bunk.</h2>
+          <h2 className="display" style={{ fontSize: 30, margin: "4px 0" }}>
+            In the bunk.
+          </h2>
           <p className="muted">
-            {inside?.title}. Paperback, mailed by the publisher to the jail or prison. Not from a relative.
+            {inside?.title}. Paperback, mailed by the publisher to the jail or prison. Not from a
+            relative.
           </p>
           {inside && (
-            <button type="button" className="btn btn-amber btn-sm" onClick={() => nfm.addSku(inside.id)}>
+            <button
+              type="button"
+              className="btn btn-amber btn-sm"
+              onClick={() => nfm.addSku(inside.id)}
+            >
               Add · ${inside.price}
             </button>
           )}
         </article>
         <article className="panel edge-amber">
           <div className="t-lbl">Outside</div>
-          <h2 className="display" style={{ fontSize: 30, margin: "4px 0" }}>Tonight, on a phone.</h2>
+          <h2 className="display" style={{ fontSize: 30, margin: "4px 0" }}>
+            Tonight, on a phone.
+          </h2>
           <p className="muted">
-            {flagship?.title}. For the person who can still buy, run the clock, and order the inside copy.
+            {flagship?.title}. For the person who can still buy, run the clock, and order the inside
+            copy.
           </p>
           {flagship && (
-            <button type="button" className="btn btn-amber btn-sm" onClick={() => nfm.addSku(flagship.id)}>
+            <button
+              type="button"
+              className="btn btn-amber btn-sm"
+              onClick={() => nfm.addSku(flagship.id)}
+            >
               Add · ${flagship.price}
             </button>
           )}
         </article>
       </section>
 
+      <section className="manuscript-excerpts" aria-labelledby="excerpts-heading">
+        <div className="eyebrow">In the author’s words</div>
+        <h2 id="excerpts-heading" className="display">
+          The pressure. The paper. The person.
+        </h2>
+        <div className="manuscript-quote-grid">
+          <figure className="manuscript-quote">
+            <blockquote>“the punishment is the not-knowing.”</blockquote>
+            <figcaption>
+              <cite>The Manual No One Wanted You to Read</cite> · Chapter 1, §3
+            </figcaption>
+          </figure>
+          <figure className="manuscript-quote">
+            <blockquote>“track patterns, not posters.”</blockquote>
+            <figcaption>
+              <cite>The Manual No One Wanted You to Read</cite> · Chapter 1, §17
+            </figcaption>
+          </figure>
+          <figure className="manuscript-quote">
+            <blockquote>
+              “time isn’t something that happens. time is a tool. use it, or it’ll be used against
+              you.”
+            </blockquote>
+            <figcaption>
+              <cite>The Manual No One Wanted You to Read</cite> · Chapter 1, §23
+            </figcaption>
+          </figure>
+          <figure className="manuscript-quote">
+            <blockquote>“you won’t walk out untouched, but you can walk out sharper.”</blockquote>
+            <figcaption>
+              <cite>The Manual No One Wanted You to Read</cite> · Chapter 1, §27
+            </figcaption>
+          </figure>
+        </div>
+        <p className="muted excerpt-note">
+          Excerpts present the author’s perspective, not independently verified findings about a
+          particular court, facility or person. Educational commentary—not case-specific legal
+          advice or a guarantee of a result.
+        </p>
+        <Link className="btn" to="/store">
+          Read more from Never Fold →
+        </Link>
+      </section>
+
       <section className="panel">
         <div className="eyebrow">Why the books exist</div>
         <p>
-          Justice is not the product. Speed is. Pleas in, fees out. The other side already has the paper.
-          These manuals hand it back so you can fight the case, beat the date, and make the hearing.
+          Justice is not the product. Speed is. Pleas in, fees out. The other side already has the
+          paper. These manuals hand it back so you can fight the case, beat the date, and make the
+          hearing.
         </p>
         <p className="muted" style={{ marginBottom: 0 }}>
-          If a lawyer will actually fight, hand them the book. If the one you were given is walking you to
-          a plea, the book is how you go in yourself. Nothing here says hide, lie, or break the law.
+          If a lawyer will actually fight, hand them the book. If the one you were given is walking
+          you to a plea, the book is how you go in yourself. Nothing here says hide, lie, or break
+          the law.
         </p>
       </section>
 
       <nav className="jump">
+        <Link to="/jail-help">Ector County jail help</Link>
         <Link to="/inside">Prison, parole, revocation</Link>
         <Link to="/family">Family desk</Link>
         <Link to="/intel">Courthouses</Link>
-        <Link to="/tools" search={{ tool: "art17151" }}>Clocks and tickets</Link>
+        <Link to="/tools" search={{ tool: "art17151" }}>
+          Clocks and tickets
+        </Link>
         <Link to="/portal">Run your paper · $49</Link>
         <Link to="/records">Ranges</Link>
       </nav>
@@ -156,6 +271,8 @@ function Lane() {
         </div>
       )}
 
+      {mission.id === "family" ? <FamilyScript /> : null}
+
       {mission.id === "debt" && (
         <div className="readout">
           <span className="t-lbl">Justice court · day 14 from service</span>
@@ -165,6 +282,50 @@ function Lane() {
             citations use the other date: 10:00 a.m. Monday, {fmtDate(mondayAfter20(f.servedDate))}.
             The paper you were handed says which courthouse.
           </p>
+        </div>
+      )}
+
+      {mission.id === "eviction" && (
+        <div className="stack">
+          <label className="field-label" htmlFor="evictDate">
+            Date the justice court signed the judgment
+          </label>
+          <input
+            id="evictDate"
+            type="date"
+            value={f.evictDate}
+            onChange={(e) => nfm.patchFight({ evictDate: e.target.value })}
+          />
+          <div className="readout">
+            <span className="t-lbl">Appeal by the 5th day</span>
+            <strong>{fmtDate(due)}</strong>
+            <p style={{ margin: "8px 0 0" }}>
+              TRCP 510. File the bond, the cash deposit, or the inability statement in the justice
+              court within 5 days after the judgment is signed. Educational sketch.
+            </p>
+          </div>
+        </div>
+      )}
+
+      {mission.id === "probate" && (
+        <div className="stack">
+          <label className="field-label" htmlFor="deathDate">
+            Date of death
+          </label>
+          <input
+            id="deathDate"
+            type="date"
+            value={f.deathDate}
+            onChange={(e) => nfm.patchFight({ deathDate: e.target.value })}
+          />
+          <div className="readout">
+            <span className="t-lbl">Book map · day 30 · not a filing bar</span>
+            <strong>{fmtDate(due)}</strong>
+            <p style={{ margin: "8px 0 0" }}>
+              Will or no will is a decision, not a guess. A dead person’s debts do not automatically
+              move into your name. This date is the manual’s first window.
+            </p>
+          </div>
         </div>
       )}
 
@@ -180,7 +341,11 @@ function Lane() {
         )}
 
       {mission.tools.map((id) =>
-        GAP.has(id) ? <GapStage key={id} toolId={id} /> : <ToolStage key={id} toolId={id} />,
+        ["evict5", "family-knock", "probate30"].includes(id) ? (
+          <GapStage key={id} toolId={id} />
+        ) : (
+          <ToolStage key={id} toolId={id} />
+        ),
       )}
 
       {mission.id === "criminal" && (
@@ -189,12 +354,37 @@ function Lane() {
           manual. That is the paper they hope you never request.
         </p>
       )}
-      {mission.id === "family" && (
-        <p className="mono muted">
-          Educational. A CPS case and a custody case are not the same filing.{" "}
-          <Link to="/family">The family desk has the jail rules and the book.</Link>
-        </p>
-      )}
     </section>
+  );
+}
+
+function FamilyScript() {
+  const steps = [
+    [
+      "At the door",
+      "Ask for the name, the agency ID, and a card. Write all three down before you say anything else.",
+    ],
+    [
+      "The talk",
+      "Calm and short. You do not have to invite them in. You do not have to guess at their questions.",
+    ],
+    [
+      "On paper",
+      "If they want something from you, ask for it in writing. A conversation on the porch is not a record.",
+    ],
+  ];
+  return (
+    <div className="stack">
+      {steps.map(([t, d]) => (
+        <div key={t} className="panel">
+          <strong>{t}</strong>
+          <div className="muted">{d}</div>
+        </div>
+      ))}
+      <p className="mono muted">
+        Educational. A CPS case and a custody case are not the same filing.{" "}
+        <Link to="/family">The family desk has the jail rules and the book.</Link>
+      </p>
+    </div>
   );
 }
