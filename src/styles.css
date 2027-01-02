@@ -281,3 +281,11 @@ th, td { text-align: left; border-bottom: 1px solid var(--color-line); padding: 
 @keyframes public-feed-drift { to { transform: translateX(-50%); } }
 @media (max-width: 550px) { .feed-card { width: 280px; padding: 18px; } }
 @media (prefers-reduced-motion: reduce) { .feed-track { animation: none; } .feed-repeat { display: none; } }
+
+/* Uploaded motion background remains visible even where WebGPU is unavailable. */
+.site-hero__live-background { position: absolute; inset: 0; z-index: -2; pointer-events: none; overflow: hidden; }
+.site-hero__shape-poster, .site-hero__shape-video { position: absolute; right: 0; top: 0; width: 100%; height: 100%; object-fit: cover; opacity: .26; }
+.site-hero__shape-poster { object-fit: contain; object-position: 85% center; opacity: .12; }
+.site-hero__live-background .shape-waves { position: absolute; inset: 0; opacity: .38; }
+.site-hero__live-background:has(.shape-waves[data-ready='true']) .site-hero__shape-video { display: none; }
+.site-hero__live-background::after { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, #080809eb 0%, #080809a0 48%, #08080930 100%); }

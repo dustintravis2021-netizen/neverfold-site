@@ -1,5 +1,6 @@
 import { lazy, Suspense, useEffect, useState, Component, type ReactNode } from "react";
 const TechText = lazy(() => import("./vendor/TechText"));
+const ShapeWaves = lazy(() => import("./vendor/ShapeWaves"));
 const FluidGlass = lazy(() => import("./vendor/FluidGlass"));
 class EffectBoundary extends Component<{ children: ReactNode }, { failed: boolean }> {
   state = { failed: false };
@@ -28,6 +29,60 @@ export function HeroEffects() {
   }, []);
   return (
     <header className="site-hero">
+      <div className="site-hero__live-background" aria-hidden="true">
+        <img
+          className="site-hero__shape-poster"
+          src="/hero-shapes.svg"
+          alt=""
+          width="1024"
+          height="1024"
+        />
+        {enabled && (
+          <>
+            <video
+              className="site-hero__shape-video"
+              autoPlay
+              muted
+              loop
+              playsInline
+              preload="metadata"
+            >
+              <source src="/hero-shapes.webm" type="video/webm" />
+              <source src="/hero-shapes.mp4" type="video/mp4" />
+            </video>
+            <EffectBoundary>
+              <Suspense fallback={null}>
+                <ShapeWaves
+                  text="NEVER FOLD"
+                  onError={undefined}
+                  fontWeight={500}
+                  textSize={0.6}
+                  shapes="mixed"
+                  cellSize={10}
+                  dotSize={0.75}
+                  color="#c93742"
+                  hoverColor="#f5d0d0"
+                  backgroundColor="#080809"
+                  speed={0.6}
+                  scale={0.8}
+                  contrast={1}
+                  brightness={0.23}
+                  flow={1.5}
+                  direction={220}
+                  fade={0.25}
+                  interactive={false}
+                  splashRadius={40}
+                  splashStrength={0.4}
+                  glow={0.4}
+                  intro={true}
+                  introDuration={1.6}
+                  paused={false}
+                />
+              </Suspense>
+            </EffectBoundary>
+          </>
+        )}
+      </div>
       {enabled && (
         <div className="site-hero__glass" aria-hidden="true">
           <EffectBoundary>
