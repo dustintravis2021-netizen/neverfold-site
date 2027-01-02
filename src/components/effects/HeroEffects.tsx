@@ -47,11 +47,11 @@ export function HeroEffects() {
                 interaction="static"
                 position={[0.83, 0.56]}
                 background="transparent"
-                color="#b81d24"
-                tint={0.35}
+                color="#ffffff"
+                tint={0}
                 refraction={0.62}
                 dispersion={0.05}
-                frost={0.15}
+                frost={0}
                 reflection={0.65}
                 shadow={0.2}
                 morphOnClick={false}
