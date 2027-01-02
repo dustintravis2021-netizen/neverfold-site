@@ -1,6 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { seo } from "@/lib/seo";
-import { useState } from "react";
 import { GapStage } from "@/components/nfm/gap-tools";
 import { ToolStage } from "@/components/nfm/tool-stage";
 import { ParoleCalculators } from "@/components/nfm/parole-calculators";
@@ -23,11 +22,10 @@ export const Route = createFileRoute("/tools")({ head: () => seo('/tools','Free 
 function ToolsPage() {
   const { tool } = Route.useSearch();
   const navigate = Route.useNavigate();
-  const [open, setOpen] = useState(tool);
+  const open = tool;
   const groups = [...new Set(TOOLS.map((t) => t.group))];
   const active = TOOLS.find((t) => t.id === open) ?? TOOLS[0];
   const openTool = (id: string) => {
-    setOpen(id);
     void navigate({ search: { tool: id } });
   };
 

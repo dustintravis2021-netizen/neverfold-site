@@ -1,3 +1,4 @@
+import { SiteMenu } from "@/components/navigation/SiteMenu";
 import { Link, useRouterState } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { UserButton } from "@/lib/auth/gates";
@@ -6,16 +7,6 @@ import { useCurrentUserState } from "@/lib/auth/use-current-user";
 import { CIVIL_ROWS, MISSIONS } from "@/lib/nfm/catalog";
 import { pad, splitRemain } from "@/lib/nfm/dates";
 import { deadlineOf, useNfm } from "@/lib/nfm/state";
-
-const NAV = [
-  { to: "/", label: "Start Here" },
-  { to: "/family", label: "Family Court" },
-  { to: "/inside", label: "Prison / TDCJ" },
-  { to: "/store", label: "Book Store" },
-  { to: "/records", label: "Case Search" },
-  { to: "/tools", label: "Free Tools" },
-  { to: "/portal", label: "My Case" },
-] as const;
 
 const DOCK = [
   { to: "/", label: "Home" },
@@ -49,11 +40,7 @@ export function Shell({ children }: { children: React.ReactNode }) {
           <AccountSlot />
           <button type="button" className="btn btn-amber btn-sm" onClick={() => nfm.setDrawer("pack")}>Cart ({nfm.pack.length})</button>
         </div>
-        <nav className="desk-nav" aria-label="Primary">
-          {NAV.map((item) => (
-            <Link key={item.to} to={item.to} className={path === item.to ? "active" : undefined}>{item.label}</Link>
-          ))}
-        </nav>
+        <SiteMenu />
       </header>
       {mission && remain && (
         <Link to="/" className={`clock-strip ${tone} ${hot ? "pulse" : ""}`}>

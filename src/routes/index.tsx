@@ -1,10 +1,10 @@
-import { useRef } from "react";
-import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
+import { PublicRecordScrollers } from "@/components/nfm/public-record-scrollers";
+import { ARREST_SNAPSHOT } from "@/lib/nfm/arrests-snapshot";
+import { HeroEffects } from "@/components/effects/HeroEffects";
+import { createFileRoute, Link } from "@tanstack/react-router";
 import { seo } from "@/lib/seo";
-import Crosshair from "@/components/Crosshair";
-import FallingText from "@/components/FallingText";
-import Folder from "@/components/Folder";
-import PaperCrumple from "@/components/PaperCrumple";
+import { FolderDirectory } from "@/components/folders/FolderDirectory";
+import { CourtNotice } from "@/components/CourtNotice";
 import { GapStage } from "@/components/nfm/gap-tools";
 import { ToolStage } from "@/components/nfm/tool-stage";
 import { MISSIONS, skuById } from "@/lib/nfm/catalog";
@@ -15,18 +15,7 @@ const GAP = new Set(["evict5", "family-knock", "probate30"]);
 
 export const Route = createFileRoute("/")({ head: () => seo('/','Texas Pro Se Court Tools & Manuals — UNREPRESENTED','Texas pro se deadline clocks, seized-asset and bodycam tools, jail-days counter, plea board, and Law Outlaw manuals by Dustin Anthony Travis, published by Never Fold Media.'), component: StartPage });
 
-const INFO_TOOLS = [
-  { title: "Name Search", short: "Name", description: "Find a case", to: "/name" },
-  { title: "Seized Assets", short: "Seized", description: "They took it?", to: "/seized" },
-  { title: "Cost Calculator", short: "Cost", description: "What it costs", to: "/cost" },
-  { title: "Bodycam", short: "Bodycam", description: "Save the video", to: "/bodycam" },
-  { title: "Jail Days", short: "Jail Days", description: "Count the days", to: "/jaildays" },
-  { title: "Plea Board", short: "Plea", description: "Compare offers", to: "/plea" },
-] as const;
-
 function StartPage() {
-  const navigate = useNavigate();
-  const heroRef = useRef<HTMLDivElement>(null);
   const nfm = useNfm();
   const mission = MISSIONS.find((m) => m.id === nfm.fight.mission);
   const flagship = skuById("TX-01");
@@ -34,61 +23,10 @@ function StartPage() {
 
   return (
     <div className="stack">
-      <header className="lead">
-        <div className="eyebrow">Never Fold Media · Texas · not a law firm</div>
-        <h1 className="hero-title display">What happened?</h1>
-        <div ref={heroRef} style={{ height: 148, position: "relative", margin: "-6px 0 -2px" }} aria-label="The system counts on you being confused. Read the playbook before your court date.">
-          <Crosshair containerRef={heroRef} color="#B81D24" targetEffect="lock" thickness={1} opacity={0.85} smoothing={0.35} showCoordinates />
-          <FallingText
-            text="The system counts on you being confused. Read the playbook before your court date."
-            highlightWords={["confused", "playbook"]}
-            trigger="click"
-            fontSize="clamp(1.25rem, 4vw, 2rem)"
-            gravity={1}
-            restoreDelay={2}
-            accentColor="#B81D24"
-          />
-        </div>
-        <p className="muted" style={{ margin: "2px 0 8px", fontSize: 13 }}>Tap the words to scatter them.</p>
-        <p>
-          Pick the fight. The date is free. The manual is how you walk in ready. A prepared person
-          with one case is more work than a court-appointed lawyer moving forty pleas.
-        </p>
-      </header>
+      <HeroEffects />
 
-      <section aria-label="Pick your info" style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: 16, padding: "18px 0 20px" }}>
-        <Folder
-          label="PICK YOUR INFO"
-          color="#B81D24"
-          variant="matte"
-          mode="flap"
-          zoomOnClick={false}
-          size={1.2}
-          items={INFO_TOOLS.map(({ short, description }) => ({ title: short, description }))}
-          onItemClick={(_item, index) => navigate({ to: INFO_TOOLS[index].to })}
-        />
-        <div>
-          <p className="muted" style={{ textAlign: "center" }}>Tap the folder, then tap a paper — or use these links:</p>
-          <nav aria-label="Info tools" className="row" style={{ justifyContent: "center", flexWrap: "wrap" }}>
-            {INFO_TOOLS.map((t) => <Link key={t.to} className="btn btn-sm" to={t.to}>{t.title}</Link>)}
-          </nav>
-        </div>
-      </section>
-
-      <section aria-label="Crumple the court notice" style={{ padding: "0 0 24px" }}>
-        <PaperCrumple
-          src="/court-paper.svg"
-          alt="UNREPRESENTED court notice — hold to crumple"
-          width={320}
-          height={400}
-          sceneHeight={420}
-          releaseBehavior="creased"
-          crumpleAmount={0.85}
-          paperColor="#f2efe9"
-          draggable
-          returnToOrigin
-        />
-      </section>
+      <FolderDirectory />
+      <PublicRecordScrollers feed={ARREST_SNAPSHOT} />
 
       <div className="missions" id="fights">
         {MISSIONS.map((m, i) => {
@@ -152,6 +90,8 @@ function StartPage() {
           a plea, the book is how you go in yourself. Nothing here says hide, lie, or break the law.
         </p>
       </section>
+
+      <CourtNotice />
 
       <nav className="jump">
         <Link to="/inside">Prison, parole, revocation</Link>
