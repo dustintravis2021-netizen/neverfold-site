@@ -61,9 +61,10 @@ export function Shell({ children }: { children: React.ReactNode }) {
           <div className="clock-nums">{remain.past ? "+" : ""}{pad(remain.days)}:{pad(remain.hours)}:{pad(remain.mins)}:{pad(remain.secs)}</div>
         </Link>
       )}
-      <div className="page">{children}</div>
+      <main className="page">{children}</main>
       <footer className="site-footer">
         <div className="display" style={{ fontSize: 22 }}>NEVER FOLD</div>
+        <nav aria-label="Texas pro se resources" className="row" style={{flexWrap:"wrap",gap:12}}>{[["/tools","Free Texas pro se tools"],["/seized","Seized asset clock"],["/bodycam","Bodycam delete clock"],["/jaildays","Jail days counter"],["/cost","Court cost estimator"],["/plea","Plea offer board"],["/family","Texas family court desk"],["/inside","TDCJ family help"],["/store","Texas pro se manuals"]].map(([to,label])=><Link key={to} to={to as never}>{label}</Link>)}</nav>
         <div>Educational manuals and public records. Not legal advice. Not a law firm.</div>
         <div className="row">
           <button type="button" className="btn btn-crimson btn-sm" onClick={() => nfm.setDrawer("takedown")}>Correction</button>
@@ -79,10 +80,10 @@ export function Shell({ children }: { children: React.ReactNode }) {
       {nfm.drawer && (
         <>
           <button type="button" className="sheet-back" aria-label="Close" onClick={() => nfm.setDrawer(null)} />
-          <aside className="sheet" role="dialog" aria-modal="true"><DrawerBody /></aside>
+          <aside className="sheet" role="dialog" aria-modal="true" aria-label="Panel"><DrawerBody /></aside>
         </>
       )}
-      {nfm.toast && <div className="toast">{nfm.toast}</div>}
+      {nfm.toast && <div className="toast" role="status" aria-live="polite">{nfm.toast}</div>}
       <pre id="pia-print" style={{ display: "none" }} />
     </div>
   );
@@ -116,14 +117,13 @@ function SheetHead({ title }: { title: string }) {
 
 function PackSheet() {
   const nfm = useNfm();
-  const { subtotal, pct, disc, total } = nfm.packMath;
+  const { subtotal } = nfm.packMath;
   const live = nfm.pack.filter((s) => s.live && s.url);
   const held = nfm.pack.filter((s) => !(s.live && s.url));
   return (
     <>
       <SheetHead title="Litigation pack" />
-      <p className="muted">Each live title opens its own Gumroad page. The percent is site math. Gumroad does not charge it.</p>
-      <div className="mono" style={{ marginBottom: 8 }}>Site math {Math.round(pct * 100)}%</div>
+      <p className="muted">Each live title checks out on its own Gumroad page at the price shown. No bundle discount is applied.</p>
       <div className="stack">
         {nfm.pack.length === 0 && <p className="mono muted">Pack is empty.</p>}
         {nfm.pack.map((s) => (
@@ -132,14 +132,12 @@ function PackSheet() {
               <div className="mono" style={{ color: "var(--color-amber)", fontSize: 11 }}>{s.id} · ${s.price}</div>
               <strong>{s.title}</strong>
             </div>
-            <button type="button" className="btn btn-sm" onClick={() => nfm.removeSku(s.id)}>×</button>
+            <button type="button" className="btn btn-sm" aria-label={`Remove ${s.title} from pack`} onClick={() => nfm.removeSku(s.id)}>Remove</button>
           </div>
         ))}
       </div>
       <div className="stack" style={{ marginTop: 12 }}>
-        <div className="between mono"><span>List</span><span>${subtotal.toFixed(2)}</span></div>
-        <div className="between mono"><span>Not charged by Gumroad</span><span>-${disc.toFixed(2)}</span></div>
-        <div className="between"><span className="display" style={{ fontSize: 28 }}>If it matched</span><span className="display" style={{ fontSize: 28, color: "var(--color-amber)" }}>${total.toFixed(2)}</span></div>
+        <div className="between"><span className="display" style={{ fontSize: 28 }}>List total</span><span className="display" style={{ fontSize: 28, color: "var(--color-amber)" }}>${subtotal.toFixed(2)}</span></div>
         {live.map((s) => (
           <a key={s.id} className="btn btn-amber" href={s.url} target="_blank" rel="noreferrer">Checkout {s.id}</a>
         ))}
