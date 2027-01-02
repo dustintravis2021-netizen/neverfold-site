@@ -55,9 +55,9 @@ export function HeroEffects() {
                 reflection={0.65}
                 shadow={0.2}
                 morphOnClick={false}
-                idle={false}
+                idle={true}
                 intro={false}
-                spin={0}
+                spin={0.3}
                 maxDevicePixelRatio={1}
               />
             </Suspense>

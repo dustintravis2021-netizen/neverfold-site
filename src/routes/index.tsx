@@ -1,3 +1,5 @@
+import { PublicRecordScrollers } from "@/components/nfm/public-record-scrollers";
+import { ARREST_SNAPSHOT } from "@/lib/nfm/arrests-snapshot";
 import { HeroEffects } from "@/components/effects/HeroEffects";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { seo } from "@/lib/seo";
@@ -24,6 +26,7 @@ function StartPage() {
       <HeroEffects />
 
       <FolderDirectory />
+      <PublicRecordScrollers feed={ARREST_SNAPSHOT} />
 
       <div className="missions" id="fights">
         {MISSIONS.map((m, i) => {
