@@ -3,6 +3,7 @@ import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import Crosshair from "@/components/Crosshair";
 import FallingText from "@/components/FallingText";
 import Folder from "@/components/Folder";
+import PaperCrumple from "@/components/PaperCrumple";
 import { GapStage } from "@/components/nfm/gap-tools";
 import { ToolStage } from "@/components/nfm/tool-stage";
 import { MISSIONS, skuById } from "@/lib/nfm/catalog";
@@ -62,6 +63,21 @@ function StartPage() {
           zoomOnClick={false}
           items={INFO_TOOLS.map(({ title, description }) => ({ title, description }))}
           onItemClick={(_item, index) => navigate({ to: INFO_TOOLS[index].to })}
+        />
+      </section>
+
+      <section aria-label="Crumple the court notice" style={{ padding: "0 0 24px" }}>
+        <PaperCrumple
+          src="/court-paper.svg"
+          alt="UNREPRESENTED court notice — hold to crumple"
+          width={320}
+          height={400}
+          sceneHeight={520}
+          releaseBehavior="creased"
+          crumpleAmount={0.85}
+          paperColor="#f2efe9"
+          draggable
+          returnToOrigin
         />
       </section>
 
