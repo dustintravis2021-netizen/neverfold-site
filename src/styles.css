@@ -193,3 +193,13 @@ th, td { text-align: left; border-bottom: 1px solid var(--color-line); padding: 
   body.printing-pia #pia-print, body.printing-pia #pia-print * { visibility: visible; }
   body.printing-pia #pia-print { white-space: pre-wrap; color: #000; background: #fff; position: absolute; top: 0; left: 0; }
 }
+
+/* Supplied React Bits branch navigation, adapted for the existing shell. */
+.site-branched-menu { position: relative; flex: 1 0 100%; order: 3; }
+.site-branched-menu > summary { min-height: 48px; display: flex; align-items: center; justify-content: space-between; gap: 24px; padding: 0 16px; border: 1px solid var(--color-line-strong); background: var(--color-surface); color: var(--color-ink); font: 13px var(--font-mono); cursor: pointer; list-style: none; }
+.site-branched-menu > summary::-webkit-details-marker { display: none; }
+.site-branched-menu > summary > span { color: #ef7777; font-size: 24px; }
+.site-branched-menu[open] > summary > span { transform: rotate(45deg); }
+.site-branched-menu__panel { position: absolute; z-index: 46; right: 0; top: calc(100% + 8px); width: min(380px, calc(100vw - 24px)); max-height: min(70dvh, 720px); overflow-y: auto; padding: 22px; background: var(--color-bg); color: var(--color-ink); border: 1px solid var(--color-line-strong); border-top: 2px solid #b83e45; box-shadow: 0 22px 60px #0009; }
+.site-branched-menu__caption { color: var(--color-muted); font: 9px/1.7 var(--font-mono); letter-spacing: .08em; margin-bottom: 16px; }
+.site-branched-menu > summary:focus-visible { outline: 2px solid #ef7777; outline-offset: 3px; }
