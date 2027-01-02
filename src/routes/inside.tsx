@@ -89,11 +89,11 @@ function InsideDesk() {
               <li>Do not mail it from your kitchen with notes in the margin. That copy gets read, and sometimes it never arrives.</li>
               <li>An appointed lawyer on the appeal is a right. The book is how you know whether they used it.</li>
             </ul>
-            <button type="button" className="btn btn-amber btn-block" onClick={() => nfm.addSku(book.id)}>
-              Add the inside edition
+            <button type="button" className="btn btn-amber btn-block" disabled={!book.url} onClick={() => nfm.addSku(book.id)}>
+              {book.url ? "Add the inside edition" : "Coming soon"}
             </button>
-            <a className="btn btn-block" href={book.url} target="_blank" rel="noreferrer">
-              Buy it now
+            <a className="btn btn-block" href={book.url || "/store"}>
+              {book.url ? "Buy it now" : "See the store"}
             </a>
           </article>
         ) : null}
