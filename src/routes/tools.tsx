@@ -34,7 +34,7 @@ function ToolsPage() {
   return (
     <div className="stack">
       <div>
-        <div className="eyebrow">Tool box · six steps, in order</div>
+        <div className="eyebrow">Free tools · pick your step</div>
         <h1 className="display" style={{ fontSize: "clamp(40px, 10vw, 64px)", margin: 0 }}>
           Use the one that matches the paper.
         </h1>
@@ -55,14 +55,13 @@ function ToolsPage() {
               if (first) openTool(first.id);
             }}
           >
-            {g.split(" · ")[0]}
+            {g.replace(" · ", " — ")}
           </button>
         ))}
       </div>
 
       <div>
-        <div className="group-label">{active.group}</div>
-        <div className="chips">
+        <div className="chips" aria-label="Tools in this step">
           {TOOLS.filter((t) => t.group === active.group).map((t) => (
             <button
               key={t.id}

@@ -16,12 +16,12 @@ const GAP = new Set(["evict5", "family-knock", "probate30"]);
 export const Route = createFileRoute("/")({ head: () => seo('/','Texas Pro Se Court Tools & Manuals — UNREPRESENTED','Texas pro se deadline clocks, seized-asset and bodycam tools, jail-days counter, plea board, and Law Outlaw manuals by Dustin Anthony Travis, published by Never Fold Media.'), component: StartPage });
 
 const INFO_TOOLS = [
-  { title: "Name Search", description: "/name", to: "/name" },
-  { title: "Seized Assets", description: "/seized", to: "/seized" },
-  { title: "Cost Calculator", description: "/cost", to: "/cost" },
-  { title: "Bodycam", description: "/bodycam", to: "/bodycam" },
-  { title: "Jail Days", description: "/jaildays", to: "/jaildays" },
-  { title: "Plea Board", description: "/plea", to: "/plea" },
+  { title: "Name Search", short: "Name", description: "Find a case", to: "/name" },
+  { title: "Seized Assets", short: "Seized", description: "They took it?", to: "/seized" },
+  { title: "Cost Calculator", short: "Cost", description: "What it costs", to: "/cost" },
+  { title: "Bodycam", short: "Bodycam", description: "Save the video", to: "/bodycam" },
+  { title: "Jail Days", short: "Jail Days", description: "Count the days", to: "/jaildays" },
+  { title: "Plea Board", short: "Plea", description: "Compare offers", to: "/plea" },
 ] as const;
 
 function StartPage() {
@@ -37,33 +37,34 @@ function StartPage() {
       <header className="lead">
         <div className="eyebrow">Never Fold Media · Texas · not a law firm</div>
         <h1 className="hero-title display">What happened?</h1>
-        <div ref={heroRef} style={{ height: 240, position: "relative" }} aria-label="The system counts on you being confused. Read the playbook before your court date.">
+        <div ref={heroRef} style={{ height: 148, position: "relative", margin: "-6px 0 -2px" }} aria-label="The system counts on you being confused. Read the playbook before your court date.">
           <Crosshair containerRef={heroRef} color="#B81D24" targetEffect="lock" thickness={1} opacity={0.85} smoothing={0.35} showCoordinates />
           <FallingText
             text="The system counts on you being confused. Read the playbook before your court date."
             highlightWords={["confused", "playbook"]}
             trigger="click"
-            fontSize="clamp(1.4rem, 4.5vw, 2.4rem)"
+            fontSize="clamp(1.25rem, 4vw, 2rem)"
             gravity={1}
             restoreDelay={2}
             accentColor="#B81D24"
           />
         </div>
-        <p className="muted">Tap the words above to scatter them.</p>
+        <p className="muted" style={{ margin: "2px 0 8px", fontSize: 13 }}>Tap the words to scatter them.</p>
         <p>
           Pick the fight. The date is free. The manual is how you walk in ready. A prepared person
           with one case is more work than a court-appointed lawyer moving forty pleas.
         </p>
       </header>
 
-      <section aria-label="Pick your info" style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: 16, padding: "32px 0 24px" }}>
+      <section aria-label="Pick your info" style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: 16, padding: "18px 0 20px" }}>
         <Folder
           label="PICK YOUR INFO"
           color="#B81D24"
           variant="matte"
           mode="flap"
           zoomOnClick={false}
-          items={INFO_TOOLS.map(({ title, description }) => ({ title, description }))}
+          size={1.2}
+          items={INFO_TOOLS.map(({ short, description }) => ({ title: short, description }))}
           onItemClick={(_item, index) => navigate({ to: INFO_TOOLS[index].to })}
         />
         <div>

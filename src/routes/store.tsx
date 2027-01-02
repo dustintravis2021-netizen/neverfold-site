@@ -12,7 +12,9 @@ const FILTERS = ROOMS;
 function StorePage() {
   const nfm = useNfm();
   const [filter, setFilter] = useState<ShelfRoom | "ALL">("ALL");
-  const list = SKUS.filter((s) => filter === "ALL" || s.room === filter);
+  const list = SKUS.filter((s) => filter === "ALL" || s.room === filter).sort((a, b) => Number(!!b.live) - Number(!!a.live));
+  const liveList = list.filter((s) => s.live && s.url);
+  const soonList = list.filter((s) => !(s.live && s.url));
 
   return (
     <div className="stack">
@@ -30,7 +32,7 @@ function StorePage() {
       <div>
 <p className="eyebrow">Memberships</p>
 <h2 className="display" style={{ fontSize: 32 }}>Docket Watch &amp; War Room</h2>
-<div className="sku-grid">
+<div className="sku-grid membership-grid">
 {MEMBERSHIPS.map((m) => (
 <article key={m.id} className="panel" style={{ display: "flex", flexDirection: "column", gap: 10 }}>
 <div className="between"><span className="badge badge-amber">{m.id}</span><span className="display" style={{ fontSize: 28, color: "var(--color-amber)" }}>{"$"}{m.price}/{m.period}</span></div>
@@ -54,11 +56,22 @@ function StorePage() {
           </button>
         ))}
       </div>
-      <div className="sku-grid">
-        {list.map((s) => (
-          <SkuCard key={s.id} sku={s} inPack={nfm.pack.some((p) => p.id === s.id)} onAdd={() => nfm.addSku(s.id)} />
-        ))}
-      </div>
+      {liveList.length > 0 && (<>
+        <h2 className="display" style={{ fontSize: 28, margin: "8px 0 0" }}>Buy now</h2>
+        <div className="sku-grid">
+          {liveList.map((s) => (
+            <SkuCard key={s.id} sku={s} inPack={nfm.pack.some((p) => p.id === s.id)} onAdd={() => nfm.addSku(s.id)} />
+          ))}
+        </div>
+      </>)}
+      {soonList.length > 0 && (<>
+        <h2 className="display" style={{ fontSize: 28, margin: "8px 0 0" }}>Coming soon</h2>
+        <div className="sku-grid">
+          {soonList.map((s) => (
+            <SkuCard key={s.id} sku={s} inPack={nfm.pack.some((p) => p.id === s.id)} onAdd={() => nfm.addSku(s.id)} />
+          ))}
+        </div>
+      </>)}
     </div>
   );
 }
@@ -68,7 +81,7 @@ function SkuCard({ sku, inPack, onAdd }: { sku: Sku; inPack: boolean; onAdd: () 
     <article className="panel" style={{ display: "flex", flexDirection: "column", gap: 10 }}>
       <div className="between">
         <span className={sku.type === "BUNDLE" ? "badge badge-amber" : sku.type === "DATA" ? "badge badge-olive" : "badge"}>
-          {sku.id} · {sku.tag}
+          {sku.live ? "● Buy now" : "Coming soon"} · {sku.tag}
         </span>
         <span className="display" style={{ fontSize: 28, color: "var(--color-amber)" }}>
           ${sku.price}
@@ -78,7 +91,7 @@ function SkuCard({ sku, inPack, onAdd }: { sku: Sku; inPack: boolean; onAdd: () 
       <div className="muted">{sku.desc}</div>
       <div className="row" style={{ marginTop: "auto" }}>
         {sku.live && sku.url ? (<><button type="button" className="btn btn-amber btn-sm" onClick={onAdd}>
-          {inPack ? "In pack" : "+ Pack"}
+          {inPack ? "In cart ✓" : "Add to cart"}
         </button>
         <a className="btn btn-sm" href={sku.url} target="_blank" rel="noreferrer">
           Buy</a></>) : (<span className="btn btn-sm" aria-disabled="true">Coming soon</span>)}
