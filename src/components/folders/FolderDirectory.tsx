@@ -83,6 +83,7 @@ export function FolderDirectory() {
                   mode="flap"
                   layout="stack"
                   zoomOnClick={false}
+                  closeOnOutsideClick={false}
                   draggable={false}
                   intro={false}
                   tilt={0}
