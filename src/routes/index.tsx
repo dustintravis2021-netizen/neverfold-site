@@ -1,4 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
+import FallingText from "@/components/FallingText";
 import { GapStage } from "@/components/nfm/gap-tools";
 import { ToolStage } from "@/components/nfm/tool-stage";
 import { MISSIONS, skuById } from "@/lib/nfm/catalog";
@@ -20,6 +21,17 @@ function StartPage() {
       <header className="lead">
         <div className="eyebrow">Never Fold Media · Texas · not a law firm</div>
         <h1 className="hero-title display">What happened?</h1>
+        <div style={{ height: 240, position: "relative" }} aria-label="The system counts on you being confused. Read the playbook before your court date.">
+          <FallingText
+            text="The system counts on you being confused. Read the playbook before your court date."
+            highlightWords={["confused", "playbook"]}
+            trigger="hover"
+            fontSize="clamp(1.4rem, 4.5vw, 2.4rem)"
+            gravity={1}
+            restoreDelay={2}
+            accentColor="#B81D24"
+          />
+        </div>
         <p>
           Pick the fight. The date is free. The manual is how you walk in ready. A prepared person
           with one case is more work than a court-appointed lawyer moving forty pleas.
