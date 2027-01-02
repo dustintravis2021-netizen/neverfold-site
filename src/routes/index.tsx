@@ -1,9 +1,9 @@
 import { useRef } from "react";
-import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
 import { seo } from "@/lib/seo";
 import Crosshair from "@/components/Crosshair";
 import FallingText from "@/components/FallingText";
-import Folder from "@/components/Folder";
+import { FolderDirectory } from "@/components/folders/FolderDirectory";
 import PaperCrumple from "@/components/PaperCrumple";
 import { GapStage } from "@/components/nfm/gap-tools";
 import { ToolStage } from "@/components/nfm/tool-stage";
@@ -15,17 +15,7 @@ const GAP = new Set(["evict5", "family-knock", "probate30"]);
 
 export const Route = createFileRoute("/")({ head: () => seo('/','Texas Pro Se Court Tools & Manuals — UNREPRESENTED','Texas pro se deadline clocks, seized-asset and bodycam tools, jail-days counter, plea board, and Law Outlaw manuals by Dustin Anthony Travis, published by Never Fold Media.'), component: StartPage });
 
-const INFO_TOOLS = [
-  { title: "Name Search", short: "Name", description: "Find a case", to: "/name" },
-  { title: "Seized Assets", short: "Seized", description: "They took it?", to: "/seized" },
-  { title: "Cost Calculator", short: "Cost", description: "What it costs", to: "/cost" },
-  { title: "Bodycam", short: "Bodycam", description: "Save the video", to: "/bodycam" },
-  { title: "Jail Days", short: "Jail Days", description: "Count the days", to: "/jaildays" },
-  { title: "Plea Board", short: "Plea", description: "Compare offers", to: "/plea" },
-] as const;
-
 function StartPage() {
-  const navigate = useNavigate();
   const heroRef = useRef<HTMLDivElement>(null);
   const nfm = useNfm();
   const mission = MISSIONS.find((m) => m.id === nfm.fight.mission);
@@ -56,24 +46,7 @@ function StartPage() {
         </p>
       </header>
 
-      <section aria-label="Pick your info" style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: 16, padding: "18px 0 20px" }}>
-        <Folder
-          label="PICK YOUR INFO"
-          color="#B81D24"
-          variant="matte"
-          mode="flap"
-          zoomOnClick={false}
-          size={1.2}
-          items={INFO_TOOLS.map(({ short, description }) => ({ title: short, description }))}
-          onItemClick={(_item, index) => navigate({ to: INFO_TOOLS[index].to })}
-        />
-        <div>
-          <p className="muted" style={{ textAlign: "center" }}>Tap the folder, then tap a paper — or use these links:</p>
-          <nav aria-label="Info tools" className="row" style={{ justifyContent: "center", flexWrap: "wrap" }}>
-            {INFO_TOOLS.map((t) => <Link key={t.to} className="btn btn-sm" to={t.to}>{t.title}</Link>)}
-          </nav>
-        </div>
-      </section>
+      <FolderDirectory />
 
       <section aria-label="Crumple the court notice" style={{ padding: "0 0 24px" }}>
         <PaperCrumple
