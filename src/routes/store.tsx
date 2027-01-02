@@ -1,10 +1,11 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { seo } from "@/lib/seo";
 import { useState } from "react";
 import { MEMBERSHIPS, SKUS, type Sku } from "@/lib/nfm/catalog";
 import { ROOMS, type ShelfRoom } from "@/lib/nfm/shelf";
 import { useNfm } from "@/lib/nfm/state";
 
-export const Route = createFileRoute("/store")({ component: StorePage });
+export const Route = createFileRoute("/store")({ head: () => seo('/store','Texas Pro Se Manuals & Memberships — UNREPRESENTED Store','Buy Texas Family, Debt, Probate and Law Outlaw: Texas Edition manuals, Docket Watch Pro and War Room Elite. Procedural information, not legal advice.'), component: StorePage });
 
 const FILTERS = ROOMS;
 

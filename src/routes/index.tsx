@@ -1,5 +1,6 @@
 import { useRef } from "react";
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
+import { seo } from "@/lib/seo";
 import Crosshair from "@/components/Crosshair";
 import FallingText from "@/components/FallingText";
 import Folder from "@/components/Folder";
@@ -12,7 +13,7 @@ import { deadlineOf, useNfm } from "@/lib/nfm/state";
 
 const GAP = new Set(["evict5", "family-knock", "probate30"]);
 
-export const Route = createFileRoute("/")({ component: StartPage });
+export const Route = createFileRoute("/")({ head: () => seo('/','Texas Pro Se Court Tools & Manuals — UNREPRESENTED','Texas pro se deadline clocks, seized-asset and bodycam tools, jail-days counter, plea board, and Law Outlaw manuals by Dustin Anthony Travis, published by Never Fold Media.'), component: StartPage });
 
 const INFO_TOOLS = [
   { title: "Name Search", description: "/name", to: "/name" },
@@ -41,20 +42,21 @@ function StartPage() {
           <FallingText
             text="The system counts on you being confused. Read the playbook before your court date."
             highlightWords={["confused", "playbook"]}
-            trigger="hover"
+            trigger="click"
             fontSize="clamp(1.4rem, 4.5vw, 2.4rem)"
             gravity={1}
             restoreDelay={2}
             accentColor="#B81D24"
           />
         </div>
+        <p className="muted">Tap the words above to scatter them.</p>
         <p>
           Pick the fight. The date is free. The manual is how you walk in ready. A prepared person
           with one case is more work than a court-appointed lawyer moving forty pleas.
         </p>
       </header>
 
-      <section aria-label="Pick your info" style={{ display: "flex", justifyContent: "center", padding: "48px 0 24px" }}>
+      <section aria-label="Pick your info" style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: 16, padding: "32px 0 24px" }}>
         <Folder
           label="PICK YOUR INFO"
           color="#B81D24"
@@ -64,6 +66,12 @@ function StartPage() {
           items={INFO_TOOLS.map(({ title, description }) => ({ title, description }))}
           onItemClick={(_item, index) => navigate({ to: INFO_TOOLS[index].to })}
         />
+        <div>
+          <p className="muted" style={{ textAlign: "center" }}>Tap the folder, then tap a paper — or use these links:</p>
+          <nav aria-label="Info tools" className="row" style={{ justifyContent: "center", flexWrap: "wrap" }}>
+            {INFO_TOOLS.map((t) => <Link key={t.to} className="btn btn-sm" to={t.to}>{t.title}</Link>)}
+          </nav>
+        </div>
       </section>
 
       <section aria-label="Crumple the court notice" style={{ padding: "0 0 24px" }}>
@@ -72,7 +80,7 @@ function StartPage() {
           alt="UNREPRESENTED court notice — hold to crumple"
           width={320}
           height={400}
-          sceneHeight={520}
+          sceneHeight={420}
           releaseBehavior="creased"
           crumpleAmount={0.85}
           paperColor="#f2efe9"
@@ -116,11 +124,9 @@ function StartPage() {
           <p className="muted">
             {inside?.title}. Paperback, mailed by the publisher to the jail or prison. Not from a relative.
           </p>
-          {inside && (
-            <button type="button" className="btn btn-amber btn-sm" onClick={() => nfm.addSku(inside.id)}>
-              Add · ${inside.price}
-            </button>
-          )}
+          {inside && (inside.live && inside.url ? (
+            <button type="button" className="btn btn-amber btn-sm" onClick={() => nfm.addSku(inside.id)}>Add · ${inside.price}</button>
+          ) : <span className="btn btn-sm" aria-disabled="true">Coming soon · ${inside.price}</span>)}
         </article>
         <article className="panel edge-amber">
           <div className="t-lbl">Outside</div>
@@ -128,11 +134,9 @@ function StartPage() {
           <p className="muted">
             {flagship?.title}. For the person who can still buy, run the clock, and order the inside copy.
           </p>
-          {flagship && (
-            <button type="button" className="btn btn-amber btn-sm" onClick={() => nfm.addSku(flagship.id)}>
-              Add · ${flagship.price}
-            </button>
-          )}
+          {flagship && (flagship.live && flagship.url ? (
+            <button type="button" className="btn btn-amber btn-sm" onClick={() => nfm.addSku(flagship.id)}>Add · ${flagship.price}</button>
+          ) : <Link className="btn btn-amber btn-sm" to="/store">See live books</Link>)}
         </article>
       </section>
 
@@ -153,7 +157,7 @@ function StartPage() {
         <Link to="/family">Family desk</Link>
         <Link to="/intel">Courthouses</Link>
         <Link to="/tools" search={{ tool: "art17151" }}>Clocks and tickets</Link>
-        <Link to="/portal">Run your paper · $49</Link>
+        <Link to="/portal">Run your paper</Link>
         <Link to="/records">Ranges</Link>
       </nav>
     </div>
